@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "recorded_at_utc": "2026-10-08T06:16:11.122928+00:00",
+  "board": "KIT_PSE84_AI",
+  "port": "COM3",
+  "sample_rate_hz": 200,
+  "samples_sent": 18176,
+  "hrv_replies": 88,
+  "hrv_tail_samples": [
+    20,
+    20,
+    20,
+    20,
+    20
+  ],
+  "expected_rmssd_samples": 20.0,
+  "expected_rmssd_ms": 100,
+  "cnn_replies": 88,
+  "uart_or_ipc_errors": 0,
+  "pytorch_onnx_tflite_parity_inputs": 32,
+  "tflite_max_absolute_error": 8.34465e-07,
+  "preserved_sources_sha256": {
+    "PanTompkins.c": "a6ba30a54de0ff78353b6bac293bf8cdf328e70fc51c6340bf5282e2e0e6eb16",
+    "PanTompkins.h": "f0873ea20525006006b7809286ec1f621f3de47f096ca1e2c527d058d9febeb6",
+    "pc_to_mcu_pipeline.py": "e9c56528c365d124d6b9e3c0868177530f0a008140bb3482d17e7bdac5c9970d"
+  },
+  "existing_model_class_verbatim": true,
+  "evidence": "model_artifacts/end_to_end.log",
+  "ml_configurator_executed": false,
+  "generator": "float32 TFLite embedding with official Infineon runtime"
+}

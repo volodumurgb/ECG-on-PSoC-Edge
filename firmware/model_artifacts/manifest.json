@@ -1,0 +1,19 @@
+{
+  "source": "C:\\Users\\gorba\\mtw\\HRV_detection\\model_artifacts\\user_ecg_net.py",
+  "weights": "C:\\Users\\gorba\\mtw\\HRV_detection\\model_artifacts\\ecg_model_best.pth",
+  "weights_sha256": "7d43c6c888de2f4f95f83b3a6d418737a819838370ade88587a51ef2d71d4cec",
+  "input": [
+    1,
+    1,
+    256
+  ],
+  "output": "sigmoid probability; threshold > 0.5",
+  "preprocessing": "population Z-score, epsilon 1e-8; 200 Hz",
+  "precision": "float32",
+  "generator": "headless float32 TFLite embedding (ML Configurator unavailable)",
+  "libraries": {
+    "ml-middleware": "da0fc9fe22e8cac5f97e7f330d85e59f9126f57f",
+    "ml-tflite-micro": "424235ab9eb882e21cd1958ab0594e58ed0f218b"
+  },
+  "hardware_validated": false
+}
