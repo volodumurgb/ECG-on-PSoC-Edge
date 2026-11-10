@@ -1,0 +1,70 @@
+{
+  "record": "200",
+  "qrs_detector": "pan-tompkins",
+  "signal_seconds": 90.0,
+  "requested_uart_speed_multiplier": 6.0,
+  "uart_tx_elapsed_s": 14.98708509998687,
+  "observed_tx_samples_per_s": 1201.0340823390513,
+  "qrs_150ms": {
+    "reference": 129,
+    "detected": 126,
+    "matched": 126,
+    "sensitivity": 0.9767441860465116,
+    "precision": 1.0,
+    "f1": 0.9882352941176471,
+    "median_abs_error_ms": 50.0
+  },
+  "beat_replies": 125,
+  "hrv_replies": 126,
+  "hrv_last_rmssd_ms": 380,
+  "class_order": [
+    "N",
+    "S",
+    "V",
+    "B"
+  ],
+  "class_replies": {
+    "N": 79,
+    "S": 1,
+    "V": 45,
+    "B": 0,
+    "unusable": 0
+  },
+  "matched_confusion_cols_nsvb_unusable": [
+    [
+      79,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      45,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "reference_eligible_for_classification": {
+    "N": 80,
+    "S": 0,
+    "V": 47,
+    "B": 0
+  },
+  "uart_errors": 0
+}

@@ -11,13 +11,15 @@
  * Polling needs no notification IRQ. One in-flight request, explicit ownership.
  */
 #define ECG_IPC_CHANNEL ((uint32_t)MTB_IPC_CHAN_1)
-#define ECG_IPC_MAGIC UINT32_C(0x45434732)
+#define ECG_IPC_MAGIC UINT32_C(0x45434733)
 #define ECG_IPC_TIMEOUT_MS 2000u
 typedef struct {
     uint32_t magic;
     uint32_t sequence;
     uint64_t r_index;
-    int32_t classification; /* 0/1 success; negative error */
+    int32_t classification; /* Runtime class ID or negative error */
+    uint16_t rr_samples;
+    uint16_t rr_baseline_samples;
     uint32_t runtime_id;
     nn_inference_metrics_t metrics;
     int16_t samples[ECG_WINDOW_SAMPLES];

@@ -9,7 +9,17 @@
 #define ECG_PENDING_PEAKS 8u
 CY_SECTION_SHAREDMEM static ecg_ipc_frame_t nn_frame;
 static int16_t raw_history[ECG_HISTORY_SAMPLES];
-static uint64_t pending_peaks[ECG_PENDING_PEAKS];
+typedef struct {
+    uint64_t r_index;
+    uint16_t rr;
+    uint16_t baseline;
+} ecg_pending_beat_t;
+static ecg_pending_beat_t pending_peaks[ECG_PENDING_PEAKS];
+#if ECG_BEAT_MODE
+static uint64_t last_peak;
+static bool have_peak;
+static float rr_average;
+#endif
 static uint32_t pending_read, pending_write, nn_sequence, nn_started;
 static bool nn_in_flight, nn_failed;
 static IPC_STRUCT_Type *nn_channel;
@@ -32,7 +42,7 @@ static void nn_poll(void)
         if (nn_frame.classification < 0) {
             uart_metric("ERR", nn_frame.classification);
             nn_failed = true;
-        } else if (nn_frame.classification <= 1) {
+        } else if (nn_frame.classification <= (ECG_BEAT_MODE ? ECG_MAX_BEAT_ID : 1)) {
 #if ECG_NN_BENCHMARK
             char reply[160];
             const nn_inference_metrics_t *m=&nn_frame.metrics;
@@ -44,6 +54,8 @@ static void nn_poll(void)
                 (unsigned long)m->heap_highwater,(unsigned long)m->stack_highwater,
                 (unsigned long)m->core_hz,(unsigned long)nn_frame.runtime_id);
             if (count>0 && (size_t)count<sizeof(reply)) Cy_SCB_UART_PutString(ECG_UART_HW,reply);
+#elif ECG_BEAT_MODE
+            uart_index_event("BEAT", nn_frame.r_index, nn_frame.classification);
 #else
             uart_metric("CNN", nn_frame.classification);
 #endif
@@ -65,6 +77,10 @@ static void nn_benchmark_submit(const volatile int16_t *samples)
     nn_frame.sequence=++nn_sequence;
     nn_frame.classification=-35;
     for (size_t i=0;i<ECG_WINDOW_SAMPLES;++i) nn_frame.samples[i]=samples[i];
+#if ECG_BEAT_MODE
+    nn_frame.rr_samples = (uint16_t)samples[ECG_WINDOW_SAMPLES];
+    nn_frame.rr_baseline_samples = (uint16_t)samples[ECG_WINDOW_SAMPLES + 1u];
+#endif
     __DMB();
     if (Cy_IPC_Drv_SendMsgPtr(nn_channel,0u,&nn_frame)!=CY_IPC_DRV_SUCCESS) {
         uart_metric("ERR",-36); nn_failed=true; return;
@@ -81,18 +97,34 @@ static void nn_trigger_peak(uint64_t index, int16_t delay)
 {
     if (nn_failed || index < (uint16_t)delay) return;
     uint64_t r_index = index - (uint16_t)delay;
+    ecg_pending_beat_t beat = { .r_index = r_index };
+#if ECG_BEAT_MODE
+    if (have_peak) {
+        if (r_index <= last_peak) return;
+        uint64_t interval = r_index - last_peak;
+        beat.rr = interval > UINT16_MAX ? UINT16_MAX : (uint16_t)interval;
+        beat.baseline = rr_average > 0.0f ? (uint16_t)(rr_average + 0.5f) : beat.rr;
+        if (interval >= 50u && interval <= 500u) {
+            rr_average = rr_average > 0.0f ? rr_average + ((float)interval - rr_average) / 8.0f :
+                         (float)interval;
+        }
+    }
+    last_peak = r_index;
+    have_peak = true;
+#endif
     if (r_index < ECG_WINDOW_SAMPLES / 2u) return;
     if (pending_write - pending_read == ECG_PENDING_PEAKS) {
         uart_metric("ERR", -33);
         return;
     }
-    pending_peaks[pending_write++ % ECG_PENDING_PEAKS] = r_index;
+    pending_peaks[pending_write++ % ECG_PENDING_PEAKS] = beat;
 }
 static void nn_submit_ready(uint64_t index)
 {
     nn_poll();
     if (nn_failed || nn_in_flight || pending_write == pending_read) return;
-    uint64_t r_index = pending_peaks[pending_read % ECG_PENDING_PEAKS];
+    const ecg_pending_beat_t *beat = &pending_peaks[pending_read % ECG_PENDING_PEAKS];
+    uint64_t r_index = beat->r_index;
     uint64_t first = r_index - ECG_WINDOW_SAMPLES / 2u;
     if (index < first + ECG_WINDOW_SAMPLES - 1u) return;
     if (index - first >= ECG_HISTORY_SAMPLES) {
@@ -101,6 +133,8 @@ static void nn_submit_ready(uint64_t index)
         return;
     }
     nn_frame.r_index = r_index;
+    nn_frame.rr_samples = beat->rr;
+    nn_frame.rr_baseline_samples = beat->baseline;
     nn_frame.sequence = ++nn_sequence;
     nn_frame.classification = -35;
     for (size_t i = 0; i < ECG_WINDOW_SAMPLES; ++i)

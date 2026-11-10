@@ -23,6 +23,12 @@ def main():
             meta=json.loads((ROOT/"model_artifacts/manifest.json").read_text())
             if meta["weights_sha256"]!=digest(ROOT/"model_artifacts/ecg_model_best.pth"):
                 raise ValueError("Baseline weights changed; run export_model.py")
+        elif args.runtime == "compact":
+            model_dir = ROOT / "proj_cm55/generated/compact"
+            meta = json.loads((model_dir / "manifest.json").read_text(encoding="utf-8"))
+            for name in ("compact_model.c", "compact_model.h", "compact_memory.h"):
+                if meta["sha256"][name] != digest(model_dir / name):
+                    raise ValueError(f"Generated {name} changed; re-export compact model")
         elif args.runtime!="deepgate": raise ValueError("Unknown runtime")
         print(f"ARTIFACT_CHECK_OK: {args.runtime}");return 0
     except Exception as error:

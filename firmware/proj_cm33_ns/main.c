@@ -26,7 +26,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdatomic.h>
-#include "PanTompkins.h"
+#include "qrs/detector.h"
 #include "cy_pdl.h"
 #include "cybsp.h"
 #include "cycfg_peripherals.h"
@@ -37,6 +37,14 @@
 * and retains its state across consecutive batches.
 */
 #include "../shared/ecg_config.h"
+#include "../shared/ecg_runtime_config.h"
+#if ECG_NN_BENCHMARK
+#define ECG_RX_BATCH (ECG_WINDOW_SAMPLES + (ECG_BEAT_MODE ? 2u : 0u))
+#elif ECG_BEAT_MODE
+#define ECG_RX_BATCH 1u
+#else
+#define ECG_RX_BATCH ECG_WINDOW_SAMPLES
+#endif
 #define ECG_UART_IRQ_PRIORITY 3u
 /* UART FIFO status masks use the same SCB RX interrupt register bits. */
 #define ECG_RX_HW_ERRORS (CY_SCB_UART_RX_OVERFLOW | \
@@ -47,7 +55,7 @@
 #define ECG_FAULT_RING_FULL (1u << 0)
 #define ECG_FAULT_UART      (1u << 1)
 
-_Static_assert(ECG_WINDOW_SAMPLES <= ECG_RING_CAPACITY,
+_Static_assert(ECG_RX_BATCH <= ECG_RING_CAPACITY,
             "Window must fit the ring");
 
 static ecg_ring_t rx_ring;
@@ -60,7 +68,7 @@ static bool have_low_byte;
 static volatile uint32_t last_uart_error;
 static volatile uint32_t windows_received;
 /* Volatile keeps the transport demo's samples observable in the debugger. */
-static volatile int16_t window[ECG_WINDOW_SAMPLES];
+static volatile int16_t window[ECG_RX_BATCH];
 
 static volatile uint32_t milliseconds;
 static void tick_1ms(void) { ++milliseconds; }
@@ -71,6 +79,26 @@ static void uart_metric(const char *metric, int32_t value)
     if (count > 0 && (size_t)count < sizeof(buffer))
         Cy_SCB_UART_PutString(ECG_UART_HW, buffer);
 }
+#if ECG_BEAT_MODE && !ECG_NN_BENCHMARK
+static void uart_index_event(const char *metric, uint64_t index, int classification)
+{
+    /* ModusToolbox's newlib-nano printf has no long-long formatting. */
+    char digits[21];
+    char *first = &digits[sizeof(digits) - 1u];
+    *first = '\0';
+    do {
+        *--first = (char)('0' + index % 10u);
+        index /= 10u;
+    } while (index != 0u);
+
+    char reply[40];
+    int length = classification < 0
+        ? snprintf(reply, sizeof(reply), "%s:%s\r\n", metric, first)
+        : snprintf(reply, sizeof(reply), "%s:%s,%d\r\n", metric, first, classification);
+    if (length > 0 && (size_t)length < sizeof(reply))
+        Cy_SCB_UART_PutString(ECG_UART_HW, reply);
+}
+#endif
 #include "ecg_nn_trigger.h"
 
 static void fatal_init_error(void)
@@ -186,7 +214,7 @@ int main(void)
         fatal_init_error();
     }
 
-    PT_init();
+    ecg_qrs_init();
     ecg_uart_init();
     Cy_SysTick_Init(CY_SYSTICK_CLOCK_SOURCE_CLK_CPU, SystemCoreClock / 1000u - 1u);
     (void)Cy_SysTick_SetCallback(0u, tick_1ms);
@@ -215,7 +243,7 @@ int main(void)
 #if ECG_NN_BENCHMARK
             nn_benchmark_can_accept() &&
 #endif
-            ecg_ring_read_window(&rx_ring, window, ECG_WINDOW_SAMPLES))
+            ecg_ring_read_window(&rx_ring, window, ECG_RX_BATCH))
         {
             if (atomic_load_explicit(&rx_fault, memory_order_acquire) != 0u)
             {
@@ -226,21 +254,24 @@ int main(void)
 #if ECG_NN_BENCHMARK
             nn_benchmark_submit(window);
 #else
-            for (size_t i = 0u; i < ECG_WINDOW_SAMPLES; ++i)
+            for (size_t i = 0u; i < ECG_RX_BATCH; ++i)
             {
                 int16_t raw = window[i];
                 nn_record_sample(sample_index, raw);
-                int16_t scaled_sample = ecg_scale_for_pt(raw);
-                int16_t delay = PT_StateMachine(scaled_sample);
+                int16_t delay = ecg_qrs_push(raw);
 
                 if (delay > 0)
                 {
-                    int16_t hrv = PT_get_HRV_RMSSD_output();
+                    int16_t hrv = ecg_qrs_rmssd();
                     char out_buffer[32];
 
                     snprintf(out_buffer, sizeof(out_buffer),
                              "HRV:%d\r\n", (int)hrv);
                     Cy_SCB_UART_PutString(ECG_UART_HW, out_buffer);
+#if ECG_BEAT_MODE
+                    if (sample_index >= (uint16_t)delay)
+                        uart_index_event("PEAK", sample_index - (uint16_t)delay, -1);
+#endif
                     nn_trigger_peak(sample_index, delay);
                 }
                 nn_submit_ready(sample_index);

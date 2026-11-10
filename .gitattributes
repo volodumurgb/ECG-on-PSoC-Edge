@@ -1,3 +1,6 @@
 * text=auto
 firmware/proj_cm55/generated/deepcraft/ecg_model.c -text
 firmware/model_artifacts/user_ecg_net.py -text
+firmware/proj_cm55/generated/compact/compact_model.c -text
+firmware/proj_cm55/generated/compact/compact_model.h -text
+firmware/proj_cm55/generated/compact/compact_memory.h -text

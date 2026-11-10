@@ -22,3 +22,6 @@ mtb_shared/
 datasets/
 edge_hrv_results.csv
 demo_predictions.csv
+/research/beat_classifier/data/
+/research/external/
+/research/datasets/

@@ -60,3 +60,6 @@ include ../common_app.mk
 # One benchmark flag is passed consistently to both IPC peers.
 ECG_BENCHMARK?=0
 DEFINES+=ECG_NN_BENCHMARK=$(ECG_BENCHMARK)
+ifeq ($(NN_RUNTIME),compact)
+DEFINES+=ECG_BEAT_MODE=1
+endif

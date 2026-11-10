@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/octavianmm/ecg-arrhythmia-tflite-repro",
+  "revision": "503c313afae366f2d027f05a748b49c49df594b5",
+  "paper": "https://doi.org/10.3390/s23031365",
+  "checkpoint_pair": ["base_model.keras", "gate_model.keras"],
+  "checkpoint_directory": "runs/sveb_cascade_best_locked",
+  "import": "Recreated standard layers from the serialized graph and assigned every weight tensor by unique group shape. Both models produced finite outputs on the PC.",
+  "inputs": [[null, 64, 1], [null, 4, 1]],
+  "outputs": [[null, 3], [null, 1]],
+  "deepcraft_studio": "5.14.5788.0 rejected the base model's Concatenate layer.",
+  "target_deployed": false
+}

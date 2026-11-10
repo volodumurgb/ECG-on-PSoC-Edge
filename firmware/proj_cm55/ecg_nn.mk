@@ -35,8 +35,16 @@ $(error DEEPCRAFT generated model missing: run optimization/export_deepcraft.py)
 endif
 INCLUDES+=generated/deepcraft
 SOURCES+=runtime/backend_deepcraft.c $(wildcard generated/deepcraft/*.c)
+else ifeq ($(NN_RUNTIME),compact)
+DEFINES+=ECG_NN_RUNTIME=4
+CY_IGNORE+=mtb_ml_gen ../../mtb_shared/ml-middleware/latest-v3.X ../../mtb_shared/ml-tflite-micro/latest-v3.X
+ifeq ($(wildcard generated/compact/compact_model.h),)
+$(error Compact DEEPCRAFT model missing: run research/beat_classifier/export.py)
+endif
+INCLUDES+=generated/compact
+SOURCES+=generated/compact/compact_model.c
 else
-$(error NN_RUNTIME must be baseline, deepgate, or deepcraft)
+$(error NN_RUNTIME must be baseline, deepgate, deepcraft, or compact)
 endif
 else
 CY_IGNORE+=runtime generated

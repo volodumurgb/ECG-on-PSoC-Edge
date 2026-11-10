@@ -133,4 +133,11 @@ CY_GETLIBS_SHARED_PATH=../..
 #
 CY_GETLIBS_SHARED_NAME=mtb_shared
 
+QRS_DETECTOR?=pan-tompkins
+ifeq ($(QRS_DETECTOR),hamilton)
+DEFINES+=ECG_QRS_HAMILTON=1
+else ifneq ($(QRS_DETECTOR),pan-tompkins)
+$(error QRS_DETECTOR must be pan-tompkins or hamilton)
+endif
+
 include $(CY_TOOLS_DIR)/make/start.mk

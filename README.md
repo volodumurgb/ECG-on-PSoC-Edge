@@ -2,7 +2,13 @@
 
 Pan–Tompkins has been successfully ported to the Infineon PSoC Edge E84 AI Kit. The firmware accepts a 200 Hz single-lead ECG stream over USB UART, detects R peaks and computes RR-based RMSSD on Cortex-M33, and runs a 1D CNN on Cortex-M55 using DEEPCRAFT Studio-generated CPU code. The beta firmware uses the CNN to verify R-peak presence. A separate MIT-BIH research model classifies normal beats and supraventricular and ventricular ectopic beats on a PC.
 
-## Beta v0.1.0-beta.1
+## Compact model branch
+
+The compact pipeline adds single-beat N/S/V/B classification and a
+Hamilton-inspired QRS option. See the [bench report](docs/REPORT.uk.md),
+[reproduction guide](docs/REPRODUCE.md), and [confusion matrix](docs/beat-classifier.png).
+
+## Baseline beta v0.1.0-beta.1
 
 | Directory | Purpose |
 |---|---|

@@ -97,7 +97,7 @@ int main(void)
         if (ecg_ipc_pointer_valid(message)) {
             ecg_ipc_frame_t *frame = message;
             frame->classification = frame->magic != ECG_IPC_MAGIC ? -37 :
-                initialization < 0 ? initialization : run_nn_inference(frame->samples);
+                initialization < 0 ? initialization : run_nn_inference(frame->samples, frame->rr_samples, frame->rr_baseline_samples);
             frame->runtime_id = ECG_NN_RUNTIME;
             memcpy(&frame->metrics,nn_get_metrics(),sizeof(frame->metrics));
         }

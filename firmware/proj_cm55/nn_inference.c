@@ -6,17 +6,57 @@
 #include "cy_pdl.h"
 #include "runtime/nn_backend.h"
 #include "runtime/nn_profile.h"
+#if ECG_BEAT_MODE
+#include "runtime/compact/compact_input.h"
+#include "compact_model.h"
+#include "compact_memory.h"
+#endif
 static nn_inference_metrics_t metrics;
 const nn_inference_metrics_t *nn_get_metrics(void) { return &metrics; }
-#if ECG_ENABLE_CNN
+#if ECG_ENABLE_CNN && ECG_BEAT_MODE
+static float input[ECG_WINDOW_SAMPLES * ECG_COMPACT_CHANNELS];
+
+int nn_init(void)
+{
+    nn_profile_init();
+    ECGC_init();
+    return 0;
+}
+
+int run_nn_inference(const int16_t *input_window, uint16_t rr, uint16_t rr_baseline)
+{
+    if (input_window == NULL) return -13;
+    uint32_t started = nn_profile_timestamp();
+    bool usable = ecg_compact_input(input_window, rr, rr_baseline, input);
+    metrics.preprocess_us = nn_profile_elapsed_us(started);
+    metrics.inference_us = 0;
+    int result = ECG_BEAT_UNUSABLE;
+    if (usable) {
+        float logits[ECG_COMPACT_CLASSES];
+        started = nn_profile_timestamp();
+        ECGC_compute(input, logits);
+        metrics.inference_us = nn_profile_elapsed_us(started);
+        result = ecg_compact_argmax(logits);
+    }
+    metrics.score_ppm = 0;
+    metrics.arena_used = ECG_COMPACT_WORKSPACE;
+    metrics.arena_capacity = ECG_COMPACT_WORKSPACE;
+    metrics.heap_highwater = nn_profile_heap_highwater();
+    metrics.stack_highwater = nn_profile_stack_highwater();
+    metrics.core_hz = SystemCoreClock;
+    return result;
+}
+#elif ECG_ENABLE_CNN
 static float normalized[ECG_WINDOW_SAMPLES];
 int nn_init(void)
 {
     nn_profile_init();
     return nn_backend_init();
 }
-int run_nn_inference(int16_t *input_window)
+int run_nn_inference(const int16_t *input_window, uint16_t rr, uint16_t rr_baseline)
 {
+    (void)rr;
+    (void)rr_baseline;
     if (input_window == NULL) return -13;
     uint32_t started = nn_profile_timestamp();
     /* Same population std/Z-score as generate_dataset.py. Double accumulation
@@ -51,5 +91,11 @@ int run_nn_inference(int16_t *input_window)
 }
 #else
 int nn_init(void) { return -20; }
-int run_nn_inference(int16_t *input_window) { (void)input_window; return -20; }
+int run_nn_inference(const int16_t *input_window, uint16_t rr, uint16_t rr_baseline)
+{
+    (void)input_window;
+    (void)rr;
+    (void)rr_baseline;
+    return -20;
+}
 #endif
