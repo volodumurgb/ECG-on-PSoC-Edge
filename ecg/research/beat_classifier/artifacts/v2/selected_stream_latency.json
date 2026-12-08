@@ -1,0 +1,854 @@
+{
+  "scope": "200 Hz replay; one sample/write; R sample scheduled by host monotonic clock; UART-observed latency includes host polling/USB/firmware",
+  "record": "200",
+  "signal_seconds": 30.0,
+  "sample_rate_hz": 200,
+  "block_samples": 1,
+  "post_r_collection_ms": 635,
+  "events": [
+    {
+      "kind": "PEAK",
+      "sample_index": 383,
+      "value": null,
+      "observed_elapsed_s": 2.0107862999866484,
+      "sent_samples": 403,
+      "scheduled_r_time_s": 1.915,
+      "r_to_observation_ms": 95.78629998664834,
+      "samples_sent_after_r": 19
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 383,
+      "value": 2,
+      "observed_elapsed_s": 2.5559337999875424,
+      "sent_samples": 512,
+      "scheduled_r_time_s": 1.915,
+      "r_to_observation_ms": 640.9337999875424,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 536,
+      "value": null,
+      "observed_elapsed_s": 2.7307939999882365,
+      "sent_samples": 547,
+      "scheduled_r_time_s": 2.68,
+      "r_to_observation_ms": 50.79399998823631,
+      "samples_sent_after_r": 10
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 637,
+      "value": null,
+      "observed_elapsed_s": 3.195908399997279,
+      "sent_samples": 640,
+      "scheduled_r_time_s": 3.185,
+      "r_to_observation_ms": 10.908399997278995,
+      "samples_sent_after_r": 2
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 536,
+      "value": 1,
+      "observed_elapsed_s": 3.320879999999306,
+      "sent_samples": 665,
+      "scheduled_r_time_s": 2.68,
+      "r_to_observation_ms": 640.879999999306,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 637,
+      "value": 2,
+      "observed_elapsed_s": 3.8258304999908432,
+      "sent_samples": 766,
+      "scheduled_r_time_s": 3.185,
+      "r_to_observation_ms": 640.8304999908432,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 797,
+      "value": null,
+      "observed_elapsed_s": 4.040518199995859,
+      "sent_samples": 809,
+      "scheduled_r_time_s": 3.985,
+      "r_to_observation_ms": 55.51819999585872,
+      "samples_sent_after_r": 11
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 894,
+      "value": null,
+      "observed_elapsed_s": 4.480900399998063,
+      "sent_samples": 897,
+      "scheduled_r_time_s": 4.47,
+      "r_to_observation_ms": 10.90039999806347,
+      "samples_sent_after_r": 2
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 797,
+      "value": 1,
+      "observed_elapsed_s": 4.625528099990333,
+      "sent_samples": 926,
+      "scheduled_r_time_s": 3.985,
+      "r_to_observation_ms": 640.5280999903335,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 894,
+      "value": 2,
+      "observed_elapsed_s": 5.1106415999965975,
+      "sent_samples": 1023,
+      "scheduled_r_time_s": 4.47,
+      "r_to_observation_ms": 640.6415999965977,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 1047,
+      "value": null,
+      "observed_elapsed_s": 5.27571239999088,
+      "sent_samples": 1056,
+      "scheduled_r_time_s": 5.235,
+      "r_to_observation_ms": 40.71239999087961,
+      "samples_sent_after_r": 8
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 1151,
+      "value": null,
+      "observed_elapsed_s": 5.765718799986644,
+      "sent_samples": 1154,
+      "scheduled_r_time_s": 5.755,
+      "r_to_observation_ms": 10.718799986643823,
+      "samples_sent_after_r": 2
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 1047,
+      "value": 0,
+      "observed_elapsed_s": 5.875721899996279,
+      "sent_samples": 1176,
+      "scheduled_r_time_s": 5.235,
+      "r_to_observation_ms": 640.7218999962785,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 1151,
+      "value": 2,
+      "observed_elapsed_s": 6.395479799990426,
+      "sent_samples": 1280,
+      "scheduled_r_time_s": 5.755,
+      "r_to_observation_ms": 640.4797999904259,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 1296,
+      "value": null,
+      "observed_elapsed_s": 6.521078699995996,
+      "sent_samples": 1305,
+      "scheduled_r_time_s": 6.48,
+      "r_to_observation_ms": 41.078699995996004,
+      "samples_sent_after_r": 8
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 1392,
+      "value": null,
+      "observed_elapsed_s": 6.970748599997023,
+      "sent_samples": 1395,
+      "scheduled_r_time_s": 6.96,
+      "r_to_observation_ms": 10.748599997023156,
+      "samples_sent_after_r": 2
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 1296,
+      "value": 1,
+      "observed_elapsed_s": 7.12049119999574,
+      "sent_samples": 1425,
+      "scheduled_r_time_s": 6.48,
+      "r_to_observation_ms": 640.4911999957399,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 1392,
+      "value": 2,
+      "observed_elapsed_s": 7.600885499996366,
+      "sent_samples": 1521,
+      "scheduled_r_time_s": 6.96,
+      "r_to_observation_ms": 640.885499996366,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 1548,
+      "value": null,
+      "observed_elapsed_s": 7.780565699998988,
+      "sent_samples": 1557,
+      "scheduled_r_time_s": 7.74,
+      "r_to_observation_ms": 40.565699998987625,
+      "samples_sent_after_r": 8
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 1660,
+      "value": null,
+      "observed_elapsed_s": 8.310588099993765,
+      "sent_samples": 1663,
+      "scheduled_r_time_s": 8.3,
+      "r_to_observation_ms": 10.588099993764644,
+      "samples_sent_after_r": 2
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 1548,
+      "value": 1,
+      "observed_elapsed_s": 8.380656599998474,
+      "sent_samples": 1677,
+      "scheduled_r_time_s": 7.74,
+      "r_to_observation_ms": 640.6565999984739,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 1660,
+      "value": 2,
+      "observed_elapsed_s": 8.940935999999056,
+      "sent_samples": 1789,
+      "scheduled_r_time_s": 8.3,
+      "r_to_observation_ms": 640.935999999055,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 1835,
+      "value": null,
+      "observed_elapsed_s": 9.225494699989213,
+      "sent_samples": 1846,
+      "scheduled_r_time_s": 9.175,
+      "r_to_observation_ms": 50.494699989211966,
+      "samples_sent_after_r": 10
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 1935,
+      "value": null,
+      "observed_elapsed_s": 9.73550019999675,
+      "sent_samples": 1948,
+      "scheduled_r_time_s": 9.675,
+      "r_to_observation_ms": 60.50019999674916,
+      "samples_sent_after_r": 12
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 1835,
+      "value": 1,
+      "observed_elapsed_s": 9.815717599994969,
+      "sent_samples": 1964,
+      "scheduled_r_time_s": 9.175,
+      "r_to_observation_ms": 640.7175999949679,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 1935,
+      "value": 2,
+      "observed_elapsed_s": 10.315802699988126,
+      "sent_samples": 2064,
+      "scheduled_r_time_s": 9.675,
+      "r_to_observation_ms": 640.8026999881251,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 2077,
+      "value": null,
+      "observed_elapsed_s": 10.425469800000428,
+      "sent_samples": 2086,
+      "scheduled_r_time_s": 10.385,
+      "r_to_observation_ms": 40.469800000428435,
+      "samples_sent_after_r": 8
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 2077,
+      "value": 0,
+      "observed_elapsed_s": 11.025765999991563,
+      "sent_samples": 2206,
+      "scheduled_r_time_s": 10.385,
+      "r_to_observation_ms": 640.7659999915634,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 2209,
+      "value": null,
+      "observed_elapsed_s": 11.105809499989846,
+      "sent_samples": 2222,
+      "scheduled_r_time_s": 11.045,
+      "r_to_observation_ms": 60.80949998984586,
+      "samples_sent_after_r": 12
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 2209,
+      "value": 0,
+      "observed_elapsed_s": 11.685689699996146,
+      "sent_samples": 2338,
+      "scheduled_r_time_s": 11.045,
+      "r_to_observation_ms": 640.6896999961465,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 2334,
+      "value": null,
+      "observed_elapsed_s": 11.715490999995382,
+      "sent_samples": 2344,
+      "scheduled_r_time_s": 11.67,
+      "r_to_observation_ms": 45.49099999538164,
+      "samples_sent_after_r": 9
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 2334,
+      "value": 0,
+      "observed_elapsed_s": 12.3106870999909,
+      "sent_samples": 2463,
+      "scheduled_r_time_s": 11.67,
+      "r_to_observation_ms": 640.6870999909007,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 2454,
+      "value": null,
+      "observed_elapsed_s": 12.330690099988715,
+      "sent_samples": 2467,
+      "scheduled_r_time_s": 12.27,
+      "r_to_observation_ms": 60.69009998871522,
+      "samples_sent_after_r": 12
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 2454,
+      "value": 0,
+      "observed_elapsed_s": 12.910524599996279,
+      "sent_samples": 2583,
+      "scheduled_r_time_s": 12.27,
+      "r_to_observation_ms": 640.5245999962794,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 2582,
+      "value": null,
+      "observed_elapsed_s": 12.950648899990483,
+      "sent_samples": 2591,
+      "scheduled_r_time_s": 12.91,
+      "r_to_observation_ms": 40.648899990483045,
+      "samples_sent_after_r": 8
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 2582,
+      "value": 0,
+      "observed_elapsed_s": 13.550872099993285,
+      "sent_samples": 2711,
+      "scheduled_r_time_s": 12.91,
+      "r_to_observation_ms": 640.8720999932847,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 2712,
+      "value": null,
+      "observed_elapsed_s": 13.605757599987555,
+      "sent_samples": 2722,
+      "scheduled_r_time_s": 13.56,
+      "r_to_observation_ms": 45.7575999875548,
+      "samples_sent_after_r": 9
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 2712,
+      "value": 0,
+      "observed_elapsed_s": 14.200516099997913,
+      "sent_samples": 2841,
+      "scheduled_r_time_s": 13.56,
+      "r_to_observation_ms": 640.5160999979121,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 2853,
+      "value": null,
+      "observed_elapsed_s": 14.325484499990125,
+      "sent_samples": 2866,
+      "scheduled_r_time_s": 14.265,
+      "r_to_observation_ms": 60.48449999012462,
+      "samples_sent_after_r": 12
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 2853,
+      "value": 0,
+      "observed_elapsed_s": 14.905580099992221,
+      "sent_samples": 2982,
+      "scheduled_r_time_s": 14.265,
+      "r_to_observation_ms": 640.5800999922207,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 2991,
+      "value": null,
+      "observed_elapsed_s": 15.005751099990448,
+      "sent_samples": 3002,
+      "scheduled_r_time_s": 14.955,
+      "r_to_observation_ms": 50.75109999044791,
+      "samples_sent_after_r": 10
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 2991,
+      "value": 0,
+      "observed_elapsed_s": 15.595556099986425,
+      "sent_samples": 3120,
+      "scheduled_r_time_s": 14.955,
+      "r_to_observation_ms": 640.5560999864246,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 3115,
+      "value": null,
+      "observed_elapsed_s": 15.615508299990324,
+      "sent_samples": 3124,
+      "scheduled_r_time_s": 15.575,
+      "r_to_observation_ms": 40.508299990325014,
+      "samples_sent_after_r": 8
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 3115,
+      "value": 0,
+      "observed_elapsed_s": 16.215661899987026,
+      "sent_samples": 3244,
+      "scheduled_r_time_s": 15.575,
+      "r_to_observation_ms": 640.6618999870268,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 3235,
+      "value": null,
+      "observed_elapsed_s": 16.23054140000022,
+      "sent_samples": 3247,
+      "scheduled_r_time_s": 16.175,
+      "r_to_observation_ms": 55.541400000219454,
+      "samples_sent_after_r": 11
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 3235,
+      "value": 0,
+      "observed_elapsed_s": 16.81549159999122,
+      "sent_samples": 3364,
+      "scheduled_r_time_s": 16.175,
+      "r_to_observation_ms": 640.4915999912184,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 3383,
+      "value": null,
+      "observed_elapsed_s": 16.970656099991174,
+      "sent_samples": 3395,
+      "scheduled_r_time_s": 16.915,
+      "r_to_observation_ms": 55.65609999117527,
+      "samples_sent_after_r": 11
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 3492,
+      "value": null,
+      "observed_elapsed_s": 17.5208425999881,
+      "sent_samples": 3505,
+      "scheduled_r_time_s": 17.46,
+      "r_to_observation_ms": 60.842599988099266,
+      "samples_sent_after_r": 12
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 3383,
+      "value": 1,
+      "observed_elapsed_s": 17.55577419999463,
+      "sent_samples": 3512,
+      "scheduled_r_time_s": 16.915,
+      "r_to_observation_ms": 640.7741999946311,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 3492,
+      "value": 2,
+      "observed_elapsed_s": 18.100570499998867,
+      "sent_samples": 3621,
+      "scheduled_r_time_s": 17.46,
+      "r_to_observation_ms": 640.5704999988657,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 3639,
+      "value": null,
+      "observed_elapsed_s": 18.23071709999931,
+      "sent_samples": 3647,
+      "scheduled_r_time_s": 18.195,
+      "r_to_observation_ms": 35.717099999310165,
+      "samples_sent_after_r": 7
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 3733,
+      "value": null,
+      "observed_elapsed_s": 18.725677999987965,
+      "sent_samples": 3746,
+      "scheduled_r_time_s": 18.665,
+      "r_to_observation_ms": 60.6779999879663,
+      "samples_sent_after_r": 12
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 3639,
+      "value": 1,
+      "observed_elapsed_s": 18.835614799987525,
+      "sent_samples": 3768,
+      "scheduled_r_time_s": 18.195,
+      "r_to_observation_ms": 640.6147999875245,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 3733,
+      "value": 2,
+      "observed_elapsed_s": 19.30544719999307,
+      "sent_samples": 3862,
+      "scheduled_r_time_s": 18.665,
+      "r_to_observation_ms": 640.4471999930693,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 3932,
+      "value": null,
+      "observed_elapsed_s": 19.7207994999917,
+      "sent_samples": 3945,
+      "scheduled_r_time_s": 19.66,
+      "r_to_observation_ms": 60.79949999169898,
+      "samples_sent_after_r": 12
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 4033,
+      "value": null,
+      "observed_elapsed_s": 20.225542399988626,
+      "sent_samples": 4046,
+      "scheduled_r_time_s": 20.165,
+      "r_to_observation_ms": 60.54239998862698,
+      "samples_sent_after_r": 12
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 3932,
+      "value": 0,
+      "observed_elapsed_s": 20.300656399995205,
+      "sent_samples": 4061,
+      "scheduled_r_time_s": 19.66,
+      "r_to_observation_ms": 640.6563999952049,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 4151,
+      "value": null,
+      "observed_elapsed_s": 20.765757199988002,
+      "sent_samples": 4154,
+      "scheduled_r_time_s": 20.755,
+      "r_to_observation_ms": 10.757199988002952,
+      "samples_sent_after_r": 2
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 4033,
+      "value": 2,
+      "observed_elapsed_s": 20.805579099993338,
+      "sent_samples": 4162,
+      "scheduled_r_time_s": 20.165,
+      "r_to_observation_ms": 640.5790999933388,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 4151,
+      "value": 2,
+      "observed_elapsed_s": 21.39585439999064,
+      "sent_samples": 4280,
+      "scheduled_r_time_s": 20.755,
+      "r_to_observation_ms": 640.8543999906407,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 4389,
+      "value": null,
+      "observed_elapsed_s": 21.985782099989592,
+      "sent_samples": 4398,
+      "scheduled_r_time_s": 21.945,
+      "r_to_observation_ms": 40.78209998959181,
+      "samples_sent_after_r": 8
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 4486,
+      "value": null,
+      "observed_elapsed_s": 22.485491799990996,
+      "sent_samples": 4498,
+      "scheduled_r_time_s": 22.43,
+      "r_to_observation_ms": 55.49179999099607,
+      "samples_sent_after_r": 11
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 4389,
+      "value": 1,
+      "observed_elapsed_s": 22.58574929999304,
+      "sent_samples": 4518,
+      "scheduled_r_time_s": 21.945,
+      "r_to_observation_ms": 640.7492999930398,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 4486,
+      "value": 2,
+      "observed_elapsed_s": 23.070655199990142,
+      "sent_samples": 4615,
+      "scheduled_r_time_s": 22.43,
+      "r_to_observation_ms": 640.6551999901424,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 4664,
+      "value": null,
+      "observed_elapsed_s": 23.360737899987726,
+      "sent_samples": 4673,
+      "scheduled_r_time_s": 23.32,
+      "r_to_observation_ms": 40.73789998772526,
+      "samples_sent_after_r": 8
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 4765,
+      "value": null,
+      "observed_elapsed_s": 23.885587400000077,
+      "sent_samples": 4778,
+      "scheduled_r_time_s": 23.825,
+      "r_to_observation_ms": 60.58740000007745,
+      "samples_sent_after_r": 12
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 4664,
+      "value": 1,
+      "observed_elapsed_s": 23.960682299992186,
+      "sent_samples": 4793,
+      "scheduled_r_time_s": 23.32,
+      "r_to_observation_ms": 640.6822999921858,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 4848,
+      "value": null,
+      "observed_elapsed_s": 24.250624299995252,
+      "sent_samples": 4851,
+      "scheduled_r_time_s": 24.24,
+      "r_to_observation_ms": 10.624299995253494,
+      "samples_sent_after_r": 2
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 4765,
+      "value": 2,
+      "observed_elapsed_s": 24.465622399991844,
+      "sent_samples": 4894,
+      "scheduled_r_time_s": 23.825,
+      "r_to_observation_ms": 640.6223999918445,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 4848,
+      "value": 2,
+      "observed_elapsed_s": 24.880488599999808,
+      "sent_samples": 4977,
+      "scheduled_r_time_s": 24.24,
+      "r_to_observation_ms": 640.4885999998094,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 5095,
+      "value": null,
+      "observed_elapsed_s": 25.485768399987137,
+      "sent_samples": 5098,
+      "scheduled_r_time_s": 25.475,
+      "r_to_observation_ms": 10.768399987135524,
+      "samples_sent_after_r": 2
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 5095,
+      "value": 3,
+      "observed_elapsed_s": 26.115757999999914,
+      "sent_samples": 5224,
+      "scheduled_r_time_s": 25.475,
+      "r_to_observation_ms": 640.757999999913,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 5213,
+      "value": null,
+      "observed_elapsed_s": 26.13066219999746,
+      "sent_samples": 5227,
+      "scheduled_r_time_s": 26.065,
+      "r_to_observation_ms": 65.66219999745826,
+      "samples_sent_after_r": 13
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 5213,
+      "value": 2,
+      "observed_elapsed_s": 26.705612899997504,
+      "sent_samples": 5342,
+      "scheduled_r_time_s": 26.065,
+      "r_to_observation_ms": 640.6128999975032,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 5395,
+      "value": null,
+      "observed_elapsed_s": 26.985792799998308,
+      "sent_samples": 5398,
+      "scheduled_r_time_s": 26.975,
+      "r_to_observation_ms": 10.79279999830618,
+      "samples_sent_after_r": 2
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 5395,
+      "value": 0,
+      "observed_elapsed_s": 27.615611999994144,
+      "sent_samples": 5524,
+      "scheduled_r_time_s": 26.975,
+      "r_to_observation_ms": 640.6119999941425,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 5536,
+      "value": null,
+      "observed_elapsed_s": 27.720579599990742,
+      "sent_samples": 5545,
+      "scheduled_r_time_s": 27.68,
+      "r_to_observation_ms": 40.579599990742565,
+      "samples_sent_after_r": 8
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 5536,
+      "value": 0,
+      "observed_elapsed_s": 28.320569999996223,
+      "sent_samples": 5665,
+      "scheduled_r_time_s": 27.68,
+      "r_to_observation_ms": 640.5699999962237,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 5666,
+      "value": null,
+      "observed_elapsed_s": 28.385381299987785,
+      "sent_samples": 5678,
+      "scheduled_r_time_s": 28.33,
+      "r_to_observation_ms": 55.38129998778629,
+      "samples_sent_after_r": 11
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 5666,
+      "value": 0,
+      "observed_elapsed_s": 28.971086199991987,
+      "sent_samples": 5795,
+      "scheduled_r_time_s": 28.33,
+      "r_to_observation_ms": 641.0861999919888,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 5799,
+      "value": null,
+      "observed_elapsed_s": 29.03581299999496,
+      "sent_samples": 5808,
+      "scheduled_r_time_s": 28.995,
+      "r_to_observation_ms": 40.81299999495869,
+      "samples_sent_after_r": 8
+    },
+    {
+      "kind": "BEAT",
+      "sample_index": 5799,
+      "value": 0,
+      "observed_elapsed_s": 29.63574259998859,
+      "sent_samples": 5928,
+      "scheduled_r_time_s": 28.995,
+      "r_to_observation_ms": 640.742599988588,
+      "samples_sent_after_r": 128
+    },
+    {
+      "kind": "PEAK",
+      "sample_index": 5931,
+      "value": null,
+      "observed_elapsed_s": 29.705596100000548,
+      "sent_samples": 5942,
+      "scheduled_r_time_s": 29.655,
+      "r_to_observation_ms": 50.59610000054704,
+      "samples_sent_after_r": 10
+    }
+  ],
+  "summary": {
+    "PEAK": {
+      "count": 42,
+      "median_ms": 45.62429999146822,
+      "p95_ms": 60.84094498818659,
+      "max_ms": 95.78629998664834
+    },
+    "BEAT": {
+      "count": 41,
+      "median_ms": 640.6565999984739,
+      "p95_ms": 640.9337999875424,
+      "max_ms": 641.0861999919888
+    }
+  }
+}

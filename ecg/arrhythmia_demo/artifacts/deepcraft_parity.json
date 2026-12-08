@@ -1,0 +1,24 @@
+{
+  "samples": 96,
+  "max_absolute_error": 6.67572021484375e-06,
+  "classification_agreement": 1.0,
+  "int16_wrapper_tested": true,
+  "fault_checks_tested": true,
+  "workspace_bytes": 40960,
+  "npu_accelerated": false,
+  "hardware_deployed": false,
+  "code_generation_command": [
+    "imc.exe",
+    "beat_cnn_studio.h5",
+    "--no-pre",
+    "--prefix",
+    "ECGAB_",
+    "--out-c-file",
+    "beat_model.c",
+    "--out-h-file",
+    "beat_model.h",
+    "--list-memory",
+    "--list-api",
+    "--list-summary"
+  ]
+}

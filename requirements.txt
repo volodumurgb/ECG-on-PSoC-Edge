@@ -1,0 +1,19 @@
+# One environment for the whole project (Python 3.14): ECG, PPG and the GUI.
+# Pins match the per-folder requirements files that the results were produced with.
+numpy==2.5.3
+scipy==1.18.1
+pandas==2.3.3
+wfdb==4.3.1
+pyserial==3.5
+scikit-learn==1.9.1
+matplotlib==3.11.2
+# ECG: CNN training, export and firmware checks
+torch==2.14.0
+onnx==1.23.2
+onnxruntime==1.30.0
+pyelftools==0.33
+# PPG: reference detectors for comparison
+neurokit2==0.2.13
+# GUI
+PySide6==6.12.0
+pyqtgraph==0.14.0

@@ -1,0 +1,108 @@
+{
+  "scope": "complete selected records; host TFLite AUTO/XNNPACK INT8 versus U55; same peak and SQI policy",
+  "detected_peaks": 7433,
+  "windows": 7430,
+  "same_class": 7416,
+  "same_quality_and_reasons": 7430,
+  "class_agreement": 0.9981157469717362,
+  "mismatches": [
+    {
+      "record": "200",
+      "peak": 53531,
+      "truth": "V",
+      "host": "N",
+      "board": "S"
+    },
+    {
+      "record": "200",
+      "peak": 153942,
+      "truth": "S",
+      "host": "N",
+      "board": "S"
+    },
+    {
+      "record": "200",
+      "peak": 159909,
+      "truth": "N",
+      "host": "N",
+      "board": "S"
+    },
+    {
+      "record": "200",
+      "peak": 191665,
+      "truth": "N",
+      "host": "N",
+      "board": "S"
+    },
+    {
+      "record": "200",
+      "peak": 194067,
+      "truth": "N",
+      "host": "N",
+      "board": "S"
+    },
+    {
+      "record": "200",
+      "peak": 237014,
+      "truth": "N",
+      "host": "N",
+      "board": "S"
+    },
+    {
+      "record": "200",
+      "peak": 252710,
+      "truth": "N",
+      "host": "N",
+      "board": "S"
+    },
+    {
+      "record": "200",
+      "peak": 291272,
+      "truth": "N",
+      "host": "N",
+      "board": "S"
+    },
+    {
+      "record": "200",
+      "peak": 295848,
+      "truth": "N",
+      "host": "S",
+      "board": "N"
+    },
+    {
+      "record": "214",
+      "peak": 109899,
+      "truth": "V",
+      "host": "V",
+      "board": "S"
+    },
+    {
+      "record": "214",
+      "peak": 212253,
+      "truth": "B",
+      "host": "N",
+      "board": "B"
+    },
+    {
+      "record": "214",
+      "peak": 284254,
+      "truth": "B",
+      "host": "N",
+      "board": "B"
+    },
+    {
+      "record": "214",
+      "peak": 331761,
+      "truth": "B",
+      "host": "B",
+      "board": "N"
+    },
+    {
+      "record": "222",
+      "peak": 353921,
+      "truth": "N",
+      "host": "N",
+      "board": "S"
+    }
+  ]
+}

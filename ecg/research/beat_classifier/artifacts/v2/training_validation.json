@@ -1,0 +1,106 @@
+{
+  "settings": {
+    "architecture": "8k",
+    "config": {
+      "channels": [
+        8,
+        12,
+        16
+      ],
+      "hidden": 24
+    },
+    "seed": 20261120,
+    "epochs": 32,
+    "samples_per_epoch": 16384,
+    "shift_samples": 24,
+    "wave_noise_std": 0.025,
+    "rr_noise_std": 0.035,
+    "sampler_exponent": -0.7,
+    "batch_size": 256,
+    "lr": 0.002,
+    "weight_decay": 0.001,
+    "threads": 4,
+    "selection": "validation macro-F1; no test data read",
+    "torch": "2.14.0+cpu",
+    "data_sha256": {
+      "train": "bd66fc6f2143c68aac2522f97c0ce5a484e85e54382c8e9194f46b70c5e67469",
+      "validation": "c7970a8e65934d24387aa69f0cf5441dc701005428a39482dda1a4b416740220"
+    },
+    "source_sha256": "dce82974fa9ccccc022c699ae594bff6599a33e4e862225df2d65870b8766c12",
+    "model_source_sha256": "4e7b667a09bd49072ef6a0ef9d4ef895f7e0dd16c7558fa079059a5b9928974a",
+    "rr_mode": "ema"
+  },
+  "parameters": 7984,
+  "validation": {
+    "count": 7957,
+    "accuracy": 0.7529219555108709,
+    "macro_f1": 0.7460523235920576,
+    "confusion": [
+      [
+        3760,
+        36,
+        10,
+        1704
+      ],
+      [
+        22,
+        165,
+        3,
+        16
+      ],
+      [
+        1,
+        19,
+        53,
+        3
+      ],
+      [
+        147,
+        3,
+        2,
+        2013
+      ]
+    ],
+    "classes": {
+      "N": {
+        "precision": 0.9567430025445293,
+        "recall": 0.6823956442831216,
+        "f1-score": 0.7966101694915254,
+        "support": 5510.0
+      },
+      "S": {
+        "precision": 0.7399103139013453,
+        "recall": 0.8009708737864077,
+        "f1-score": 0.7692307692307693,
+        "support": 206.0
+      },
+      "V": {
+        "precision": 0.7794117647058824,
+        "recall": 0.6973684210526315,
+        "f1-score": 0.7361111111111112,
+        "support": 76.0
+      },
+      "B": {
+        "precision": 0.5388115631691649,
+        "recall": 0.9297921478060046,
+        "f1-score": 0.6822572445348246,
+        "support": 2165.0
+      },
+      "accuracy": 0.7529219555108709,
+      "macro avg": {
+        "precision": 0.7537191610802305,
+        "recall": 0.7776317717320413,
+        "f1-score": 0.7460523235920576,
+        "support": 7957.0
+      },
+      "weighted avg": {
+        "precision": 0.8357217289258416,
+        "recall": 0.7529219555108709,
+        "f1-score": 0.7642094949380649,
+        "support": 7957.0
+      }
+    }
+  },
+  "checkpoint_sha256": "1c5609cda825e0ccc4ae900629b80b16814061fcd81f69e330bc8cccf1e5a711",
+  "elapsed_s": 74.0181975000014
+}

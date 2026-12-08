@@ -1,0 +1,31 @@
+{
+  "architecture": "8k",
+  "config": {
+    "channels": [
+      8,
+      12,
+      16
+    ],
+    "hidden": 24
+  },
+  "seed": 20261120,
+  "epochs": 32,
+  "samples_per_epoch": 16384,
+  "shift_samples": 24,
+  "wave_noise_std": 0.025,
+  "rr_noise_std": 0.035,
+  "sampler_exponent": -0.7,
+  "batch_size": 256,
+  "lr": 0.002,
+  "weight_decay": 0.001,
+  "threads": 4,
+  "selection": "validation macro-F1; no test data read",
+  "torch": "2.14.0+cpu",
+  "data_sha256": {
+    "train": "bd66fc6f2143c68aac2522f97c0ce5a484e85e54382c8e9194f46b70c5e67469",
+    "validation": "c7970a8e65934d24387aa69f0cf5441dc701005428a39482dda1a4b416740220"
+  },
+  "source_sha256": "dce82974fa9ccccc022c699ae594bff6599a33e4e862225df2d65870b8766c12",
+  "model_source_sha256": "4e7b667a09bd49072ef6a0ef9d4ef895f7e0dd16c7558fa079059a5b9928974a",
+  "rr_mode": "ema"
+}

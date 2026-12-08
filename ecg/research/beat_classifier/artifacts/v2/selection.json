@@ -1,0 +1,1097 @@
+{
+  "selected": "8k-shift24-20261120",
+  "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-shift24-20261120\\model.pth",
+  "sha256": "1c5609cda825e0ccc4ae900629b80b16814061fcd81f69e330bc8cccf1e5a711",
+  "rule": "reference validation macro-F1 >= historical baseline - .02; smallest model within .02 of best validation V F1, then best V F1; four-way argmax",
+  "validation_records": [
+    "108",
+    "114",
+    "118",
+    "220"
+  ],
+  "fresh_independent_final_evaluation": false,
+  "historical_test_read_before_decision": false,
+  "validation": {
+    "historical_8k": {
+      "checkpoint": "D:\\science\\ScienceProject\\output\\ECG-on-PSoC-Edge\\research\\beat_classifier\\artifacts\\compact.pth",
+      "sha256": "5e9394c512390b57616287cf85192b9e20ba69dcb87a8b240c2aa256c7d043da",
+      "parameters": 7984,
+      "rr_mode": "ema",
+      "reference": {
+        "count": 7957,
+        "accuracy": 0.7460098026894558,
+        "macro_f1": 0.619724145622103,
+        "confusion": [
+          [
+            3752,
+            32,
+            13,
+            1713
+          ],
+          [
+            30,
+            103,
+            54,
+            19
+          ],
+          [
+            4,
+            18,
+            54,
+            0
+          ],
+          [
+            78,
+            0,
+            60,
+            2027
+          ]
+        ],
+        "classes": {
+          "N": {
+            "precision": 0.9710144927536232,
+            "recall": 0.6809437386569873,
+            "f1-score": 0.8005120546191594,
+            "support": 5510.0
+          },
+          "S": {
+            "precision": 0.673202614379085,
+            "recall": 0.5,
+            "f1-score": 0.5738161559888579,
+            "support": 206.0
+          },
+          "V": {
+            "precision": 0.2983425414364641,
+            "recall": 0.7105263157894737,
+            "f1-score": 0.42023346303501946,
+            "support": 76.0
+          },
+          "B": {
+            "precision": 0.5392391593508912,
+            "recall": 0.9362586605080832,
+            "f1-score": 0.6843349088453747,
+            "support": 2165.0
+          },
+          "accuracy": 0.7460098026894558,
+          "macro avg": {
+            "precision": 0.6204497019800159,
+            "recall": 0.706932178738636,
+            "f1-score": 0.619724145622103,
+            "support": 7957.0
+          },
+          "weighted avg": {
+            "precision": 0.8393988195021246,
+            "recall": 0.7460098026894558,
+            "f1-score": 0.7594005743277832,
+            "support": 7957.0
+          }
+        },
+        "V_counts": {
+          "tp": 54,
+          "fp": 127,
+          "fn": 22,
+          "fp_per_hour": 63.30461538461538,
+          "hours": 2.006172839506173
+        }
+      },
+      "matched_fp_budget": {
+        "threshold": 0.11920166015625,
+        "tp": 54,
+        "fp": 118,
+        "recall": 0.7105263157894737,
+        "fp_per_hour": 58.818461538461534
+      }
+    },
+    "23k-20261119": {
+      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\23k-20261119\\model.pth",
+      "sha256": "78eb88d0ccea1c4e402283a43a9ffa677d2a437b67066657c718b172c3351b87",
+      "parameters": 22696,
+      "rr_mode": "ema",
+      "reference": {
+        "count": 7957,
+        "accuracy": 0.670981525700641,
+        "macro_f1": 0.6175144402756756,
+        "confusion": [
+          [
+            3844,
+            59,
+            98,
+            1509
+          ],
+          [
+            25,
+            177,
+            1,
+            3
+          ],
+          [
+            1,
+            20,
+            55,
+            0
+          ],
+          [
+            883,
+            8,
+            11,
+            1263
+          ]
+        ],
+        "classes": {
+          "N": {
+            "precision": 0.8087523669261519,
+            "recall": 0.6976406533575318,
+            "f1-score": 0.7490987040826269,
+            "support": 5510.0
+          },
+          "S": {
+            "precision": 0.6704545454545454,
+            "recall": 0.8592233009708737,
+            "f1-score": 0.7531914893617021,
+            "support": 206.0
+          },
+          "V": {
+            "precision": 0.3333333333333333,
+            "recall": 0.7236842105263158,
+            "f1-score": 0.45643153526970953,
+            "support": 76.0
+          },
+          "B": {
+            "precision": 0.45513513513513515,
+            "recall": 0.5833718244803695,
+            "f1-score": 0.511336032388664,
+            "support": 2165.0
+          },
+          "accuracy": 0.670981525700641,
+          "macro avg": {
+            "precision": 0.5669188452122914,
+            "recall": 0.7159799973337727,
+            "f1-score": 0.6175144402756756,
+            "support": 7957.0
+          },
+          "weighted avg": {
+            "precision": 0.7044162472071929,
+            "recall": 0.670981525700641,
+            "f1-score": 0.6817170558132136,
+            "support": 7957.0
+          }
+        },
+        "V_counts": {
+          "tp": 55,
+          "fp": 110,
+          "fn": 21,
+          "fp_per_hour": 54.83076923076923,
+          "hours": 2.006172839506173
+        }
+      },
+      "matched_fp_budget": {
+        "threshold": 1.0618822574615479,
+        "tp": 55,
+        "fp": 36,
+        "recall": 0.7236842105263158,
+        "fp_per_hour": 17.944615384615386
+      }
+    },
+    "23k-20261120": {
+      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\23k-20261120\\model.pth",
+      "sha256": "c8171d906750dfe1d6c04609b947a74ca9818f3d333f674e1ffada9572f4c044",
+      "parameters": 22696,
+      "rr_mode": "ema",
+      "reference": {
+        "count": 7957,
+        "accuracy": 0.7367098152570064,
+        "macro_f1": 0.6555421061306894,
+        "confusion": [
+          [
+            3610,
+            35,
+            44,
+            1821
+          ],
+          [
+            38,
+            123,
+            7,
+            38
+          ],
+          [
+            2,
+            20,
+            49,
+            5
+          ],
+          [
+            72,
+            0,
+            13,
+            2080
+          ]
+        ],
+        "classes": {
+          "N": {
+            "precision": 0.9699086512627619,
+            "recall": 0.6551724137931034,
+            "f1-score": 0.7820623916811091,
+            "support": 5510.0
+          },
+          "S": {
+            "precision": 0.6910112359550562,
+            "recall": 0.5970873786407767,
+            "f1-score": 0.640625,
+            "support": 206.0
+          },
+          "V": {
+            "precision": 0.4336283185840708,
+            "recall": 0.6447368421052632,
+            "f1-score": 0.5185185185185185,
+            "support": 76.0
+          },
+          "B": {
+            "precision": 0.5273833671399595,
+            "recall": 0.9607390300230947,
+            "f1-score": 0.6809625143231298,
+            "support": 2165.0
+          },
+          "accuracy": 0.7367098152570064,
+          "macro avg": {
+            "precision": 0.6554828932354622,
+            "recall": 0.7144339161405595,
+            "f1-score": 0.6555421061306894,
+            "support": 7957.0
+          },
+          "weighted avg": {
+            "precision": 0.83716045307716,
+            "recall": 0.7367098152570064,
+            "f1-score": 0.7483754906472158,
+            "support": 7957.0
+          }
+        },
+        "V_counts": {
+          "tp": 49,
+          "fp": 64,
+          "fn": 27,
+          "fp_per_hour": 31.90153846153846,
+          "hours": 2.006172839506173
+        }
+      },
+      "matched_fp_budget": {
+        "threshold": -0.04956459999084473,
+        "tp": 51,
+        "fp": 65,
+        "recall": 0.6710526315789473,
+        "fp_per_hour": 32.4
+      }
+    },
+    "61k-20261119": {
+      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\61k-20261119\\model.pth",
+      "sha256": "cbcca2b901fb854d24420e1f580250a8eaa024a9fe55539e19a7ef5a8fb33ef2",
+      "parameters": 61076,
+      "rr_mode": "ema",
+      "reference": {
+        "count": 7957,
+        "accuracy": 0.7594570818147544,
+        "macro_f1": 0.6174080485644202,
+        "confusion": [
+          [
+            3786,
+            49,
+            198,
+            1477
+          ],
+          [
+            24,
+            136,
+            29,
+            17
+          ],
+          [
+            1,
+            21,
+            54,
+            0
+          ],
+          [
+            71,
+            0,
+            27,
+            2067
+          ]
+        ],
+        "classes": {
+          "N": {
+            "precision": 0.9752704791344667,
+            "recall": 0.6871143375680581,
+            "f1-score": 0.8062180579216355,
+            "support": 5510.0
+          },
+          "S": {
+            "precision": 0.6601941747572816,
+            "recall": 0.6601941747572816,
+            "f1-score": 0.6601941747572816,
+            "support": 206.0
+          },
+          "V": {
+            "precision": 0.17532467532467533,
+            "recall": 0.7105263157894737,
+            "f1-score": 0.28125,
+            "support": 76.0
+          },
+          "B": {
+            "precision": 0.5804549283909014,
+            "recall": 0.9547344110854503,
+            "f1-score": 0.7219699615787636,
+            "support": 2165.0
+          },
+          "accuracy": 0.7594570818147544,
+          "macro avg": {
+            "precision": 0.5978110644018313,
+            "recall": 0.7531423098000659,
+            "f1-score": 0.6174080485644202,
+            "support": 7957.0
+          },
+          "weighted avg": {
+            "precision": 0.8520485026168013,
+            "recall": 0.7594570818147544,
+            "f1-score": 0.7745006241003185,
+            "support": 7957.0
+          }
+        },
+        "V_counts": {
+          "tp": 54,
+          "fp": 254,
+          "fn": 22,
+          "fp_per_hour": 126.60923076923076,
+          "hours": 2.006172839506173
+        }
+      },
+      "matched_fp_budget": {
+        "threshold": 1.4563791751861572,
+        "tp": 54,
+        "fp": 90,
+        "recall": 0.7105263157894737,
+        "fp_per_hour": 44.86153846153846
+      }
+    },
+    "61k-20261120": {
+      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\61k-20261120\\model.pth",
+      "sha256": "f8bb09fbff58294dd5b40b03d72f6fdf89f6203e39d5e6e34a17ef65db22d08f",
+      "parameters": 61076,
+      "rr_mode": "ema",
+      "reference": {
+        "count": 7957,
+        "accuracy": 0.7204976750031419,
+        "macro_f1": 0.6235715846271724,
+        "confusion": [
+          [
+            3772,
+            45,
+            21,
+            1672
+          ],
+          [
+            26,
+            127,
+            48,
+            5
+          ],
+          [
+            0,
+            20,
+            56,
+            0
+          ],
+          [
+            334,
+            0,
+            53,
+            1778
+          ]
+        ],
+        "classes": {
+          "N": {
+            "precision": 0.9128751210067764,
+            "recall": 0.6845735027223231,
+            "f1-score": 0.7824102883219249,
+            "support": 5510.0
+          },
+          "S": {
+            "precision": 0.6614583333333334,
+            "recall": 0.616504854368932,
+            "f1-score": 0.6381909547738693,
+            "support": 206.0
+          },
+          "V": {
+            "precision": 0.3146067415730337,
+            "recall": 0.7368421052631579,
+            "f1-score": 0.4409448818897638,
+            "support": 76.0
+          },
+          "B": {
+            "precision": 0.514616497829233,
+            "recall": 0.8212471131639723,
+            "f1-score": 0.6327402135231317,
+            "support": 2165.0
+          },
+          "accuracy": 0.7204976750031419,
+          "macro avg": {
+            "precision": 0.6008891734355941,
+            "recall": 0.7147918938795963,
+            "f1-score": 0.6235715846271724,
+            "support": 7957.0
+          },
+          "weighted avg": {
+            "precision": 0.7922907080022425,
+            "recall": 0.7204976750031419,
+            "f1-score": 0.7346917680832507,
+            "support": 7957.0
+          }
+        },
+        "V_counts": {
+          "tp": 56,
+          "fp": 122,
+          "fn": 20,
+          "fp_per_hour": 60.81230769230769,
+          "hours": 2.006172839506173
+        }
+      },
+      "matched_fp_budget": {
+        "threshold": 0.1535799503326416,
+        "tp": 56,
+        "fp": 109,
+        "recall": 0.7368421052631579,
+        "fp_per_hour": 54.332307692307694
+      }
+    },
+    "8k-20261119": {
+      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-20261119\\model.pth",
+      "sha256": "66b867aec38ce4382ad40ff51396ed289942aa85dc3dbb4c23ec9bf27825ad76",
+      "parameters": 7984,
+      "rr_mode": "ema",
+      "reference": {
+        "count": 7957,
+        "accuracy": 0.7080557999245947,
+        "macro_f1": 0.6127437697157625,
+        "confusion": [
+          [
+            3842,
+            18,
+            80,
+            1570
+          ],
+          [
+            31,
+            124,
+            40,
+            11
+          ],
+          [
+            2,
+            20,
+            53,
+            1
+          ],
+          [
+            534,
+            0,
+            16,
+            1615
+          ]
+        ],
+        "classes": {
+          "N": {
+            "precision": 0.8713994102971195,
+            "recall": 0.6972776769509982,
+            "f1-score": 0.7746748664179857,
+            "support": 5510.0
+          },
+          "S": {
+            "precision": 0.7654320987654321,
+            "recall": 0.6019417475728155,
+            "f1-score": 0.6739130434782609,
+            "support": 206.0
+          },
+          "V": {
+            "precision": 0.2804232804232804,
+            "recall": 0.6973684210526315,
+            "f1-score": 0.4,
+            "support": 76.0
+          },
+          "B": {
+            "precision": 0.5051610885204879,
+            "recall": 0.745958429561201,
+            "f1-score": 0.6023871689668034,
+            "support": 2165.0
+          },
+          "accuracy": 0.7080557999245947,
+          "macro avg": {
+            "precision": 0.60560396950158,
+            "recall": 0.6856365687844115,
+            "f1-score": 0.6127437697157625,
+            "support": 7957.0
+          },
+          "weighted avg": {
+            "precision": 0.7633625347545349,
+            "recall": 0.7080557999245947,
+            "f1-score": 0.7216102578525515,
+            "support": 7957.0
+          }
+        },
+        "V_counts": {
+          "tp": 53,
+          "fp": 136,
+          "fn": 23,
+          "fp_per_hour": 67.79076923076923,
+          "hours": 2.006172839506173
+        }
+      },
+      "matched_fp_budget": {
+        "threshold": 0.7907439470291138,
+        "tp": 53,
+        "fp": 73,
+        "recall": 0.6973684210526315,
+        "fp_per_hour": 36.387692307692305
+      }
+    },
+    "8k-20261120": {
+      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-20261120\\model.pth",
+      "sha256": "7690b5d4adcceee62ee26be6454d70b31a4a463ad0b87c58fc6ccbadc1229275",
+      "parameters": 7984,
+      "rr_mode": "ema",
+      "reference": {
+        "count": 7957,
+        "accuracy": 0.7623476184491642,
+        "macro_f1": 0.7208958638722506,
+        "confusion": [
+          [
+            3877,
+            13,
+            4,
+            1616
+          ],
+          [
+            33,
+            132,
+            20,
+            21
+          ],
+          [
+            1,
+            17,
+            50,
+            8
+          ],
+          [
+            158,
+            0,
+            0,
+            2007
+          ]
+        ],
+        "classes": {
+          "N": {
+            "precision": 0.9528139592037356,
+            "recall": 0.7036297640653357,
+            "f1-score": 0.8094790687963253,
+            "support": 5510.0
+          },
+          "S": {
+            "precision": 0.8148148148148148,
+            "recall": 0.6407766990291263,
+            "f1-score": 0.717391304347826,
+            "support": 206.0
+          },
+          "V": {
+            "precision": 0.6756756756756757,
+            "recall": 0.6578947368421053,
+            "f1-score": 0.6666666666666666,
+            "support": 76.0
+          },
+          "B": {
+            "precision": 0.5495618838992333,
+            "recall": 0.9270207852193996,
+            "f1-score": 0.6900464156781846,
+            "support": 2165.0
+          },
+          "accuracy": 0.7623476184491642,
+          "macro avg": {
+            "precision": 0.7482165833983649,
+            "recall": 0.7323304962889917,
+            "f1-score": 0.7208958638722506,
+            "support": 7957.0
+          },
+          "weighted avg": {
+            "precision": 0.8368743995296754,
+            "recall": 0.7623476184491642,
+            "f1-score": 0.7732348164350057,
+            "support": 7957.0
+          }
+        },
+        "V_counts": {
+          "tp": 50,
+          "fp": 24,
+          "fn": 26,
+          "fp_per_hour": 11.963076923076922,
+          "hours": 2.006172839506173
+        }
+      },
+      "matched_fp_budget": {
+        "threshold": -1.5635197162628174,
+        "tp": 66,
+        "fp": 124,
+        "recall": 0.868421052631579,
+        "fp_per_hour": 61.809230769230766
+      }
+    },
+    "8k-detected-20261120": {
+      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-detected-20261120\\model.pth",
+      "sha256": "5192f3e4ddfd1630266c11ef15f57cd2da9205e130ff8c8a704f3d8eaa512fec",
+      "parameters": 7984,
+      "rr_mode": "ema",
+      "reference": {
+        "count": 7957,
+        "accuracy": 0.7277868543420887,
+        "macro_f1": 0.581647236370705,
+        "confusion": [
+          [
+            3931,
+            91,
+            213,
+            1275
+          ],
+          [
+            28,
+            138,
+            21,
+            19
+          ],
+          [
+            2,
+            19,
+            55,
+            0
+          ],
+          [
+            467,
+            1,
+            30,
+            1667
+          ]
+        ],
+        "classes": {
+          "N": {
+            "precision": 0.8877597109304426,
+            "recall": 0.7134301270417422,
+            "f1-score": 0.7911048500704367,
+            "support": 5510.0
+          },
+          "S": {
+            "precision": 0.5542168674698795,
+            "recall": 0.6699029126213593,
+            "f1-score": 0.6065934065934065,
+            "support": 206.0
+          },
+          "V": {
+            "precision": 0.1724137931034483,
+            "recall": 0.7236842105263158,
+            "f1-score": 0.27848101265822783,
+            "support": 76.0
+          },
+          "B": {
+            "precision": 0.5629854778790949,
+            "recall": 0.7699769053117783,
+            "f1-score": 0.6504096761607491,
+            "support": 2165.0
+          },
+          "accuracy": 0.7277868543420887,
+          "macro avg": {
+            "precision": 0.5443439623457164,
+            "recall": 0.7192485388752989,
+            "f1-score": 0.581647236370705,
+            "support": 7957.0
+          },
+          "weighted avg": {
+            "precision": 0.7839250584151862,
+            "recall": 0.7277868543420887,
+            "f1-score": 0.7431503671605372,
+            "support": 7957.0
+          }
+        },
+        "V_counts": {
+          "tp": 55,
+          "fp": 264,
+          "fn": 21,
+          "fp_per_hour": 131.59384615384616,
+          "hours": 2.006172839506173
+        }
+      },
+      "matched_fp_budget": {
+        "threshold": 1.2474408149719238,
+        "tp": 55,
+        "fp": 102,
+        "recall": 0.7236842105263158,
+        "fp_per_hour": 50.84307692307692
+      }
+    },
+    "8k-median-20261120": {
+      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-median-20261120\\model.pth",
+      "sha256": "2745ee08c9d7d0ee719d61cad8b1ec4a32d3382d36d47e6f5b18e6a9fc8c2e3a",
+      "parameters": 7984,
+      "rr_mode": "median8",
+      "reference": {
+        "count": 7957,
+        "accuracy": 0.7545557370868418,
+        "macro_f1": 0.7177623996265258,
+        "confusion": [
+          [
+            3868,
+            20,
+            6,
+            1616
+          ],
+          [
+            33,
+            137,
+            15,
+            21
+          ],
+          [
+            2,
+            17,
+            49,
+            8
+          ],
+          [
+            214,
+            1,
+            0,
+            1950
+          ]
+        ],
+        "classes": {
+          "N": {
+            "precision": 0.9395190672820014,
+            "recall": 0.7019963702359346,
+            "f1-score": 0.8035732834735639,
+            "support": 5510.0
+          },
+          "S": {
+            "precision": 0.7828571428571428,
+            "recall": 0.6650485436893204,
+            "f1-score": 0.7191601049868767,
+            "support": 206.0
+          },
+          "V": {
+            "precision": 0.7,
+            "recall": 0.6447368421052632,
+            "f1-score": 0.6712328767123288,
+            "support": 76.0
+          },
+          "B": {
+            "precision": 0.5424200278164116,
+            "recall": 0.9006928406466512,
+            "f1-score": 0.6770833333333334,
+            "support": 2165.0
+          },
+          "accuracy": 0.7545557370868418,
+          "macro avg": {
+            "precision": 0.741199059488889,
+            "recall": 0.7281186491692924,
+            "f1-score": 0.7177623996265258,
+            "support": 7957.0
+          },
+          "weighted avg": {
+            "precision": 0.8251298218392523,
+            "recall": 0.7545557370868418,
+            "f1-score": 0.7657075391307575,
+            "support": 7957.0
+          }
+        },
+        "V_counts": {
+          "tp": 49,
+          "fp": 21,
+          "fn": 27,
+          "fp_per_hour": 10.467692307692307,
+          "hours": 2.006172839506173
+        }
+      },
+      "matched_fp_budget": {
+        "threshold": -1.2929315567016602,
+        "tp": 60,
+        "fp": 102,
+        "recall": 0.7894736842105263,
+        "fp_per_hour": 50.84307692307692
+      }
+    },
+    "8k-patient-20261120": {
+      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-patient-20261120\\model.pth",
+      "sha256": "f9e83183718c3f35a1f96543364838d8258993334c2cfe6fc2f67b50d9294736",
+      "parameters": 7984,
+      "rr_mode": "ema",
+      "reference": {
+        "count": 7957,
+        "accuracy": 0.744250345607641,
+        "macro_f1": 0.6513730313026086,
+        "confusion": [
+          [
+            3854,
+            33,
+            9,
+            1614
+          ],
+          [
+            26,
+            110,
+            60,
+            10
+          ],
+          [
+            1,
+            20,
+            55,
+            0
+          ],
+          [
+            259,
+            0,
+            3,
+            1903
+          ]
+        ],
+        "classes": {
+          "N": {
+            "precision": 0.9309178743961353,
+            "recall": 0.6994555353901997,
+            "f1-score": 0.7987564766839378,
+            "support": 5510.0
+          },
+          "S": {
+            "precision": 0.6748466257668712,
+            "recall": 0.5339805825242718,
+            "f1-score": 0.5962059620596206,
+            "support": 206.0
+          },
+          "V": {
+            "precision": 0.4330708661417323,
+            "recall": 0.7236842105263158,
+            "f1-score": 0.541871921182266,
+            "support": 76.0
+          },
+          "B": {
+            "precision": 0.5395520272185994,
+            "recall": 0.8789838337182448,
+            "f1-score": 0.66865776528461,
+            "support": 2165.0
+          },
+          "accuracy": 0.744250345607641,
+          "macro avg": {
+            "precision": 0.6445968483808345,
+            "recall": 0.709026040539758,
+            "f1-score": 0.6513730313026086,
+            "support": 7957.0
+          },
+          "weighted avg": {
+            "precision": 0.8130475578215056,
+            "recall": 0.744250345607641,
+            "f1-score": 0.7556607945914052,
+            "support": 7957.0
+          }
+        },
+        "V_counts": {
+          "tp": 55,
+          "fp": 72,
+          "fn": 21,
+          "fp_per_hour": 35.88923076923077,
+          "hours": 2.006172839506173
+        }
+      },
+      "matched_fp_budget": {
+        "threshold": 0.21709823608398438,
+        "tp": 55,
+        "fp": 68,
+        "recall": 0.7236842105263158,
+        "fp_per_hour": 33.895384615384614
+      }
+    },
+    "8k-shift24-20261119": {
+      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-shift24-20261119\\model.pth",
+      "sha256": "e9b958d65b4fd030cf7f78066ab9f6c23cae0aef01c173d5ecde6b21949db04a",
+      "parameters": 7984,
+      "rr_mode": "ema",
+      "reference": {
+        "count": 7957,
+        "accuracy": 0.6858112353902225,
+        "macro_f1": 0.6224937017401176,
+        "confusion": [
+          [
+            3865,
+            16,
+            36,
+            1593
+          ],
+          [
+            36,
+            123,
+            45,
+            2
+          ],
+          [
+            2,
+            16,
+            56,
+            2
+          ],
+          [
+            741,
+            3,
+            8,
+            1413
+          ]
+        ],
+        "classes": {
+          "N": {
+            "precision": 0.8322566752799311,
+            "recall": 0.7014519056261344,
+            "f1-score": 0.7612763442978137,
+            "support": 5510.0
+          },
+          "S": {
+            "precision": 0.7784810126582279,
+            "recall": 0.5970873786407767,
+            "f1-score": 0.6758241758241759,
+            "support": 206.0
+          },
+          "V": {
+            "precision": 0.38620689655172413,
+            "recall": 0.7368421052631579,
+            "f1-score": 0.5067873303167421,
+            "support": 76.0
+          },
+          "B": {
+            "precision": 0.46943521594684384,
+            "recall": 0.6526558891454965,
+            "f1-score": 0.5460869565217391,
+            "support": 2165.0
+          },
+          "accuracy": 0.6858112353902225,
+          "macro avg": {
+            "precision": 0.6165949501091817,
+            "recall": 0.6720093196688913,
+            "f1-score": 0.6224937017401176,
+            "support": 7957.0
+          },
+          "weighted avg": {
+            "precision": 0.7278849234715175,
+            "recall": 0.6858112353902225,
+            "f1-score": 0.6980830131047344,
+            "support": 7957.0
+          }
+        },
+        "V_counts": {
+          "tp": 56,
+          "fp": 89,
+          "fn": 20,
+          "fp_per_hour": 44.363076923076925,
+          "hours": 2.006172839506173
+        }
+      },
+      "matched_fp_budget": {
+        "threshold": -0.4110982418060303,
+        "tp": 58,
+        "fp": 125,
+        "recall": 0.7631578947368421,
+        "fp_per_hour": 62.30769230769231
+      }
+    },
+    "8k-shift24-20261120": {
+      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-shift24-20261120\\model.pth",
+      "sha256": "1c5609cda825e0ccc4ae900629b80b16814061fcd81f69e330bc8cccf1e5a711",
+      "parameters": 7984,
+      "rr_mode": "ema",
+      "reference": {
+        "count": 7957,
+        "accuracy": 0.7529219555108709,
+        "macro_f1": 0.7460523235920576,
+        "confusion": [
+          [
+            3760,
+            36,
+            10,
+            1704
+          ],
+          [
+            22,
+            165,
+            3,
+            16
+          ],
+          [
+            1,
+            19,
+            53,
+            3
+          ],
+          [
+            147,
+            3,
+            2,
+            2013
+          ]
+        ],
+        "classes": {
+          "N": {
+            "precision": 0.9567430025445293,
+            "recall": 0.6823956442831216,
+            "f1-score": 0.7966101694915254,
+            "support": 5510.0
+          },
+          "S": {
+            "precision": 0.7399103139013453,
+            "recall": 0.8009708737864077,
+            "f1-score": 0.7692307692307693,
+            "support": 206.0
+          },
+          "V": {
+            "precision": 0.7794117647058824,
+            "recall": 0.6973684210526315,
+            "f1-score": 0.7361111111111112,
+            "support": 76.0
+          },
+          "B": {
+            "precision": 0.5388115631691649,
+            "recall": 0.9297921478060046,
+            "f1-score": 0.6822572445348246,
+            "support": 2165.0
+          },
+          "accuracy": 0.7529219555108709,
+          "macro avg": {
+            "precision": 0.7537191610802305,
+            "recall": 0.7776317717320413,
+            "f1-score": 0.7460523235920576,
+            "support": 7957.0
+          },
+          "weighted avg": {
+            "precision": 0.8357217289258416,
+            "recall": 0.7529219555108709,
+            "f1-score": 0.7642094949380649,
+            "support": 7957.0
+          }
+        },
+        "V_counts": {
+          "tp": 53,
+          "fp": 15,
+          "fn": 23,
+          "fp_per_hour": 7.476923076923077,
+          "hours": 2.006172839506173
+        }
+      },
+      "matched_fp_budget": {
+        "threshold": -1.2640066146850586,
+        "tp": 58,
+        "fp": 82,
+        "recall": 0.7631578947368421,
+        "fp_per_hour": 40.87384615384615
+      }
+    }
+  },
+  "threshold_scope": "matched-FP margin thresholds are analysis only; embedded export keeps argmax"
+}

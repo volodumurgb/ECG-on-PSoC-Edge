@@ -1,0 +1,62 @@
+{
+  "samples": 256,
+  "warmups": 8,
+  "pc_processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "pc_threads": 1,
+  "pc_compiler": "16.1.0",
+  "pc_preprocess": {
+    "mean_us": 53.55859375,
+    "p50_us": 49.4,
+    "p95_us": 67.7,
+    "max_us": 781.2
+  },
+  "pc_inference": {
+    "mean_us": 194.115625,
+    "p50_us": 189.6,
+    "p95_us": 220.9,
+    "max_us": 311.7
+  },
+  "pc_pytorch_max_abs_logit_error": 7.62939453125e-06,
+  "same_class_count_pc_mcu_pytorch": 256,
+  "mcu_core_hz": 400000000,
+  "mcu_preprocess": {
+    "mean_us": 137.421875,
+    "p50_us": 137.0,
+    "p95_us": 138.0,
+    "max_us": 138.0
+  },
+  "mcu_inference": {
+    "mean_us": 3961.9296875,
+    "p50_us": 3962.0,
+    "p95_us": 3965.25,
+    "max_us": 3969.0
+  },
+  "mcu_workspace_bytes": 16384,
+  "mcu_elf": {
+    "flash_load_bytes": 43748,
+    "static_ram_bytes": 22532,
+    "static_ram_sections": {
+      ".data": 108,
+      ".cy_socmem_data": 88,
+      ".app_code_itcm": 736,
+      ".ram_vectors": 760,
+      ".noinit": 120,
+      ".bss": 20132,
+      ".cy_sharedmem": 588
+    }
+  },
+  "mcu_heap_break_bytes": 0,
+  "mcu_stack_watermark_bytes": 208,
+  "mcu_peak_ram_bound_bytes": 22740,
+  "uart_round_trip": {
+    "mean_us": 53097.36640625,
+    "p50_us": 53018.15,
+    "p95_us": 53740.8,
+    "max_us": 54255.5
+  },
+  "mcu_unusable_probes": 2,
+  "energy_measured": false,
+  "npu": false,
+  "scope": "256 balanced historical-test windows; 8 warmups; native float32 C; inference excludes normalization and UART",
+  "parameters": 7984
+}

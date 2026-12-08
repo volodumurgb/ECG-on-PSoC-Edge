@@ -1,0 +1,30 @@
+{
+  "channel": "pleth_3",
+  "subjects": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "samples": 1610633,
+  "signal_s": 16106.33,
+  "requested_speed": 40.0,
+  "achieved_speed": 40.00013870867849,
+  "windows": 5367,
+  "expected_windows": 5367,
+  "board_peaks": 21968,
+  "host_peaks": 21969,
+  "identical_peaks": false,
+  "differing_peaks": 1,
+  "compared_status": 5367,
+  "mismatched_status": 2,
+  "cycles_median": 62438.0,
+  "cycles_max": 68611
+}

@@ -1,0 +1,18 @@
+{
+  "config_sha256": "931671988efc442828c452b8245d8f25b66afeb0c5f8554f8663820fc10bfe5e",
+  "c_header_sha256": "4ad5a8f0194d562a9591bd5acf639921f6496afe1dfe817e20235b0c4ed29ee6",
+  "splits": {
+    "validation": {
+      "windows": 7957,
+      "identical_masks": 7957,
+      "rejected": 12,
+      "v_rejected": 0
+    },
+    "test": {
+      "windows": 47149,
+      "identical_masks": 47149,
+      "rejected": 252,
+      "v_rejected": 1
+    }
+  }
+}

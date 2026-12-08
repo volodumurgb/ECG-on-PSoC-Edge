@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "fs_hz": 200,
+  "window_samples": 256,
+  "thresholds": {
+    "hf_ratio": 0.9235947197717489,
+    "baseline_shift_ratio": 3.022295519165827,
+    "step_ratio": 5.328325656544352,
+    "constant_fraction": 0.054901960784313725
+  },
+  "fit_data_sha256": "c7970a8e65934d24387aa69f0cf5441dc701005428a39482dda1a4b416740220",
+  "fit_records": [
+    "108",
+    "114",
+    "118",
+    "220"
+  ],
+  "quantile": 0.9995,
+  "validation_v_count": 76,
+  "scope": "heuristic artifact candidates; validation-only thresholds; no target analog recordings",
+  "features": {
+    "hf_ratio": "RMS second difference / population std",
+    "baseline_shift_ratio": "absolute difference of first/last 32-sample means / std",
+    "step_ratio": "max absolute first difference / std",
+    "constant_fraction": "fraction of exactly identical adjacent ADC samples"
+  },
+  "validation_accepted_coverage": 0.998491893929873,
+  "validation_v_rejected": 0
+}

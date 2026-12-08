@@ -1,0 +1,5 @@
+{
+  "samples": 96,
+  "max_absolute_error": 4.76837158203125e-06,
+  "classification_agreement": 1.0
+}

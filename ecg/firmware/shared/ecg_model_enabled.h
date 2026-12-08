@@ -1,0 +1,4 @@
+#ifndef ECG_MODEL_ENABLED_H
+#define ECG_MODEL_ENABLED_H
+#define ECG_ENABLE_CNN 1
+#endif

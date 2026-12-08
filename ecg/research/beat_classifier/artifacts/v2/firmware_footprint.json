@@ -1,0 +1,18 @@
+{
+  "scope": "current selected normal streaming, extended SQI; unique Intel HEX data bytes across all cores/boot metadata",
+  "hex_payload_bytes": 371544,
+  "hex_sha256": "065be97003054f127be10d79a6a880dcf0b119782536d752db5fa57aa07f4f13",
+  "address_buckets_64KiB": {
+    "0x60340000": 26756,
+    "0x60580000": 64512,
+    "0x60590000": 65536,
+    "0x605A0000": 65536,
+    "0x605B0000": 65536,
+    "0x605C0000": 56548,
+    "0x70100000": 27120
+  },
+  "program_log": "final_stream_restore.log",
+  "openocd_verified_payload_bytes": 371544,
+  "programmed_bytes_including_alignment": 376832,
+  "note": "project external-flash/RRAM layout; CM55 benchmark table is not internal RRAM usage"
+}

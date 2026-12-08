@@ -1,0 +1,166 @@
+{
+  "scope": "four complete records 105/200/214/222; exact positions and quality masks; AUTO/XNNPACK host versus U55",
+  "windows": 10082,
+  "same_class": 10063,
+  "same_quality_and_reasons": 10082,
+  "differences": [
+    {
+      "record": "200",
+      "peak": 53531,
+      "truth": "V",
+      "host": "N",
+      "board": "S",
+      "host_auto_top_two_gap_lsb": 0
+    },
+    {
+      "record": "200",
+      "peak": 153942,
+      "truth": "S",
+      "host": "N",
+      "board": "S",
+      "host_auto_top_two_gap_lsb": 0
+    },
+    {
+      "record": "200",
+      "peak": 159909,
+      "truth": "N",
+      "host": "N",
+      "board": "S",
+      "host_auto_top_two_gap_lsb": 0
+    },
+    {
+      "record": "200",
+      "peak": 191665,
+      "truth": "N",
+      "host": "N",
+      "board": "S",
+      "host_auto_top_two_gap_lsb": 0
+    },
+    {
+      "record": "200",
+      "peak": 194067,
+      "truth": "N",
+      "host": "N",
+      "board": "S",
+      "host_auto_top_two_gap_lsb": 0
+    },
+    {
+      "record": "200",
+      "peak": 237014,
+      "truth": "N",
+      "host": "N",
+      "board": "S",
+      "host_auto_top_two_gap_lsb": 0
+    },
+    {
+      "record": "200",
+      "peak": 252710,
+      "truth": "N",
+      "host": "N",
+      "board": "S",
+      "host_auto_top_two_gap_lsb": 0
+    },
+    {
+      "record": "200",
+      "peak": 291272,
+      "truth": "N",
+      "host": "N",
+      "board": "S",
+      "host_auto_top_two_gap_lsb": 0
+    },
+    {
+      "record": "200",
+      "peak": 295848,
+      "truth": "N",
+      "host": "S",
+      "board": "N",
+      "host_auto_top_two_gap_lsb": 1
+    },
+    {
+      "record": "214",
+      "peak": 109899,
+      "truth": "V",
+      "host": "V",
+      "board": "S",
+      "host_auto_top_two_gap_lsb": 1
+    },
+    {
+      "record": "214",
+      "peak": 212253,
+      "truth": "B",
+      "host": "N",
+      "board": "B",
+      "host_auto_top_two_gap_lsb": 0
+    },
+    {
+      "record": "214",
+      "peak": 284254,
+      "truth": "B",
+      "host": "N",
+      "board": "B",
+      "host_auto_top_two_gap_lsb": 0
+    },
+    {
+      "record": "214",
+      "peak": 331761,
+      "truth": "B",
+      "host": "B",
+      "board": "N",
+      "host_auto_top_two_gap_lsb": 1
+    },
+    {
+      "record": "222",
+      "peak": 353921,
+      "truth": "N",
+      "host": "N",
+      "board": "S",
+      "host_auto_top_two_gap_lsb": 0
+    },
+    {
+      "record": "105",
+      "peak": 110683,
+      "truth": "N",
+      "host": "N",
+      "board": "B",
+      "host_auto_top_two_gap_lsb": 1
+    },
+    {
+      "record": "105",
+      "peak": 238986,
+      "truth": "N",
+      "host": "N",
+      "board": "V",
+      "host_auto_top_two_gap_lsb": 0
+    },
+    {
+      "record": "105",
+      "peak": 249384,
+      "truth": "N",
+      "host": "V",
+      "board": "S",
+      "host_auto_top_two_gap_lsb": 1
+    },
+    {
+      "record": "105",
+      "peak": 252421,
+      "truth": "N",
+      "host": "N",
+      "board": "S",
+      "host_auto_top_two_gap_lsb": 1
+    },
+    {
+      "record": "105",
+      "peak": 269537,
+      "truth": "N",
+      "host": "B",
+      "board": "V",
+      "host_auto_top_two_gap_lsb": 1
+    }
+  ],
+  "direct_probe_scope": "14 disagreements from records 200/214/222; direct raw-window replay reproduced streaming target classes 14/14",
+  "builtin_ref_probe_agreement": {
+    "same_class": 13,
+    "windows": 14
+  },
+  "interpretation": "Disagreements are at tied or one-step host integer decision margins. Host resolver changes 13/14 probed labels to match target. Consistent with kernel rounding; strict integer bit parity is not established. No test-label-based tie correction was applied."
+}

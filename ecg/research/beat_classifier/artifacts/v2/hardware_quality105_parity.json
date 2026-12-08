@@ -1,0 +1,45 @@
+{
+  "scope": "complete selected records; host TFLite AUTO/XNNPACK INT8 versus U55; same peak and SQI policy",
+  "detected_peaks": 2652,
+  "windows": 2652,
+  "same_class": 2647,
+  "same_quality_and_reasons": 2652,
+  "class_agreement": 0.9981146304675717,
+  "mismatches": [
+    {
+      "record": "105",
+      "peak": 110683,
+      "truth": "N",
+      "host": "N",
+      "board": "B"
+    },
+    {
+      "record": "105",
+      "peak": 238986,
+      "truth": "N",
+      "host": "N",
+      "board": "V"
+    },
+    {
+      "record": "105",
+      "peak": 249384,
+      "truth": "N",
+      "host": "V",
+      "board": "S"
+    },
+    {
+      "record": "105",
+      "peak": 252421,
+      "truth": "N",
+      "host": "N",
+      "board": "S"
+    },
+    {
+      "record": "105",
+      "peak": 269537,
+      "truth": "N",
+      "host": "B",
+      "board": "V"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+#ifndef ECG_MODEL_MEMORY_H
+#define ECG_MODEL_MEMORY_H
+#define ECGDC_WORKSPACE_BYTES 40960u
+#endif

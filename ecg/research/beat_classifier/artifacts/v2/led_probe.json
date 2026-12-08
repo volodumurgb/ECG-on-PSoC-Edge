@@ -1,0 +1,1414 @@
+{
+  "scope": "SWD GPIO OUT readback; not optical verification",
+  "active_samples": 142,
+  "idle_samples": 98,
+  "active_transitions": 35,
+  "active_contains_high_and_low": true,
+  "idle_all_off": true,
+  "sample_period_requested_ms": 50,
+  "replay_seconds": 10,
+  "trace": [
+    {
+      "time_relative_replay_s": -0.144033203125,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": -0.073033203125,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": -0.010033203125,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 0.053966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 0.117966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 0.175966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 0.228966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 0.292966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 0.356966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 0.419966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 0.484966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 0.547966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 0.611966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 0.676966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 0.739966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 0.802966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 0.866966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 0.930966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 0.995966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 1.059966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 1.123966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 1.186966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 1.250966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 1.314966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 1.378966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 1.442966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 1.505966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 1.569966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 1.633966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 1.697966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 1.760966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 1.824966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 1.888966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 1.951966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 2.015966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 2.079966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 2.141966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 2.206966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 2.269966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 2.334966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 2.398966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 2.462966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 2.527966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 2.591966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 2.655966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 2.718966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 2.782966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 2.846966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 2.910966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 2.960966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 3.025966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 3.089966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 3.146966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 3.211966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 3.262966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 3.327966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 3.393966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 3.443966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 3.494966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 3.544966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 3.607966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 3.670966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 3.734966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 3.799966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 3.863966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 3.926966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 3.990966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 4.054966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 4.119966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 4.174966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 4.226966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 4.290966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 4.354966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 4.419966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 4.482966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 4.546966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 4.610966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 4.674966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 4.737966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 4.801966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 4.865966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 4.929966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 4.993966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 5.057966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 5.121966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 5.184966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 5.248966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 5.313966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 5.377966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 5.440966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 5.504966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 5.568966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 5.632966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 5.696966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 5.760966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 5.823966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 5.886966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 5.950966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 6.014966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 6.077966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 6.141966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 6.206966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 6.270966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 6.333966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 6.398966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 6.463966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 6.527966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 6.590966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 6.654966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 6.718966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 6.782966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 6.847966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 6.910966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 6.975966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 7.040966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 7.105966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 7.161966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 7.226966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 7.292966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 7.342966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 7.409966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 7.459966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 7.524966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 7.587966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 7.651966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 7.715966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 7.779966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 7.842966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 7.905966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 7.970966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 8.033966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 8.097966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 8.158966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 8.225966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 8.288966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 8.353966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 8.417966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 8.480966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 8.544966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 8.608966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 8.672966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 8.735966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 8.798966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 8.863966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 8.927966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 8.991966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 9.054966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 9.118966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 9.182966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 9.246966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 9.310966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 9.374966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 9.437966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 9.501966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 9.565966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 9.629966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 9.693966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 9.756966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 9.820966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 9.884966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 9.947966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 10.010966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 10.074966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 10.137966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 10.202966796875,
+      "led1_output_high": true,
+      "port10_out": 131
+    },
+    {
+      "time_relative_replay_s": 10.267966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 10.331966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 10.395966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 10.458966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 10.522966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 10.586966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 10.651966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 10.715966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 10.781966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 10.845966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 10.909966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 10.973966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.038966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.102966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.157966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.208966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.274966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.324966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.374966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.426966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.489966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.554966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.618966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.682966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.747966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.811966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.874966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 11.937966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.001966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.065966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.125966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.190966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.255966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.318966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.383966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.448966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.512966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.577966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.640966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.705966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.769966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.833966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.898966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 12.956966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.021966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.085966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.149966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.212966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.277966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.341966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.405966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.469966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.533966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.596966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.661966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.725966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.788966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.852966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.915966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 13.978966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.042966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.105966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.169966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.233966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.296966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.359966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.422966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.486966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.549966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.613966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.677966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.740966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.805966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.868966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.933966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 14.989966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.052966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.116966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.172966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.222966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.288966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.342966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.404966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.454966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.520966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.584966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.648966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.711966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.775966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.838966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.902966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 15.966966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.030966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.093966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.155966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.221966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.285966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.349966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.413966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.477966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.540966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.605966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.668966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.733966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.796966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.860966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.925966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 16.987966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 17.051966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 17.115966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 17.178966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 17.242966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 17.306966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 17.370966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    },
+    {
+      "time_relative_replay_s": 17.434966796875,
+      "led1_output_high": false,
+      "port10_out": 3
+    }
+  ],
+  "openocd_log": "..\\ecg-runs\\next-v2-20261119\\led_probe.openocd.log",
+  "observed_median_sample_period_ms": 64.00000000000006
+}

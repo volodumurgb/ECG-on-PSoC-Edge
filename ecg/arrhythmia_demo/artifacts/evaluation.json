@@ -1,0 +1,70 @@
+{
+  "task": "closed-set beat classification: strict N, S, V; not rhythm diagnosis",
+  "test": {
+    "accuracy": 0.9338332486019318,
+    "macro_f1": 0.6949391530422101,
+    "confusion_matrix_true_rows_predicted_columns": [
+      [
+        33421,
+        723,
+        214
+      ],
+      [
+        1464,
+        259,
+        59
+      ],
+      [
+        101,
+        42,
+        3057
+      ]
+    ],
+    "per_class": {
+      "N": {
+        "precision": 0.95526782141428,
+        "recall": 0.9727283311019268,
+        "f1-score": 0.9639190124596216,
+        "support": 34358.0
+      },
+      "S": {
+        "precision": 0.2529296875,
+        "recall": 0.14534231200897868,
+        "f1-score": 0.18460441910192446,
+        "support": 1782.0
+      },
+      "V": {
+        "precision": 0.918018018018018,
+        "recall": 0.9553125,
+        "f1-score": 0.9362940275650842,
+        "support": 3200.0
+      },
+      "accuracy": 0.9338332486019318,
+      "macro avg": {
+        "precision": 0.7087385089774326,
+        "recall": 0.6911277143703018,
+        "f1-score": 0.6949391530422101,
+        "support": 39340.0
+      },
+      "weighted avg": {
+        "precision": 0.9204237460329051,
+        "recall": 0.9338332486019318,
+        "f1-score": 0.9263710064345597,
+        "support": 39340.0
+      }
+    }
+  },
+  "validation_best_macro_f1": 0.6609946971749895,
+  "epochs_run": 21,
+  "parameters": 78883,
+  "wall_seconds": 127.4946308999788,
+  "seed": 20261022,
+  "threads": 4,
+  "checkpoint_sha256": "e223f324b5e62ebe34becdbc1ce30c9a04495834904dbe201c07cbc2e5948d7d",
+  "dataset_manifest_sha256": "eb5cef0bfa26f7b232fa81b7ad3101cadecc18816baffcc0267c006bd366d434",
+  "torch_version": "2.14.0+cpu",
+  "test_used_for_checkpoint_selection": false,
+  "evaluation_peaks": "reference annotations; PT jitter/errors not covered",
+  "clinical_validation": false,
+  "hardware_deployed": false
+}

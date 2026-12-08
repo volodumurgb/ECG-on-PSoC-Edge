@@ -1,0 +1,19 @@
+{
+  "python": "3.14.6",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "wfdb": "4.3.1",
+    "pyserial": "3.5",
+    "pandas": "2.3.3",
+    "torch": "2.14.0",
+    "scikit-learn": "1.9.1",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.30.0",
+    "matplotlib": "3.11.2",
+    "pyelftools": "0.33"
+  },
+  "git_head": "c9b3581c9638884df8517c89a15c8ba191d65aaa",
+  "branch": "develop/ecg-u55-v2"
+}

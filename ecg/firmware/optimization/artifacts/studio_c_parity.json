@@ -1,0 +1,7 @@
+{
+  "samples": 512,
+  "max_absolute_error": 2.384185791015625e-07,
+  "classification_agreement": 1.0,
+  "compiled_c_tested": true,
+  "target_timing_measured": false
+}

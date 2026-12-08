@@ -1,0 +1,12 @@
+{
+  "schema": "ecg-project-integration-contract-v1",
+  "note": "Project-owned configuration, not an undocumented Studio project-file format",
+  "board": "KIT_PSE84_AI",
+  "acquisition": {"sample_rate_hz": 200, "sample_type": "signed int16 LE"},
+  "detector": {"core": "CM33", "algorithm": "existing PanTompkins.c", "changed": false},
+  "window": {"samples": 256, "start_relative_to_R": -128, "end_exclusive_relative_to_R": 128},
+  "preprocessing": {"location": "shared CM55 inference wrapper, outside every generated model", "operation": "(x - mean(x)) / (population_std(x) + 1e-8)", "accumulation": "float64", "output": "float32"},
+  "network": {"source": "model_artifacts/user_ecg_net.py", "weights": "model_artifacts/ecg_model_best.pth", "pytorch_input": [1, 1, 256], "keras_input": [1, 256, 1], "output": "existing sigmoid probability", "classification": "score > 0.5", "label_1": "R present", "new_architecture": false},
+  "studio": {"compiler": "imc 5.14.5788.0", "target": "standalone float32 C on CM55", "npu": false, "prefix": "ECGDC_", "include_preprocessor": false},
+  "model_converter": {"compiler": "dcmc", "target": "PsocEdgeM55U55", "quantization": "int8x8", "api": "imagimob", "system_config": "Pse8xSOCMEM200MHzQUADXIP", "currently_installed": false}
+}

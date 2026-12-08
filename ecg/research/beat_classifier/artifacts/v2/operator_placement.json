@@ -1,0 +1,23 @@
+{
+  "file": "..\\ecg-runs\\next-v2-20261119\\selected_export\\compiled_2d_pool2\\model_gen_dir\\ECGU_vela_int8x8.tflite",
+  "sha256": "a95b6ad94d73ddf9481dab29b1ee0db172507052806ca18937522fe5574d58fe",
+  "operators": [
+    {
+      "subgraph": 0,
+      "index": 0,
+      "operator": "CUSTOM",
+      "custom": "ethos-u",
+      "inputs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "outputs": [
+        0
+      ],
+      "target": "U55"
+    }
+  ]
+}

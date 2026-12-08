@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Build output (rebuilt by make / the PPG host compiler)
+build/
+tmp/
+
+# Raw databases: downloaded with the commands in data/README.md
+/data/*
+!/data/README.md
+
+# Run outputs
+/results/
+/ecg/results/
+/gui/recordings/
+
+# OS
+.DS_Store
+Thumbs.db

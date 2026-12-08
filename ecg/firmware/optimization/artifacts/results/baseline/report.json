@@ -1,0 +1,43 @@
+{
+  "status": "measured",
+  "runtime": "baseline",
+  "board": "KIT_PSE84_AI",
+  "core": "CM55",
+  "build": "Release",
+  "sample_count": 512,
+  "warmup_count": 8,
+  "core_hz": 400000000,
+  "inference_mean_ms": 64.20873828125,
+  "inference_p50_ms": 64.169,
+  "inference_p95_ms": 65.2549,
+  "inference_max_ms": 65.922,
+  "preprocess_mean_ms": 0.135,
+  "peak_ram_bound_bytes": 535036,
+  "heap_break_highwater_bytes": 525064,
+  "stack_highwater_bytes": 960,
+  "arena_used_bytes": 35648,
+  "arena_capacity_bytes": 524288,
+  "memory_scope": "CM55 firmware; static + heap-break highwater + stack highwater; conservative bound",
+  "timer": "IMO-clocked 8 MHz SysTick; includes NPU waits; excludes preprocessing/IPC/UART",
+  "elf_sha256": "8dee42a9da968792d39adec52d24b8f92687ffe370904515370973fcf400c4e1",
+  "evaluation_file_sha256": "f84bcd8ea36f739fb2f4ddc5405ef7f39ac171ca4f9020deb1e4624fa56ccee6",
+  "flash_load_bytes": 627316,
+  "static_ram_bytes": 9012,
+  "static_ram_sections": {
+    ".data": 148,
+    ".cy_socmem_data": 88,
+    ".app_code_itcm": 736,
+    ".ram_vectors": 760,
+    ".noinit": 120,
+    ".bss": 6572,
+    ".cy_sharedmem": 588
+  },
+  "accuracy": 0.99609375,
+  "f1": 0.996078431372549,
+  "confusion": {
+    "tp": 254,
+    "tn": 256,
+    "fp": 0,
+    "fn": 2
+  }
+}

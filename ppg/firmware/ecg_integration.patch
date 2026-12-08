@@ -1,0 +1,80 @@
+--- a/firmware/proj_cm33_ns/main.c
++++ b/firmware/proj_cm33_ns/main.c
+@@ -44,7 +44,7 @@
+ #include "../shared/ecg_runtime_config.h"
+ #if ECG_NN_BENCHMARK
+ #define ECG_RX_BATCH (ECG_WINDOW_SAMPLES + (ECG_BEAT_MODE ? 2u : 0u))
+-#elif ECG_BEAT_MODE
++#elif ECG_BEAT_MODE || PPG_MODE
+ #define ECG_RX_BATCH 1u
+ #else
+ #define ECG_RX_BATCH ECG_WINDOW_SAMPLES
+@@ -125,6 +125,9 @@
+ }
+ #endif
+ #include "ecg_nn_trigger.h"
++#if PPG_MODE
++#include "ppg_app.h" /* from ppg/firmware */
++#endif
+ 
+ static void fatal_init_error(void)
+ {
+@@ -245,13 +248,17 @@
+         fatal_init_error();
+     }
+ 
++#if PPG_MODE
++    ppg_app_init();
++#else
+     ecg_qrs_init();
++#endif
+     ecg_uart_init();
+     Cy_SysTick_Init(CY_SYSTICK_CLOCK_SOURCE_CLK_CPU, SystemCoreClock / 1000u - 1u);
+     (void)Cy_SysTick_SetCallback(0u, tick_1ms);
+     __enable_irq();
+     nn_transport_init();
+-#if ECG_ENABLE_CNN
++#if ECG_ENABLE_CNN && !PPG_MODE
+     Cy_SysEnableCM55(MXCM55, CY_CM55_APP_BOOT_ADDR, 10u);
+ #endif
+     uint64_t sample_index = 0u;
+@@ -288,6 +295,9 @@
+             for (size_t i = 0u; i < ECG_RX_BATCH; ++i)
+             {
+                 int16_t raw = window[i];
++#if PPG_MODE
++                ppg_app_sample(raw);
++#else
+ #if ECG_QUALITY_EXTENDED && ECG_BEAT_MODE
+                 uint32_t signal_quality=ecg_signal_quality_push(sample_index,raw);
+                 if (signal_quality)
+@@ -312,6 +322,7 @@
+                 }
+                 nn_submit_ready(sample_index);
+                 ++sample_index;
++#endif
+             }
+ #endif
+         }
+--- a/firmware/proj_cm33_ns/Makefile
++++ b/firmware/proj_cm33_ns/Makefile
+@@ -133,6 +133,19 @@
+ #
+ CY_GETLIBS_SHARED_NAME=mtb_shared
+ 
++# PPG_MODE=1 replaces ECG processing with the PPG detector kept outside this repository.
++PPG_MODE?=0
++ifeq ($(PPG_MODE),1)
++PPG_DIR?=../../../ppg
++DEFINES+=PPG_MODE=1
++SOURCES+=$(PPG_DIR)/src/ppg_beat.c
++# no fused multiply-add: keeps board results comparable with the PC build
++CFLAGS+=-ffp-contract=off
++INCLUDES+=$(PPG_DIR)/src $(PPG_DIR)/firmware
++else ifneq ($(PPG_MODE),0)
++$(error PPG_MODE must be 0 or 1)
++endif
++
+ QRS_DETECTOR?=pan-tompkins
+ ifeq ($(QRS_DETECTOR),hamilton)
+ DEFINES+=ECG_QRS_HAMILTON=1

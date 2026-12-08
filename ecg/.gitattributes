@@ -1,0 +1,15 @@
+* text=auto
+firmware/proj_cm55/generated/deepcraft/ecg_model.c -text
+firmware/model_artifacts/user_ecg_net.py -text
+firmware/proj_cm55/generated/compact/compact_model.c -text
+firmware/proj_cm55/generated/compact/compact_model.h -text
+firmware/proj_cm55/generated/compact/compact_memory.h -text
+firmware/proj_cm55/generated/compact_u55/* -text whitespace=cr-at-eol
+firmware/proj_cm55/generated/compact_int8/* -text whitespace=cr-at-eol
+firmware/proj_cm55/generated/selected_u55/* -text whitespace=cr-at-eol
+firmware/proj_cm55/generated/selected_int8/* -text whitespace=cr-at-eol
+firmware/proj_cm55/generated/compact_u55/ECGU_tflm_model_int8x8.c whitespace=cr-at-eol,-blank-at-eof
+firmware/proj_cm55/generated/selected_u55/ECGU_tflm_model_int8x8.c whitespace=cr-at-eol,-blank-at-eof
+research/beat_classifier/artifacts/v2/** -text whitespace=cr-at-eol
+research/beat_classifier/model.py text eol=lf
+research/beat_classifier/experiment.py text eol=lf

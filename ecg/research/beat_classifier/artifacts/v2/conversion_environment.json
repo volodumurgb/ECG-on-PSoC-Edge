@@ -1,0 +1,10 @@
+{
+  "python": "3.12.15",
+  "packages": {
+    "numpy": "2.2.6",
+    "tensorflow": "2.21.0",
+    "tf_keras": "2.21.0",
+    "h5py": "3.14.0",
+    "onnxruntime": "1.26.0"
+  }
+}

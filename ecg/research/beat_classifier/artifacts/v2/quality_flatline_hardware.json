@@ -1,0 +1,38 @@
+{
+  "scope": "five seconds of all-zero input; no QRS required for continuous quality",
+  "peaks": 0,
+  "beats": 0,
+  "hrv": 0,
+  "quality_intervals": [
+    {
+      "start_sample": 0,
+      "duration_samples": 256,
+      "start_s": 0.0,
+      "duration_s": 1.28,
+      "reasons": [
+        "flatline",
+        "signal_loss"
+      ]
+    },
+    {
+      "start_sample": 256,
+      "duration_samples": 256,
+      "start_s": 1.28,
+      "duration_s": 1.28,
+      "reasons": [
+        "flatline",
+        "signal_loss"
+      ]
+    },
+    {
+      "start_sample": 512,
+      "duration_samples": 256,
+      "start_s": 2.56,
+      "duration_s": 1.28,
+      "reasons": [
+        "flatline",
+        "signal_loss"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "app": "ML",
+  "filetype": "modustoolbox-ml-configurator",
+  "formatVersion": "3",
+  "lastSavedWith": "ML Configurator",
+  "lastSavedWithVersion": "3.0.0",
+  "toolsPackage": "ModusToolbox Machine Learning Pack 3.0.0",
+  "name": "ECG_CNN",
+  "target": "PSE84_M55_U55",
+  "output_dir": "mtb_ml_gen",
+  "calibration_data": {
+    "active_state": false,
+    "feat_col_count": 256,
+    "feat_col_first": 0,
+    "input_calibration_type": "NPZ",
+    "input_format": "JPEG",
+    "path": ""
+  },
+  "model": {
+    "model_task": "CLASSIFICATION",
+    "path": "C:/Users/gorba/mtw/HRV_detection/model_artifacts/converted/ecg_cnn.tflite",
+    "optimization_tflm": false,
+    "sparsity_tflm": false,
+    "tflm_model_quantization": "FLOAT",
+    "verbose_output": false,
+    "quantization": {
+      "float32": true,
+      "int8x8": false,
+      "int16x8": false
+    }
+  },
+  "validation": {
+    "feat_col_count": 256,
+    "feat_col_first": 0,
+    "input_type": "NPZ",
+    "input_format": "JPEG",
+    "max_samples": 32,
+    "path": "",
+    "target": {
+      "target_baud_rate": 115200,
+      "target_quantization": "float32"
+    },
+    "quantization": {
+      "float32": false,
+      "int8x8": false,
+      "int16x8": false
+    }
+  }
+}

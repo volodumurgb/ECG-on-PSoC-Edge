@@ -1,0 +1,125 @@
+{
+  "scope": "retrospective descriptive historical-test curve; thresholds not used in model selection or deployment",
+  "rows": [
+    {
+      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "target_recall": 0.8,
+      "realized_recall": 0.8001249219237976,
+      "tp": 2562,
+      "fp": 94,
+      "false_positives_per_hour": 8.924813196064221,
+      "precision": 0.9646084337349398,
+      "margin_threshold": 2.8962650909072964
+    },
+    {
+      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "target_recall": 0.85,
+      "realized_recall": 0.8500936914428482,
+      "tp": 2722,
+      "fp": 146,
+      "false_positives_per_hour": 13.86194390026996,
+      "precision": 0.9490934449093444,
+      "margin_threshold": 2.0509703407120763
+    },
+    {
+      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "target_recall": 0.9,
+      "realized_recall": 0.9000624609618988,
+      "tp": 2882,
+      "fp": 251,
+      "false_positives_per_hour": 23.831150129916164,
+      "precision": 0.919885094158953,
+      "margin_threshold": 1.0594944815501575
+    },
+    {
+      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "target_recall": 0.935,
+      "realized_recall": 0.9350405996252342,
+      "tp": 2994,
+      "fp": 621,
+      "false_positives_per_hour": 58.960733986764694,
+      "precision": 0.8282157676348548,
+      "margin_threshold": 0.05527828218832864
+    },
+    {
+      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "target_recall": 0.95,
+      "realized_recall": 0.9500312304809494,
+      "tp": 3042,
+      "fp": 1281,
+      "false_positives_per_hour": 121.62431600168368,
+      "precision": 0.703678001387925,
+      "margin_threshold": -0.6005062990756798
+    },
+    {
+      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "target_recall": 0.97,
+      "realized_recall": 0.9700187382885697,
+      "tp": 3106,
+      "fp": 4204,
+      "false_positives_per_hour": 399.14802847078704,
+      "precision": 0.4248974008207934,
+      "margin_threshold": -1.9197088630890842
+    },
+    {
+      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\baseline_pipeline",
+      "target_recall": 0.8,
+      "realized_recall": 0.8001249219237976,
+      "tp": 2562,
+      "fp": 419,
+      "false_positives_per_hour": 39.78188009735009,
+      "precision": 0.8594431398859443,
+      "margin_threshold": 5.813733117681283
+    },
+    {
+      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\baseline_pipeline",
+      "target_recall": 0.85,
+      "realized_recall": 0.8500936914428482,
+      "tp": 2722,
+      "fp": 580,
+      "false_positives_per_hour": 55.067996316140935,
+      "precision": 0.8243488794669896,
+      "margin_threshold": 4.31650833710027
+    },
+    {
+      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\baseline_pipeline",
+      "target_recall": 0.9,
+      "realized_recall": 0.9000624609618988,
+      "tp": 2882,
+      "fp": 864,
+      "false_positives_per_hour": 82.03232554680305,
+      "precision": 0.7693539775760811,
+      "margin_threshold": 2.088855037689963
+    },
+    {
+      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\baseline_pipeline",
+      "target_recall": 0.935,
+      "realized_recall": 0.9350405996252342,
+      "tp": 2994,
+      "fp": 1314,
+      "false_positives_per_hour": 124.75749510242963,
+      "precision": 0.6949860724233984,
+      "margin_threshold": 0.052382195570705226
+    },
+    {
+      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\baseline_pipeline",
+      "target_recall": 0.95,
+      "realized_recall": 0.9500312304809494,
+      "tp": 3042,
+      "fp": 1889,
+      "false_positives_per_hour": 179.35076731239695,
+      "precision": 0.6169134049888461,
+      "margin_threshold": -1.3565645378924591
+    },
+    {
+      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\baseline_pipeline",
+      "target_recall": 0.97,
+      "realized_recall": 0.9700187382885697,
+      "tp": 3106,
+      "fp": 3144,
+      "false_positives_per_hour": 298.50651796197775,
+      "precision": 0.49696,
+      "margin_threshold": -3.279281582858994
+    }
+  ]
+}

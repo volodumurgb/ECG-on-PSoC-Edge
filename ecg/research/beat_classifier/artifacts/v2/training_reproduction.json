@@ -1,0 +1,10 @@
+{
+  "state_tensors": 25,
+  "all_state_tensors_bit_identical": true,
+  "selected_epoch": 2,
+  "reproduced_epoch": 2,
+  "seeds": [
+    20261120,
+    20261120
+  ]
+}

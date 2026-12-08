@@ -1,0 +1,28 @@
+{
+  "backend": "deepcraft",
+  "mode": "studio",
+  "architecture_changed": false,
+  "retrained": false,
+  "status": "native_c_generated",
+  "npu_accelerated": false,
+  "compiler": "Studio imc 5.14.5788.0",
+  "workspace_bytes": 40960,
+  "source_sha256": "3233c8540b3d014f37363ce270e2acc450c0928475d73ef456270bf450ff057c",
+  "code_generation_command": [
+    "imc.exe",
+    "ecg_cnn_studio.h5",
+    "--no-pre",
+    "--prefix",
+    "ECGDC_",
+    "--out-c-file",
+    "ecg_model.c",
+    "--out-h-file",
+    "ecg_model.h",
+    "--list-memory",
+    "--list-api",
+    "--list-summary"
+  ],
+  "hardware_measured": false,
+  "weights_sha256": "7d43c6c888de2f4f95f83b3a6d418737a819838370ade88587a51ef2d71d4cec",
+  "model_class_sha256": "f598c0debcc5e3c8180761850a39314d706f6010a8ab3b7bd663f4d0e28c999c"
+}

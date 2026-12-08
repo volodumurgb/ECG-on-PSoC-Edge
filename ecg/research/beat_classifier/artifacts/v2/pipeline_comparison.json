@@ -1,0 +1,2132 @@
+{
+  "baseline_reference": {
+    "signal_seconds": 37916.76,
+    "class_order": [
+      "N",
+      "S",
+      "V",
+      "B"
+    ],
+    "classes": {
+      "N": {
+        "tp": 33327,
+        "fp": 8461,
+        "fn": 1269,
+        "reference": 34596,
+        "predicted": 41788,
+        "precision": 0.7975256054369676,
+        "recall": 0.9633194588969823,
+        "f1": 0.8726173020527859,
+        "false_positives_per_hour": 803.3281324670146,
+        "eligible_reference": 34571,
+        "eligible_recall": 0.9640160828440022,
+        "losses": {
+          "reference_boundary": 25,
+          "misclassified": 1244
+        },
+        "rejection_reasons": {}
+      },
+      "S": {
+        "tp": 519,
+        "fp": 838,
+        "fn": 1263,
+        "reference": 1782,
+        "predicted": 1357,
+        "precision": 0.38246131171702286,
+        "recall": 0.29124579124579125,
+        "f1": 0.3306785600509716,
+        "false_positives_per_hour": 79.56376019470018,
+        "eligible_reference": 1782,
+        "eligible_recall": 0.29124579124579125,
+        "losses": {
+          "misclassified": 1263
+        },
+        "rejection_reasons": {}
+      },
+      "V": {
+        "tp": 3012,
+        "fp": 457,
+        "fn": 190,
+        "reference": 3202,
+        "predicted": 3469,
+        "precision": 0.8682617469011242,
+        "recall": 0.9406620861961275,
+        "f1": 0.9030130415230101,
+        "false_positives_per_hour": 43.38978330426967,
+        "eligible_reference": 3200,
+        "eligible_recall": 0.94125,
+        "losses": {
+          "misclassified": 188,
+          "reference_boundary": 2
+        },
+        "rejection_reasons": {}
+      },
+      "B": {
+        "tp": 642,
+        "fp": 287,
+        "fn": 6960,
+        "reference": 7602,
+        "predicted": 929,
+        "precision": 0.6910656620021528,
+        "recall": 0.08445146014206788,
+        "f1": 0.1505099050521627,
+        "false_positives_per_hour": 27.249163694366292,
+        "eligible_reference": 7596,
+        "eligible_recall": 0.08451816745655608,
+        "losses": {
+          "reference_boundary": 6,
+          "misclassified": 6954
+        },
+        "rejection_reasons": {}
+      }
+    },
+    "confusion_classified_only": [
+      [
+        33327,
+        729,
+        251,
+        264
+      ],
+      [
+        1240,
+        519,
+        21,
+        2
+      ],
+      [
+        105,
+        66,
+        3012,
+        17
+      ],
+      [
+        6805,
+        42,
+        107,
+        642
+      ]
+    ],
+    "status_counts": {
+      "reference_boundary": 33,
+      "classified": 47543
+    },
+    "accepted_window_coverage": 1.0,
+    "quality_assessed_windows": 47543,
+    "quality_accepted_windows": 47543,
+    "quality_rejected_windows": 0,
+    "quality_rejection_reasons": {},
+    "false_positive_policy": "predicted class on excluded annotations, boundaries, and unmatched detections counts as FP",
+    "recall_denominator": "all mapped reference beats, including boundaries, missed peaks and rejected windows",
+    "completed_records": [
+      "100",
+      "103",
+      "105",
+      "111",
+      "113",
+      "117",
+      "121",
+      "123",
+      "200",
+      "210",
+      "212",
+      "213",
+      "214",
+      "219",
+      "221",
+      "222",
+      "228",
+      "231",
+      "232",
+      "233",
+      "234"
+    ],
+    "complete": true,
+    "metadata": {
+      "schema_version": 2,
+      "records": [
+        "100",
+        "103",
+        "105",
+        "111",
+        "113",
+        "117",
+        "121",
+        "123",
+        "200",
+        "210",
+        "212",
+        "213",
+        "214",
+        "219",
+        "221",
+        "222",
+        "228",
+        "231",
+        "232",
+        "233",
+        "234"
+      ],
+      "split": "test",
+      "evaluation_scope": "historical held-out comparison",
+      "mode": "reference",
+      "hardware": false,
+      "fs_hz": 200,
+      "counts_per_mv": 1024,
+      "resample": "scipy resample_poly 5/9; annotations floor(sample*5/9)",
+      "label_mapping": {
+        "N": 0,
+        "e": 0,
+        "j": 0,
+        "A": 1,
+        "a": 1,
+        "J": 1,
+        "S": 1,
+        "V": 2,
+        "E": 2,
+        "L": 3,
+        "R": 3
+      },
+      "class_order": [
+        "N",
+        "S",
+        "V",
+        "B"
+      ],
+      "checkpoint_sha256": "5e9394c512390b57616287cf85192b9e20ba69dcb87a8b240c2aa256c7d043da",
+      "quality": null,
+      "tolerance_samples": 30,
+      "window_samples": 256,
+      "pre_r_samples": 128,
+      "post_r_samples": 127,
+      "split_manifest_sha256": "94c1e8c9fe78f485be4837b026462b514b0c8c1e3852d62544b2bb0375a8c5bf",
+      "detector_source_sha256": "66be2c75088ffc8878dae39b57b9156d3b2303680b6ab1092597162bda605753",
+      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "waveforms": false,
+      "software": {
+        "torch": "2.14.0+cpu",
+        "numpy": "2.5.3"
+      }
+    },
+    "qrs_150ms": {
+      "reference": 47576,
+      "detected": 47576,
+      "matched": 47576,
+      "sensitivity": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "median_abs_error_ms": 0.0
+    }
+  },
+  "baseline_pipeline": {
+    "signal_seconds": 37916.76,
+    "class_order": [
+      "N",
+      "S",
+      "V",
+      "B"
+    ],
+    "classes": {
+      "N": {
+        "tp": 32509,
+        "fp": 8220,
+        "fn": 2087,
+        "reference": 34596,
+        "predicted": 40729,
+        "precision": 0.7981782022637433,
+        "recall": 0.9396751069487802,
+        "f1": 0.863166279455692,
+        "false_positives_per_hour": 780.4464305494457,
+        "eligible_reference": 34571,
+        "eligible_recall": 0.9403546324954442,
+        "losses": {
+          "reference_boundary": 25,
+          "missed_peak": 50,
+          "misclassified": 2011,
+          "detector_boundary": 1
+        },
+        "rejection_reasons": {}
+      },
+      "S": {
+        "tp": 727,
+        "fp": 1065,
+        "fn": 1055,
+        "reference": 1782,
+        "predicted": 1792,
+        "precision": 0.4056919642857143,
+        "recall": 0.4079685746352413,
+        "f1": 0.4068270844991606,
+        "false_positives_per_hour": 101.11623461498293,
+        "eligible_reference": 1782,
+        "eligible_recall": 0.4079685746352413,
+        "losses": {
+          "misclassified": 1050,
+          "missed_peak": 5
+        },
+        "rejection_reasons": {}
+      },
+      "V": {
+        "tp": 2994,
+        "fp": 1327,
+        "fn": 208,
+        "reference": 3202,
+        "predicted": 4321,
+        "precision": 0.6928951631566767,
+        "recall": 0.9350405996252342,
+        "f1": 0.7959590588860826,
+        "false_positives_per_hour": 125.99177777848107,
+        "eligible_reference": 3200,
+        "eligible_recall": 0.935625,
+        "losses": {
+          "misclassified": 190,
+          "reference_boundary": 2,
+          "missed_peak": 16
+        },
+        "rejection_reasons": {}
+      },
+      "B": {
+        "tp": 603,
+        "fp": 337,
+        "fn": 6999,
+        "reference": 7602,
+        "predicted": 940,
+        "precision": 0.6414893617021277,
+        "recall": 0.07932123125493291,
+        "f1": 0.141184734254273,
+        "false_positives_per_hour": 31.996404756102578,
+        "eligible_reference": 7596,
+        "eligible_recall": 0.07938388625592417,
+        "losses": {
+          "reference_boundary": 6,
+          "missed_peak": 9,
+          "misclassified": 6984
+        },
+        "rejection_reasons": {}
+      }
+    },
+    "confusion_classified_only": [
+      [
+        32509,
+        783,
+        912,
+        316
+      ],
+      [
+        1015,
+        727,
+        33,
+        2
+      ],
+      [
+        100,
+        76,
+        2994,
+        14
+      ],
+      [
+        6744,
+        96,
+        144,
+        603
+      ]
+    ],
+    "status_counts": {
+      "reference_boundary": 33,
+      "missed_peak": 84,
+      "classified": 47458,
+      "unmatched_detection": 324,
+      "detector_boundary": 1
+    },
+    "accepted_window_coverage": 1.0,
+    "quality_assessed_windows": 47782,
+    "quality_accepted_windows": 47782,
+    "quality_rejected_windows": 0,
+    "quality_rejection_reasons": {},
+    "false_positive_policy": "predicted class on excluded annotations, boundaries, and unmatched detections counts as FP",
+    "recall_denominator": "all mapped reference beats, including boundaries, missed peaks and rejected windows",
+    "completed_records": [
+      "100",
+      "103",
+      "105",
+      "111",
+      "113",
+      "117",
+      "121",
+      "123",
+      "200",
+      "210",
+      "212",
+      "213",
+      "214",
+      "219",
+      "221",
+      "222",
+      "228",
+      "231",
+      "232",
+      "233",
+      "234"
+    ],
+    "complete": true,
+    "metadata": {
+      "schema_version": 2,
+      "records": [
+        "100",
+        "103",
+        "105",
+        "111",
+        "113",
+        "117",
+        "121",
+        "123",
+        "200",
+        "210",
+        "212",
+        "213",
+        "214",
+        "219",
+        "221",
+        "222",
+        "228",
+        "231",
+        "232",
+        "233",
+        "234"
+      ],
+      "split": "test",
+      "evaluation_scope": "historical held-out comparison",
+      "mode": "hamilton",
+      "hardware": false,
+      "fs_hz": 200,
+      "counts_per_mv": 1024,
+      "resample": "scipy resample_poly 5/9; annotations floor(sample*5/9)",
+      "label_mapping": {
+        "N": 0,
+        "e": 0,
+        "j": 0,
+        "A": 1,
+        "a": 1,
+        "J": 1,
+        "S": 1,
+        "V": 2,
+        "E": 2,
+        "L": 3,
+        "R": 3
+      },
+      "class_order": [
+        "N",
+        "S",
+        "V",
+        "B"
+      ],
+      "checkpoint_sha256": "5e9394c512390b57616287cf85192b9e20ba69dcb87a8b240c2aa256c7d043da",
+      "quality": null,
+      "tolerance_samples": 30,
+      "window_samples": 256,
+      "pre_r_samples": 128,
+      "post_r_samples": 127,
+      "split_manifest_sha256": "94c1e8c9fe78f485be4837b026462b514b0c8c1e3852d62544b2bb0375a8c5bf",
+      "detector_source_sha256": "66be2c75088ffc8878dae39b57b9156d3b2303680b6ab1092597162bda605753",
+      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "waveforms": true,
+      "software": {
+        "torch": "2.14.0+cpu",
+        "numpy": "2.5.3"
+      }
+    },
+    "qrs_150ms": {
+      "reference": 47576,
+      "detected": 47796,
+      "matched": 47472,
+      "sensitivity": 0.9978140238775853,
+      "precision": 0.9932211900577455,
+      "f1": 0.9955123096925722,
+      "median_abs_error_ms": 5.0
+    }
+  },
+  "quality_pipeline": {
+    "signal_seconds": 37916.76,
+    "class_order": [
+      "N",
+      "S",
+      "V",
+      "B"
+    ],
+    "classes": {
+      "N": {
+        "tp": 32316,
+        "fp": 8211,
+        "fn": 2280,
+        "reference": 34596,
+        "predicted": 40527,
+        "precision": 0.7973943297061219,
+        "recall": 0.9340964273326396,
+        "f1": 0.8603490275947446,
+        "false_positives_per_hour": 779.5919271583331,
+        "eligible_reference": 34571,
+        "eligible_recall": 0.9347719186601486,
+        "losses": {
+          "reference_boundary": 25,
+          "missed_peak": 50,
+          "rejected": 249,
+          "misclassified": 1955,
+          "detector_boundary": 1
+        },
+        "rejection_reasons": {
+          "step_ratio": 210,
+          "constant_fraction": 14,
+          "baseline_shift_ratio": 20,
+          "hf_ratio": 5
+        }
+      },
+      "S": {
+        "tp": 727,
+        "fp": 1053,
+        "fn": 1055,
+        "reference": 1782,
+        "predicted": 1780,
+        "precision": 0.4084269662921348,
+        "recall": 0.4079685746352413,
+        "f1": 0.40819764177428414,
+        "false_positives_per_hour": 99.97689676016621,
+        "eligible_reference": 1782,
+        "eligible_recall": 0.4079685746352413,
+        "losses": {
+          "rejected": 3,
+          "misclassified": 1047,
+          "missed_peak": 5
+        },
+        "rejection_reasons": {
+          "step_ratio": 2,
+          "constant_fraction": 1
+        }
+      },
+      "V": {
+        "tp": 2994,
+        "fp": 1280,
+        "fn": 208,
+        "reference": 3202,
+        "predicted": 4274,
+        "precision": 0.7005147402901264,
+        "recall": 0.9350405996252342,
+        "f1": 0.8009630818619583,
+        "false_positives_per_hour": 121.52937118044896,
+        "eligible_reference": 3200,
+        "eligible_recall": 0.935625,
+        "losses": {
+          "misclassified": 190,
+          "reference_boundary": 2,
+          "missed_peak": 16
+        },
+        "rejection_reasons": {}
+      },
+      "B": {
+        "tp": 603,
+        "fp": 332,
+        "fn": 6999,
+        "reference": 7602,
+        "predicted": 935,
+        "precision": 0.6449197860962567,
+        "recall": 0.07932123125493291,
+        "f1": 0.14126742415368396,
+        "false_positives_per_hour": 31.52168064992895,
+        "eligible_reference": 7596,
+        "eligible_recall": 0.07938388625592417,
+        "losses": {
+          "reference_boundary": 6,
+          "missed_peak": 9,
+          "misclassified": 6981,
+          "rejected": 3
+        },
+        "rejection_reasons": {
+          "baseline_shift_ratio": 1,
+          "constant_fraction": 2
+        }
+      }
+    },
+    "confusion_classified_only": [
+      [
+        32316,
+        778,
+        866,
+        311
+      ],
+      [
+        1012,
+        727,
+        33,
+        2
+      ],
+      [
+        100,
+        76,
+        2994,
+        14
+      ],
+      [
+        6741,
+        96,
+        144,
+        603
+      ]
+    ],
+    "status_counts": {
+      "reference_boundary": 33,
+      "missed_peak": 84,
+      "rejected": 255,
+      "classified": 47203,
+      "unmatched_detection": 324,
+      "detector_boundary": 1
+    },
+    "accepted_window_coverage": 0.9944330501025491,
+    "quality_assessed_windows": 47782,
+    "quality_accepted_windows": 47516,
+    "quality_rejected_windows": 266,
+    "quality_rejection_reasons": {
+      "step_ratio": 212,
+      "constant_fraction": 17,
+      "baseline_shift_ratio": 23,
+      "hf_ratio": 14
+    },
+    "false_positive_policy": "predicted class on excluded annotations, boundaries, and unmatched detections counts as FP",
+    "recall_denominator": "all mapped reference beats, including boundaries, missed peaks and rejected windows",
+    "completed_records": [
+      "100",
+      "103",
+      "105",
+      "111",
+      "113",
+      "117",
+      "121",
+      "123",
+      "200",
+      "210",
+      "212",
+      "213",
+      "214",
+      "219",
+      "221",
+      "222",
+      "228",
+      "231",
+      "232",
+      "233",
+      "234"
+    ],
+    "complete": true,
+    "metadata": {
+      "schema_version": 2,
+      "records": [
+        "100",
+        "103",
+        "105",
+        "111",
+        "113",
+        "117",
+        "121",
+        "123",
+        "200",
+        "210",
+        "212",
+        "213",
+        "214",
+        "219",
+        "221",
+        "222",
+        "228",
+        "231",
+        "232",
+        "233",
+        "234"
+      ],
+      "split": "test",
+      "evaluation_scope": "historical held-out comparison",
+      "mode": "hamilton",
+      "hardware": false,
+      "fs_hz": 200,
+      "counts_per_mv": 1024,
+      "resample": "scipy resample_poly 5/9; annotations floor(sample*5/9)",
+      "label_mapping": {
+        "N": 0,
+        "e": 0,
+        "j": 0,
+        "A": 1,
+        "a": 1,
+        "J": 1,
+        "S": 1,
+        "V": 2,
+        "E": 2,
+        "L": 3,
+        "R": 3
+      },
+      "class_order": [
+        "N",
+        "S",
+        "V",
+        "B"
+      ],
+      "checkpoint_sha256": "5e9394c512390b57616287cf85192b9e20ba69dcb87a8b240c2aa256c7d043da",
+      "quality": {
+        "version": 1,
+        "fs_hz": 200,
+        "window_samples": 256,
+        "thresholds": {
+          "hf_ratio": 0.9235947197717489,
+          "baseline_shift_ratio": 3.022295519165827,
+          "step_ratio": 5.328325656544352,
+          "constant_fraction": 0.054901960784313725
+        },
+        "fit_data_sha256": "c7970a8e65934d24387aa69f0cf5441dc701005428a39482dda1a4b416740220",
+        "fit_records": [
+          "108",
+          "114",
+          "118",
+          "220"
+        ],
+        "quantile": 0.9995,
+        "validation_v_count": 76,
+        "scope": "heuristic artifact candidates; validation-only thresholds; no target analog recordings",
+        "features": {
+          "hf_ratio": "RMS second difference / population std",
+          "baseline_shift_ratio": "absolute difference of first/last 32-sample means / std",
+          "step_ratio": "max absolute first difference / std",
+          "constant_fraction": "fraction of exactly identical adjacent ADC samples"
+        },
+        "validation_accepted_coverage": 0.998491893929873,
+        "validation_v_rejected": 0
+      },
+      "tolerance_samples": 30,
+      "window_samples": 256,
+      "pre_r_samples": 128,
+      "post_r_samples": 127,
+      "split_manifest_sha256": "94c1e8c9fe78f485be4837b026462b514b0c8c1e3852d62544b2bb0375a8c5bf",
+      "detector_source_sha256": "66be2c75088ffc8878dae39b57b9156d3b2303680b6ab1092597162bda605753",
+      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "waveforms": false,
+      "software": {
+        "torch": "2.14.0+cpu",
+        "numpy": "2.5.3"
+      }
+    },
+    "qrs_150ms": {
+      "reference": 47576,
+      "detected": 47796,
+      "matched": 47472,
+      "sensitivity": 0.9978140238775853,
+      "precision": 0.9932211900577455,
+      "f1": 0.9955123096925722,
+      "median_abs_error_ms": 5.0
+    }
+  },
+  "selected_pipeline": {
+    "signal_seconds": 37916.76,
+    "class_order": [
+      "N",
+      "S",
+      "V",
+      "B"
+    ],
+    "classes": {
+      "N": {
+        "tp": 31681,
+        "fp": 6786,
+        "fn": 2915,
+        "reference": 34596,
+        "predicted": 38467,
+        "precision": 0.8235890503548496,
+        "recall": 0.9157417042432651,
+        "f1": 0.8672241763957133,
+        "false_positives_per_hour": 644.295556898849,
+        "eligible_reference": 34571,
+        "eligible_recall": 0.9164039223626739,
+        "losses": {
+          "reference_boundary": 25,
+          "missed_peak": 50,
+          "rejected": 249,
+          "misclassified": 2590,
+          "detector_boundary": 1
+        },
+        "rejection_reasons": {
+          "step_ratio": 210,
+          "constant_fraction": 14,
+          "baseline_shift_ratio": 20,
+          "hf_ratio": 5
+        }
+      },
+      "S": {
+        "tp": 431,
+        "fp": 2187,
+        "fn": 1351,
+        "reference": 1782,
+        "predicted": 2618,
+        "precision": 0.1646294881588999,
+        "recall": 0.24186307519640854,
+        "f1": 0.19590909090909092,
+        "false_positives_per_hour": 207.64432404034523,
+        "eligible_reference": 1782,
+        "eligible_recall": 0.24186307519640854,
+        "losses": {
+          "rejected": 3,
+          "misclassified": 1343,
+          "missed_peak": 5
+        },
+        "rejection_reasons": {
+          "step_ratio": 2,
+          "constant_fraction": 1
+        }
+      },
+      "V": {
+        "tp": 2998,
+        "fp": 665,
+        "fn": 204,
+        "reference": 3202,
+        "predicted": 3663,
+        "precision": 0.8184548184548185,
+        "recall": 0.9362898188632105,
+        "f1": 0.8734158776402039,
+        "false_positives_per_hour": 63.138306121092626,
+        "eligible_reference": 3200,
+        "eligible_recall": 0.936875,
+        "losses": {
+          "misclassified": 186,
+          "reference_boundary": 2,
+          "missed_peak": 16
+        },
+        "rejection_reasons": {}
+      },
+      "B": {
+        "tp": 2022,
+        "fp": 746,
+        "fn": 5580,
+        "reference": 7602,
+        "predicted": 2768,
+        "precision": 0.7304913294797688,
+        "recall": 0.265982636148382,
+        "f1": 0.38997107039537127,
+        "false_positives_per_hour": 70.82883664110541,
+        "eligible_reference": 7596,
+        "eligible_recall": 0.26619273301737756,
+        "losses": {
+          "reference_boundary": 6,
+          "missed_peak": 9,
+          "misclassified": 5562,
+          "rejected": 3
+        },
+        "rejection_reasons": {
+          "baseline_shift_ratio": 1,
+          "constant_fraction": 2
+        }
+      }
+    },
+    "confusion_classified_only": [
+      [
+        31681,
+        1741,
+        157,
+        692
+      ],
+      [
+        1317,
+        431,
+        23,
+        3
+      ],
+      [
+        12,
+        126,
+        2998,
+        48
+      ],
+      [
+        5136,
+        123,
+        303,
+        2022
+      ]
+    ],
+    "status_counts": {
+      "reference_boundary": 33,
+      "missed_peak": 84,
+      "rejected": 255,
+      "classified": 47203,
+      "unmatched_detection": 324,
+      "detector_boundary": 1
+    },
+    "accepted_window_coverage": 0.9944330501025491,
+    "quality_assessed_windows": 47782,
+    "quality_accepted_windows": 47516,
+    "quality_rejected_windows": 266,
+    "quality_rejection_reasons": {
+      "step_ratio": 212,
+      "constant_fraction": 17,
+      "baseline_shift_ratio": 23,
+      "hf_ratio": 14
+    },
+    "false_positive_policy": "predicted class on excluded annotations, boundaries, and unmatched detections counts as FP",
+    "recall_denominator": "all mapped reference beats, including boundaries, missed peaks and rejected windows",
+    "completed_records": [
+      "100",
+      "103",
+      "105",
+      "111",
+      "113",
+      "117",
+      "121",
+      "123",
+      "200",
+      "210",
+      "212",
+      "213",
+      "214",
+      "219",
+      "221",
+      "222",
+      "228",
+      "231",
+      "232",
+      "233",
+      "234"
+    ],
+    "complete": true,
+    "metadata": {
+      "schema_version": 2,
+      "records": [
+        "100",
+        "103",
+        "105",
+        "111",
+        "113",
+        "117",
+        "121",
+        "123",
+        "200",
+        "210",
+        "212",
+        "213",
+        "214",
+        "219",
+        "221",
+        "222",
+        "228",
+        "231",
+        "232",
+        "233",
+        "234"
+      ],
+      "split": "test",
+      "evaluation_scope": "historical held-out comparison",
+      "mode": "hamilton",
+      "hardware": false,
+      "fs_hz": 200,
+      "counts_per_mv": 1024,
+      "resample": "scipy resample_poly 5/9; annotations floor(sample*5/9)",
+      "label_mapping": {
+        "N": 0,
+        "e": 0,
+        "j": 0,
+        "A": 1,
+        "a": 1,
+        "J": 1,
+        "S": 1,
+        "V": 2,
+        "E": 2,
+        "L": 3,
+        "R": 3
+      },
+      "class_order": [
+        "N",
+        "S",
+        "V",
+        "B"
+      ],
+      "checkpoint_sha256": "1c5609cda825e0ccc4ae900629b80b16814061fcd81f69e330bc8cccf1e5a711",
+      "quality": {
+        "version": 1,
+        "fs_hz": 200,
+        "window_samples": 256,
+        "thresholds": {
+          "hf_ratio": 0.9235947197717489,
+          "baseline_shift_ratio": 3.022295519165827,
+          "step_ratio": 5.328325656544352,
+          "constant_fraction": 0.054901960784313725
+        },
+        "fit_data_sha256": "c7970a8e65934d24387aa69f0cf5441dc701005428a39482dda1a4b416740220",
+        "fit_records": [
+          "108",
+          "114",
+          "118",
+          "220"
+        ],
+        "quantile": 0.9995,
+        "validation_v_count": 76,
+        "scope": "heuristic artifact candidates; validation-only thresholds; no target analog recordings",
+        "features": {
+          "hf_ratio": "RMS second difference / population std",
+          "baseline_shift_ratio": "absolute difference of first/last 32-sample means / std",
+          "step_ratio": "max absolute first difference / std",
+          "constant_fraction": "fraction of exactly identical adjacent ADC samples"
+        },
+        "validation_accepted_coverage": 0.998491893929873,
+        "validation_v_rejected": 0
+      },
+      "tolerance_samples": 30,
+      "window_samples": 256,
+      "pre_r_samples": 128,
+      "post_r_samples": 127,
+      "split_manifest_sha256": "94c1e8c9fe78f485be4837b026462b514b0c8c1e3852d62544b2bb0375a8c5bf",
+      "detector_source_sha256": "66be2c75088ffc8878dae39b57b9156d3b2303680b6ab1092597162bda605753",
+      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "waveforms": true,
+      "software": {
+        "torch": "2.14.0+cpu",
+        "numpy": "2.5.3"
+      }
+    },
+    "qrs_150ms": {
+      "reference": 47576,
+      "detected": 47796,
+      "matched": 47472,
+      "sensitivity": 0.9978140238775853,
+      "precision": 0.9932211900577455,
+      "f1": 0.9955123096925722,
+      "median_abs_error_ms": 5.0
+    }
+  },
+  "selected_pipeline_noquality": {
+    "signal_seconds": 37916.76,
+    "class_order": [
+      "N",
+      "S",
+      "V",
+      "B"
+    ],
+    "classes": {
+      "N": {
+        "tp": 31906,
+        "fp": 6791,
+        "fn": 2690,
+        "reference": 34596,
+        "predicted": 38697,
+        "precision": 0.8245083598211748,
+        "recall": 0.9222453462828073,
+        "f1": 0.8706424897329895,
+        "false_positives_per_hour": 644.7702810050225,
+        "eligible_reference": 34571,
+        "eligible_recall": 0.9229122675074485,
+        "losses": {
+          "reference_boundary": 25,
+          "missed_peak": 50,
+          "misclassified": 2614,
+          "detector_boundary": 1
+        },
+        "rejection_reasons": {}
+      },
+      "S": {
+        "tp": 431,
+        "fp": 2214,
+        "fn": 1351,
+        "reference": 1782,
+        "predicted": 2645,
+        "precision": 0.16294896030245748,
+        "recall": 0.24186307519640854,
+        "f1": 0.19471425344477072,
+        "false_positives_per_hour": 210.20783421368282,
+        "eligible_reference": 1782,
+        "eligible_recall": 0.24186307519640854,
+        "losses": {
+          "misclassified": 1346,
+          "missed_peak": 5
+        },
+        "rejection_reasons": {}
+      },
+      "V": {
+        "tp": 2998,
+        "fp": 665,
+        "fn": 204,
+        "reference": 3202,
+        "predicted": 3663,
+        "precision": 0.8184548184548185,
+        "recall": 0.9362898188632105,
+        "f1": 0.8734158776402039,
+        "false_positives_per_hour": 63.138306121092626,
+        "eligible_reference": 3200,
+        "eligible_recall": 0.936875,
+        "losses": {
+          "misclassified": 186,
+          "reference_boundary": 2,
+          "missed_peak": 16
+        },
+        "rejection_reasons": {}
+      },
+      "B": {
+        "tp": 2023,
+        "fp": 754,
+        "fn": 5579,
+        "reference": 7602,
+        "predicted": 2777,
+        "precision": 0.7284839755131437,
+        "recall": 0.26611418047882135,
+        "f1": 0.38982560940360345,
+        "false_positives_per_hour": 71.58839521098322,
+        "eligible_reference": 7596,
+        "eligible_recall": 0.2663243812532912,
+        "losses": {
+          "reference_boundary": 6,
+          "missed_peak": 9,
+          "misclassified": 5564
+        },
+        "rejection_reasons": {}
+      }
+    },
+    "confusion_classified_only": [
+      [
+        31906,
+        1757,
+        157,
+        700
+      ],
+      [
+        1320,
+        431,
+        23,
+        3
+      ],
+      [
+        12,
+        126,
+        2998,
+        48
+      ],
+      [
+        5138,
+        123,
+        303,
+        2023
+      ]
+    ],
+    "status_counts": {
+      "reference_boundary": 33,
+      "missed_peak": 84,
+      "classified": 47458,
+      "unmatched_detection": 324,
+      "detector_boundary": 1
+    },
+    "accepted_window_coverage": 1.0,
+    "quality_assessed_windows": 47782,
+    "quality_accepted_windows": 47782,
+    "quality_rejected_windows": 0,
+    "quality_rejection_reasons": {},
+    "false_positive_policy": "predicted class on excluded annotations, boundaries, and unmatched detections counts as FP",
+    "recall_denominator": "all mapped reference beats, including boundaries, missed peaks and rejected windows",
+    "completed_records": [
+      "100",
+      "103",
+      "105",
+      "111",
+      "113",
+      "117",
+      "121",
+      "123",
+      "200",
+      "210",
+      "212",
+      "213",
+      "214",
+      "219",
+      "221",
+      "222",
+      "228",
+      "231",
+      "232",
+      "233",
+      "234"
+    ],
+    "complete": true,
+    "metadata": {
+      "schema_version": 2,
+      "records": [
+        "100",
+        "103",
+        "105",
+        "111",
+        "113",
+        "117",
+        "121",
+        "123",
+        "200",
+        "210",
+        "212",
+        "213",
+        "214",
+        "219",
+        "221",
+        "222",
+        "228",
+        "231",
+        "232",
+        "233",
+        "234"
+      ],
+      "split": "test",
+      "evaluation_scope": "historical held-out comparison",
+      "mode": "hamilton",
+      "hardware": false,
+      "fs_hz": 200,
+      "counts_per_mv": 1024,
+      "resample": "scipy resample_poly 5/9; annotations floor(sample*5/9)",
+      "label_mapping": {
+        "N": 0,
+        "e": 0,
+        "j": 0,
+        "A": 1,
+        "a": 1,
+        "J": 1,
+        "S": 1,
+        "V": 2,
+        "E": 2,
+        "L": 3,
+        "R": 3
+      },
+      "class_order": [
+        "N",
+        "S",
+        "V",
+        "B"
+      ],
+      "checkpoint_sha256": "1c5609cda825e0ccc4ae900629b80b16814061fcd81f69e330bc8cccf1e5a711",
+      "quality": null,
+      "tolerance_samples": 30,
+      "window_samples": 256,
+      "pre_r_samples": 128,
+      "post_r_samples": 127,
+      "split_manifest_sha256": "94c1e8c9fe78f485be4837b026462b514b0c8c1e3852d62544b2bb0375a8c5bf",
+      "detector_source_sha256": "66be2c75088ffc8878dae39b57b9156d3b2303680b6ab1092597162bda605753",
+      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "waveforms": false,
+      "software": {
+        "torch": "2.14.0+cpu",
+        "numpy": "2.5.3"
+      },
+      "derived_from": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "derivation": "restore argmax from saved probabilities for soft SQI rejections; retain flatline/saturation"
+    },
+    "qrs_150ms": {
+      "reference": 47576,
+      "detected": 47796,
+      "matched": 47472,
+      "sensitivity": 0.9978140238775853,
+      "precision": 0.9932211900577455,
+      "f1": 0.9955123096925722,
+      "median_abs_error_ms": 5.0
+    }
+  },
+  "selected_quantized_pipeline/run": {
+    "signal_seconds": 37916.76,
+    "class_order": [
+      "N",
+      "S",
+      "V",
+      "B"
+    ],
+    "classes": {
+      "N": {
+        "tp": 31704,
+        "fp": 6802,
+        "fn": 2892,
+        "reference": 34596,
+        "predicted": 38506,
+        "precision": 0.823352204851192,
+        "recall": 0.916406520985085,
+        "f1": 0.867390769062406,
+        "false_positives_per_hour": 645.8146740386046,
+        "eligible_reference": 34571,
+        "eligible_recall": 0.917069219866362,
+        "losses": {
+          "reference_boundary": 25,
+          "missed_peak": 50,
+          "rejected": 249,
+          "misclassified": 2567,
+          "detector_boundary": 1
+        },
+        "rejection_reasons": {
+          "step_ratio": 210,
+          "constant_fraction": 14,
+          "baseline_shift_ratio": 20,
+          "hf_ratio": 5
+        }
+      },
+      "S": {
+        "tp": 431,
+        "fp": 2181,
+        "fn": 1351,
+        "reference": 1782,
+        "predicted": 2612,
+        "precision": 0.16500765696784073,
+        "recall": 0.24186307519640854,
+        "f1": 0.19617660446062812,
+        "false_positives_per_hour": 207.07465511293685,
+        "eligible_reference": 1782,
+        "eligible_recall": 0.24186307519640854,
+        "losses": {
+          "rejected": 3,
+          "misclassified": 1343,
+          "missed_peak": 5
+        },
+        "rejection_reasons": {
+          "step_ratio": 2,
+          "constant_fraction": 1
+        }
+      },
+      "V": {
+        "tp": 2990,
+        "fp": 699,
+        "fn": 212,
+        "reference": 3202,
+        "predicted": 3689,
+        "precision": 0.8105177554892925,
+        "recall": 0.933791380387258,
+        "f1": 0.8677985778551734,
+        "false_positives_per_hour": 66.3664300430733,
+        "eligible_reference": 3200,
+        "eligible_recall": 0.934375,
+        "losses": {
+          "misclassified": 194,
+          "reference_boundary": 2,
+          "missed_peak": 16
+        },
+        "rejection_reasons": {}
+      },
+      "B": {
+        "tp": 1983,
+        "fp": 726,
+        "fn": 5619,
+        "reference": 7602,
+        "predicted": 2709,
+        "precision": 0.7320044296788483,
+        "recall": 0.26085240726124703,
+        "f1": 0.38463776549316264,
+        "false_positives_per_hour": 68.9299402164109,
+        "eligible_reference": 7596,
+        "eligible_recall": 0.26105845181674564,
+        "losses": {
+          "reference_boundary": 6,
+          "missed_peak": 9,
+          "misclassified": 5601,
+          "rejected": 3
+        },
+        "rejection_reasons": {
+          "baseline_shift_ratio": 1,
+          "constant_fraction": 2
+        }
+      }
+    },
+    "confusion_classified_only": [
+      [
+        31704,
+        1725,
+        168,
+        674
+      ],
+      [
+        1316,
+        431,
+        23,
+        4
+      ],
+      [
+        15,
+        134,
+        2990,
+        45
+      ],
+      [
+        5153,
+        124,
+        324,
+        1983
+      ]
+    ],
+    "status_counts": {
+      "reference_boundary": 33,
+      "missed_peak": 84,
+      "rejected": 255,
+      "classified": 47203,
+      "unmatched_detection": 324,
+      "detector_boundary": 1
+    },
+    "accepted_window_coverage": 0.9944330501025491,
+    "quality_assessed_windows": 47782,
+    "quality_accepted_windows": 47516,
+    "quality_rejected_windows": 266,
+    "quality_rejection_reasons": {
+      "step_ratio": 212,
+      "constant_fraction": 17,
+      "baseline_shift_ratio": 23,
+      "hf_ratio": 14
+    },
+    "false_positive_policy": "predicted class on excluded annotations, boundaries, and unmatched detections counts as FP",
+    "recall_denominator": "all mapped reference beats, including boundaries, missed peaks and rejected windows",
+    "completed_records": [
+      "100",
+      "103",
+      "105",
+      "111",
+      "113",
+      "117",
+      "121",
+      "123",
+      "200",
+      "210",
+      "212",
+      "213",
+      "214",
+      "219",
+      "221",
+      "222",
+      "228",
+      "231",
+      "232",
+      "233",
+      "234"
+    ],
+    "complete": true,
+    "metadata": {
+      "schema_version": 2,
+      "records": [
+        "100",
+        "103",
+        "105",
+        "111",
+        "113",
+        "117",
+        "121",
+        "123",
+        "200",
+        "210",
+        "212",
+        "213",
+        "214",
+        "219",
+        "221",
+        "222",
+        "228",
+        "231",
+        "232",
+        "233",
+        "234"
+      ],
+      "split": "test",
+      "evaluation_scope": "historical held-out comparison",
+      "mode": "hamilton",
+      "hardware": false,
+      "fs_hz": 200,
+      "counts_per_mv": 1024,
+      "resample": "scipy resample_poly 5/9; annotations floor(sample*5/9)",
+      "label_mapping": {
+        "N": 0,
+        "e": 0,
+        "j": 0,
+        "A": 1,
+        "a": 1,
+        "J": 1,
+        "S": 1,
+        "V": 2,
+        "E": 2,
+        "L": 3,
+        "R": 3
+      },
+      "class_order": [
+        "N",
+        "S",
+        "V",
+        "B"
+      ],
+      "checkpoint_sha256": "1c5609cda825e0ccc4ae900629b80b16814061fcd81f69e330bc8cccf1e5a711",
+      "quality": {
+        "version": 1,
+        "fs_hz": 200,
+        "window_samples": 256,
+        "thresholds": {
+          "hf_ratio": 0.9235947197717489,
+          "baseline_shift_ratio": 3.022295519165827,
+          "step_ratio": 5.328325656544352,
+          "constant_fraction": 0.054901960784313725
+        },
+        "fit_data_sha256": "c7970a8e65934d24387aa69f0cf5441dc701005428a39482dda1a4b416740220",
+        "fit_records": [
+          "108",
+          "114",
+          "118",
+          "220"
+        ],
+        "quantile": 0.9995,
+        "validation_v_count": 76,
+        "scope": "heuristic artifact candidates; validation-only thresholds; no target analog recordings",
+        "features": {
+          "hf_ratio": "RMS second difference / population std",
+          "baseline_shift_ratio": "absolute difference of first/last 32-sample means / std",
+          "step_ratio": "max absolute first difference / std",
+          "constant_fraction": "fraction of exactly identical adjacent ADC samples"
+        },
+        "validation_accepted_coverage": 0.998491893929873,
+        "validation_v_rejected": 0
+      },
+      "tolerance_samples": 30,
+      "window_samples": 256,
+      "pre_r_samples": 128,
+      "post_r_samples": 127,
+      "split_manifest_sha256": "94c1e8c9fe78f485be4837b026462b514b0c8c1e3852d62544b2bb0375a8c5bf",
+      "detector_source_sha256": "66be2c75088ffc8878dae39b57b9156d3b2303680b6ab1092597162bda605753",
+      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "waveforms": true,
+      "software": {
+        "torch": "2.14.0+cpu",
+        "numpy": "2.5.3"
+      },
+      "quantized": true,
+      "float_source": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "quantized_parity": {
+        "windows": 47782,
+        "same_class": 47164,
+        "class_agreement": 0.9870662592608095,
+        "tflite_sha256": "11124b0d8c947f0605012054f6a26d15e24eedbc070753b38c65579f6c5a265f",
+        "tensorflow": "2.21.0",
+        "scope": "host TFLite CPU INT8 on every complete detector-triggered window"
+      }
+    },
+    "qrs_150ms": {
+      "reference": 47576,
+      "detected": 47796,
+      "matched": 47472,
+      "sensitivity": 0.9978140238775853,
+      "precision": 0.9932211900577455,
+      "f1": 0.9955123096925722,
+      "median_abs_error_ms": 5.0
+    }
+  },
+  "hardware_full21": {
+    "signal_seconds": 37916.76,
+    "class_order": [
+      "N",
+      "S",
+      "V",
+      "B"
+    ],
+    "classes": {
+      "N": {
+        "tp": 32509,
+        "fp": 8220,
+        "fn": 2087,
+        "reference": 34596,
+        "predicted": 40729,
+        "precision": 0.7981782022637433,
+        "recall": 0.9396751069487802,
+        "f1": 0.863166279455692,
+        "false_positives_per_hour": 780.4464305494457,
+        "eligible_reference": 34571,
+        "eligible_recall": 0.9403546324954442,
+        "losses": {
+          "reference_boundary": 25,
+          "missed_peak": 50,
+          "misclassified": 2011,
+          "detector_boundary": 1
+        },
+        "rejection_reasons": {}
+      },
+      "S": {
+        "tp": 727,
+        "fp": 1065,
+        "fn": 1055,
+        "reference": 1782,
+        "predicted": 1792,
+        "precision": 0.4056919642857143,
+        "recall": 0.4079685746352413,
+        "f1": 0.4068270844991606,
+        "false_positives_per_hour": 101.11623461498293,
+        "eligible_reference": 1782,
+        "eligible_recall": 0.4079685746352413,
+        "losses": {
+          "misclassified": 1050,
+          "missed_peak": 5
+        },
+        "rejection_reasons": {}
+      },
+      "V": {
+        "tp": 2994,
+        "fp": 1327,
+        "fn": 208,
+        "reference": 3202,
+        "predicted": 4321,
+        "precision": 0.6928951631566767,
+        "recall": 0.9350405996252342,
+        "f1": 0.7959590588860826,
+        "false_positives_per_hour": 125.99177777848107,
+        "eligible_reference": 3200,
+        "eligible_recall": 0.935625,
+        "losses": {
+          "misclassified": 190,
+          "reference_boundary": 2,
+          "missed_peak": 16
+        },
+        "rejection_reasons": {}
+      },
+      "B": {
+        "tp": 603,
+        "fp": 337,
+        "fn": 6999,
+        "reference": 7602,
+        "predicted": 940,
+        "precision": 0.6414893617021277,
+        "recall": 0.07932123125493291,
+        "f1": 0.141184734254273,
+        "false_positives_per_hour": 31.996404756102578,
+        "eligible_reference": 7596,
+        "eligible_recall": 0.07938388625592417,
+        "losses": {
+          "reference_boundary": 6,
+          "missed_peak": 9,
+          "misclassified": 6984
+        },
+        "rejection_reasons": {}
+      }
+    },
+    "confusion_classified_only": [
+      [
+        32509,
+        783,
+        912,
+        316
+      ],
+      [
+        1015,
+        727,
+        33,
+        2
+      ],
+      [
+        100,
+        76,
+        2994,
+        14
+      ],
+      [
+        6744,
+        96,
+        144,
+        603
+      ]
+    ],
+    "status_counts": {
+      "reference_boundary": 33,
+      "missed_peak": 84,
+      "classified": 47458,
+      "unmatched_detection": 324,
+      "detector_boundary": 1
+    },
+    "accepted_window_coverage": 1.0,
+    "quality_assessed_windows": 47782,
+    "quality_accepted_windows": 47782,
+    "quality_rejected_windows": 0,
+    "quality_rejection_reasons": {},
+    "false_positive_policy": "predicted class on excluded annotations, boundaries, and unmatched detections counts as FP",
+    "recall_denominator": "all mapped reference beats, including boundaries, missed peaks and rejected windows",
+    "completed_records": [
+      "100",
+      "103",
+      "105",
+      "111",
+      "113",
+      "117",
+      "121",
+      "123",
+      "200",
+      "210",
+      "212",
+      "213",
+      "214",
+      "219",
+      "221",
+      "222",
+      "228",
+      "231",
+      "232",
+      "233",
+      "234"
+    ],
+    "complete": true,
+    "metadata": {
+      "schema_version": 2,
+      "records": [
+        "100",
+        "103",
+        "105",
+        "111",
+        "113",
+        "117",
+        "121",
+        "123",
+        "200",
+        "210",
+        "212",
+        "213",
+        "214",
+        "219",
+        "221",
+        "222",
+        "228",
+        "231",
+        "232",
+        "233",
+        "234"
+      ],
+      "qrs_detector": "hamilton",
+      "fs_hz": 200,
+      "counts_per_mv": 1024,
+      "hardware": true,
+      "mode": "hardware_streaming",
+      "evaluation_scope": "historical held-out comparison",
+      "seconds_per_record": null,
+      "speed": 20.0,
+      "port": "COM3",
+      "waveforms": true,
+      "elf_sha256": "77947bc351611c07ad45d050ce7797fea06622bf248ccef8840b4f6982d373a3",
+      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "class_order": [
+        "N",
+        "S",
+        "V",
+        "B"
+      ],
+      "checkpoint_scope": "firmware ELF; inspect build/runtime metadata",
+      "input_hashes": {
+        "100.hea": "60ebc904c7bf3e04d142638d3fd5c903e8dc9f10f1ea3264e07926aa089ee75e",
+        "100.dat": "b2ea3c250e56e48f4b7b90697832b8ecd1afa1e0bb31f2dcfea4ed6e1075a639",
+        "100.atr": "8d8a5349fb16638ebbf649f1779d12e96d91b736b2aafe59db43719ae583d471",
+        "103.hea": "3da9706fc27cc5d627a31b04b74b908ac0b6e061843a87cbd57801e5ea0fed7b",
+        "103.dat": "f7994f0bd196730779998b4bddf26cb47f396599fb370a08b5cb29a3ac4d555d",
+        "103.atr": "392ce37fbc7e89b3f14998e197a844f23cce6a3db6edaa71b4b49bf3ca5b6596",
+        "105.hea": "9a024eebf8e9baf630308815e689d7e3eab471ab0069db6aded127c396418d48",
+        "105.dat": "fcd0153dfea69c749194bb73de7db124588857cfa2f6aecb72754894c8afde02",
+        "105.atr": "278d534c1ad952a6d41db963b6b2b00be070d8dd5fa66545caa5c18edcc36497",
+        "111.hea": "9e635a715d6cc44a716a7a73c6dd365bd94099f94e63accb2a65c5b25b4b69b5",
+        "111.dat": "8372d98ae59fbfd023502a9d0fc03fb5383083da92584b964484e18593e08485",
+        "111.atr": "372ed78bb0bbe7d5d9dc7e676c03d72530729775b5cfa94501485329fc47b8cb",
+        "113.hea": "848ed5243adaf3b53c72b36b1a5a8b5b8cf585a1d78a02e7b25c1d38818d4343",
+        "113.dat": "f5509b71dabaaa11c53f687ee17aab0071bce3d471e2ab77c71a6434f5b7aacf",
+        "113.atr": "39527d597a246410d2c16f062600c73271a73a7503d49cafd1d17508af4cd432",
+        "117.hea": "452e70b5eb3fe3ebc3fc61284f70b788dbf83bb98f951c2b0bb5f0b95156d06a",
+        "117.dat": "2ce7de6f20baf4cfef0369f9a13fa53784d18e2da78c11afa1e4c55e8ad1900e",
+        "117.atr": "232beaacf4a4eb4b6d2f2242f01ecae3d2842be1dd0afe890037ae050f91ce63",
+        "121.hea": "1838d38ff54fed9b831207761d7321682dad0b693f944e4c3a4e6388c46ca6ff",
+        "121.dat": "679f374a7b2557fed04a4bc5648301ce9bdd38e5a4f13b2e63ebbcf7cb3fb482",
+        "121.atr": "dbda472aa08eeb6bbbf775b8123e466a7ee57638caecd156407de3141c9fa71c",
+        "123.hea": "aab5351e9da6f4beb22392f1a469df4a9e4b8017fea820432cf7d1846244d094",
+        "123.dat": "8a685a846b82d72aac4dd86171ad0fe5b19c0bd9ce51ddc1e6f015f73b2d8c3a",
+        "123.atr": "061bfd2590fd9d6040d32741a19697491dedb65cbbc5b3865a5c50d49f52d709",
+        "200.hea": "9e0c2ff5b790cf624deab0ccb8a9f211a9e29a748d8197da3c1ee7c5b596b40c",
+        "200.dat": "a9e203b3807b9fcd3647cde03444437cb8eec7f5128a8eb413edafb394272e0f",
+        "200.atr": "f9624a11696760427d75314a78c31f89ca3c446af855890c8f8b66cddd8b3a3f",
+        "210.hea": "9d6a422834435fb8d267256f4fd01bfd8158b511f662c4b5dd8c60059944a322",
+        "210.dat": "76e971fba03c0ae2ab261c7446240987ecde82f45dad1d4f36e290b950eb464b",
+        "210.atr": "5a46bef3d185c903b1ce099a988898fc829cea7e6c5bc1984532efd694fa8db6",
+        "212.hea": "f67d7c99a8ba055941e8aa98fd1f31dfd7dd1d957c85f40b488237eecba61aad",
+        "212.dat": "6b63d3e20c40073be852e8121196d5de2ede502168fcb6c10ca5af841418cc5c",
+        "212.atr": "dc4d0bec7e3ced82f67ef9d5264bcdb3d167c2214125eb04891040fbbb340816",
+        "213.hea": "6b64b05c7a28630acf3ffb5e541d635e3fc854ea3602b1b355762f94c6058f17",
+        "213.dat": "0cb13cd9299b0ab68f8f3064b2ab72f853d155abb277b68daef0a26cbc173b0d",
+        "213.atr": "44349e22176aad3f688ca9a62f283a993927a0b9ef6d97f473cde3b16cfabc9a",
+        "214.hea": "beb6b379e93cbe94eb9f1461cccaa0131940e14322df4abbc07665b722ed9206",
+        "214.dat": "a886b1ceb56e950858dedf5b56d3fdb5f26aef3667f8effcb880c1c000ee0cd3",
+        "214.atr": "09c588b0623f6dc6138928ce2006f294c4ef3da143eec2cdba6eddb9b1597214",
+        "219.hea": "d14f0ffbf19f9842dbaa15f82bcedbc7b9b96f00f422b7e4da31112a1d1b2b67",
+        "219.dat": "7fc27b77e313aaa40da9f39783f8fb29a6a910be148e67463e5093793644751a",
+        "219.atr": "271928544ce78772669c50b26cf4de163a53f5b90187b5d8080928def79f0e6a",
+        "221.hea": "09afd18974ee6e0cfa8b5b6ce80112c4df0cfbb8c8d01d3d085ecdf7790ada7b",
+        "221.dat": "274d17c6a35f7adcbb10a59ea34350e5ad299c2d69e4fa579d8863213e1fe9ae",
+        "221.atr": "92549b966cc17bcf2edf00a97237d1e350a761d9ffe20065b5ed303848aad7ae",
+        "222.hea": "a395bf5e58492e6724616532aae1cca7c50626fd66fe61f843a92adadc27293d",
+        "222.dat": "0510bf39ed2925a83debd249492bdfe77c575148376aaabeba4c7b7a2451ac5d",
+        "222.atr": "a0206b778a9f073d451023e802e52059754648e83fe1dc669395b4884ccad356",
+        "228.hea": "b4a2796ca39816b32d5b24c2c1d0a2aa355d159aafd7ecbfb1cdf11a695a14d8",
+        "228.dat": "b2421f15447772bb7a38f5073e4e07d5d9be50d875441a4a0821c9e22b78fdac",
+        "228.atr": "7e08ee90f668800fb3e1a66193fb8f8b4b91c3ec2f52f384756bab826e019d1d",
+        "231.hea": "733195a792e806a897531475eabcdec71e96f7b6cd7bcf57f9f1b2538cb13503",
+        "231.dat": "7d4f56d6c4b1d50322154381c1d8761457c2f2696973e915a3c19d8a5b789595",
+        "231.atr": "b82cc005618eab81b3a246ca5c5a61903f3c0f40c191d7fb953adf054ea691de",
+        "232.hea": "5ff480450238ffc957abde76687b7e3d728c4b7b19063c8a0b1d08469a2228ea",
+        "232.dat": "3d74a21f848766c9607bc5eead7e4b2655f09586adb5561f02fd8fcb0e9da6d0",
+        "232.atr": "be0e236cb883c669128da01beae0ec0efc39fdfaa5c1e878a3cef5443db8c934",
+        "233.hea": "d5ef73b3b4a98bec6e3d853db08ff18b0a1a9173c95327bcb15b2cfecee99b85",
+        "233.dat": "6ccd6b1fa0cafc052369e7ec0a99cc6c3b56b3c12afff26db800c55a826211b4",
+        "233.atr": "c9ce42ecefa9a92e2ec69f9d237d8a53c67c60b31a25d579356ea8910bcc368a",
+        "234.hea": "91c94c803d05f637cc29a3f353d88e1c25b20a25957c8cc25f7cbbf9fe2627c9",
+        "234.dat": "89f826307bfc91a554021da87c17b88b843ed3d26aa9ea237fc6f7c8af00da6d",
+        "234.atr": "e829a3e4131fbe9420c1740bfb5000b3f4f64a2b40aa5f739ed6420f75be6785"
+      }
+    },
+    "qrs_150ms": {
+      "reference": 47576,
+      "detected": 47796,
+      "matched": 47472,
+      "sensitivity": 0.9978140238775853,
+      "precision": 0.9932211900577455,
+      "f1": 0.9955123096925722,
+      "median_abs_error_ms": 5.0
+    }
+  },
+  "hardware_selected3": {
+    "signal_seconds": 5416.68,
+    "class_order": [
+      "N",
+      "S",
+      "V",
+      "B"
+    ],
+    "classes": {
+      "N": {
+        "tp": 2871,
+        "fp": 1842,
+        "fn": 1146,
+        "reference": 4017,
+        "predicted": 4713,
+        "precision": 0.6091661362189688,
+        "recall": 0.7147124719940254,
+        "f1": 0.6577319587628866,
+        "false_positives_per_hour": 1224.2185250005537,
+        "eligible_reference": 4014,
+        "eligible_recall": 0.7152466367713004,
+        "losses": {
+          "missed_peak": 6,
+          "misclassified": 1061,
+          "rejected": 76,
+          "reference_boundary": 3
+        },
+        "rejection_reasons": {
+          "baseline_shift_ratio": 5,
+          "step_ratio": 70,
+          "hf_ratio": 1
+        }
+      },
+      "S": {
+        "tp": 203,
+        "fp": 1287,
+        "fn": 36,
+        "reference": 239,
+        "predicted": 1490,
+        "precision": 0.13624161073825503,
+        "recall": 0.8493723849372385,
+        "f1": 0.23481781376518218,
+        "false_positives_per_hour": 855.3578945036442,
+        "eligible_reference": 239,
+        "eligible_recall": 0.8493723849372385,
+        "losses": {
+          "misclassified": 33,
+          "missed_peak": 2,
+          "rejected": 1
+        },
+        "rejection_reasons": {
+          "step_ratio": 1
+        }
+      },
+      "V": {
+        "tp": 960,
+        "fp": 68,
+        "fn": 122,
+        "reference": 1082,
+        "predicted": 1028,
+        "precision": 0.933852140077821,
+        "recall": 0.8872458410351202,
+        "f1": 0.909952606635071,
+        "false_positives_per_hour": 45.19373490772945,
+        "eligible_reference": 1081,
+        "eligible_recall": 0.8880666049953746,
+        "losses": {
+          "reference_boundary": 1,
+          "misclassified": 118,
+          "missed_peak": 3
+        },
+        "rejection_reasons": {}
+      },
+      "B": {
+        "tp": 76,
+        "fp": 45,
+        "fn": 1927,
+        "reference": 2003,
+        "predicted": 121,
+        "precision": 0.628099173553719,
+        "recall": 0.03794308537194209,
+        "f1": 0.07156308851224105,
+        "false_positives_per_hour": 29.90761868893861,
+        "eligible_reference": 2001,
+        "eligible_recall": 0.03798100949525238,
+        "losses": {
+          "reference_boundary": 2,
+          "missed_peak": 4,
+          "misclassified": 1921
+        },
+        "rejection_reasons": {}
+      }
+    },
+    "confusion_classified_only": [
+      [
+        2871,
+        1016,
+        20,
+        25
+      ],
+      [
+        28,
+        203,
+        5,
+        0
+      ],
+      [
+        6,
+        92,
+        960,
+        20
+      ],
+      [
+        1798,
+        100,
+        23,
+        76
+      ]
+    ],
+    "status_counts": {
+      "reference_boundary": 6,
+      "missed_peak": 16,
+      "classified": 7247,
+      "unmatched_detection": 106,
+      "rejected": 77
+    },
+    "accepted_window_coverage": 0.9895020188425303,
+    "quality_assessed_windows": 7430,
+    "quality_accepted_windows": 7352,
+    "quality_rejected_windows": 78,
+    "quality_rejection_reasons": {
+      "baseline_shift_ratio": 5,
+      "hf_ratio": 2,
+      "step_ratio": 71
+    },
+    "false_positive_policy": "predicted class on excluded annotations, boundaries, and unmatched detections counts as FP",
+    "recall_denominator": "all mapped reference beats, including boundaries, missed peaks and rejected windows",
+    "completed_records": [
+      "200",
+      "214",
+      "222"
+    ],
+    "complete": true,
+    "metadata": {
+      "schema_version": 2,
+      "records": [
+        "200",
+        "214",
+        "222"
+      ],
+      "qrs_detector": "hamilton",
+      "fs_hz": 200,
+      "counts_per_mv": 1024,
+      "hardware": true,
+      "mode": "hardware_streaming",
+      "evaluation_scope": "historical held-out comparison",
+      "seconds_per_record": null,
+      "speed": 20.0,
+      "port": "COM3",
+      "waveforms": true,
+      "elf_sha256": "55552b421eb9d40fc0fc8cd828931a9046b817713300d9431457d30310ce65cb",
+      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "class_order": [
+        "N",
+        "S",
+        "V",
+        "B"
+      ],
+      "checkpoint_scope": "firmware ELF; inspect build/runtime metadata",
+      "input_hashes": {
+        "200.hea": "9e0c2ff5b790cf624deab0ccb8a9f211a9e29a748d8197da3c1ee7c5b596b40c",
+        "200.dat": "a9e203b3807b9fcd3647cde03444437cb8eec7f5128a8eb413edafb394272e0f",
+        "200.atr": "f9624a11696760427d75314a78c31f89ca3c446af855890c8f8b66cddd8b3a3f",
+        "214.hea": "beb6b379e93cbe94eb9f1461cccaa0131940e14322df4abbc07665b722ed9206",
+        "214.dat": "a886b1ceb56e950858dedf5b56d3fdb5f26aef3667f8effcb880c1c000ee0cd3",
+        "214.atr": "09c588b0623f6dc6138928ce2006f294c4ef3da143eec2cdba6eddb9b1597214",
+        "222.hea": "a395bf5e58492e6724616532aae1cca7c50626fd66fe61f843a92adadc27293d",
+        "222.dat": "0510bf39ed2925a83debd249492bdfe77c575148376aaabeba4c7b7a2451ac5d",
+        "222.atr": "a0206b778a9f073d451023e802e52059754648e83fe1dc669395b4884ccad356"
+      }
+    },
+    "qrs_150ms": {
+      "reference": 7346,
+      "detected": 7433,
+      "matched": 7327,
+      "sensitivity": 0.9974135583991288,
+      "precision": 0.9857392708193192,
+      "f1": 0.991542052912917,
+      "median_abs_error_ms": 5.0
+    }
+  },
+  "hardware_quality105": {
+    "signal_seconds": 1805.56,
+    "class_order": [
+      "N",
+      "S",
+      "V",
+      "B"
+    ],
+    "classes": {
+      "N": {
+        "tp": 2340,
+        "fp": 4,
+        "fn": 186,
+        "reference": 2526,
+        "predicted": 2344,
+        "precision": 0.9982935153583617,
+        "recall": 0.9263657957244655,
+        "f1": 0.9609856262833676,
+        "false_positives_per_hour": 7.975364983716963,
+        "eligible_reference": 2525,
+        "eligible_recall": 0.9267326732673268,
+        "losses": {
+          "reference_boundary": 1,
+          "missed_peak": 13,
+          "misclassified": 171,
+          "rejected": 1
+        },
+        "rejection_reasons": {
+          "baseline_shift_ratio": 1
+        }
+      },
+      "S": {
+        "tp": 0,
+        "fp": 88,
+        "fn": 0,
+        "reference": 0,
+        "predicted": 88,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positives_per_hour": 175.45802964177318,
+        "eligible_reference": 0,
+        "eligible_recall": 0.0,
+        "losses": {},
+        "rejection_reasons": {}
+      },
+      "V": {
+        "tp": 37,
+        "fp": 142,
+        "fn": 4,
+        "reference": 41,
+        "predicted": 179,
+        "precision": 0.20670391061452514,
+        "recall": 0.9024390243902439,
+        "f1": 0.33636363636363636,
+        "false_positives_per_hour": 283.1254569219522,
+        "eligible_reference": 41,
+        "eligible_recall": 0.9024390243902439,
+        "losses": {
+          "misclassified": 4
+        },
+        "rejection_reasons": {}
+      },
+      "B": {
+        "tp": 0,
+        "fp": 40,
+        "fn": 0,
+        "reference": 0,
+        "predicted": 40,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positives_per_hour": 79.75364983716963,
+        "eligible_reference": 0,
+        "eligible_recall": 0.0,
+        "losses": {},
+        "rejection_reasons": {}
+      }
+    },
+    "confusion_classified_only": [
+      [
+        2340,
+        54,
+        77,
+        40
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        37,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "status_counts": {
+      "reference_boundary": 1,
+      "missed_peak": 14,
+      "classified": 2556,
+      "unmatched_detection": 95,
+      "rejected": 1
+    },
+    "accepted_window_coverage": 0.9996229260935143,
+    "quality_assessed_windows": 2652,
+    "quality_accepted_windows": 2651,
+    "quality_rejected_windows": 1,
+    "quality_rejection_reasons": {
+      "baseline_shift_ratio": 1
+    },
+    "false_positive_policy": "predicted class on excluded annotations, boundaries, and unmatched detections counts as FP",
+    "recall_denominator": "all mapped reference beats, including boundaries, missed peaks and rejected windows",
+    "completed_records": [
+      "105"
+    ],
+    "complete": true,
+    "metadata": {
+      "schema_version": 2,
+      "records": [
+        "105"
+      ],
+      "qrs_detector": "hamilton",
+      "fs_hz": 200,
+      "counts_per_mv": 1024,
+      "hardware": true,
+      "mode": "hardware_streaming",
+      "evaluation_scope": "historical held-out comparison",
+      "seconds_per_record": null,
+      "speed": 20.0,
+      "port": "COM3",
+      "waveforms": true,
+      "elf_sha256": "55552b421eb9d40fc0fc8cd828931a9046b817713300d9431457d30310ce65cb",
+      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "class_order": [
+        "N",
+        "S",
+        "V",
+        "B"
+      ],
+      "checkpoint_scope": "firmware ELF; inspect build/runtime metadata",
+      "input_hashes": {
+        "105.hea": "9a024eebf8e9baf630308815e689d7e3eab471ab0069db6aded127c396418d48",
+        "105.dat": "fcd0153dfea69c749194bb73de7db124588857cfa2f6aecb72754894c8afde02",
+        "105.atr": "278d534c1ad952a6d41db963b6b2b00be070d8dd5fa66545caa5c18edcc36497"
+      }
+    },
+    "qrs_150ms": {
+      "reference": 2572,
+      "detected": 2652,
+      "matched": 2557,
+      "sensitivity": 0.9941679626749611,
+      "precision": 0.9641779788838613,
+      "f1": 0.9789433384379785,
+      "median_abs_error_ms": 5.0
+    }
+  }
+}

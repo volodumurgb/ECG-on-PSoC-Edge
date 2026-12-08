@@ -1,0 +1,126 @@
+{
+  "parameters": 7984,
+  "checkpoint_sha256": "5e9394c512390b57616287cf85192b9e20ba69dcb87a8b240c2aa256c7d043da",
+  "npu": true,
+  "source_model_sha256": "8c725b8b2118c1b9e6467c9bc6d1d07b1b7ee33e1ad8594e710b19a12e24cba9",
+  "contract": {
+    "seed": 20261119,
+    "checkpoint_sha256": "5e9394c512390b57616287cf85192b9e20ba69dcb87a8b240c2aa256c7d043da",
+    "parameters": 7984,
+    "config": {
+      "channels": [
+        8,
+        12,
+        16
+      ],
+      "kernels": [
+        7,
+        5,
+        5
+      ],
+      "pools": [
+        2,
+        2,
+        4
+      ],
+      "hidden": 24
+    },
+    "class_order": [
+      "N",
+      "S",
+      "V",
+      "B"
+    ],
+    "fs_hz": 200,
+    "post_r_samples": 127,
+    "calibration_source": "train only; up to 24 windows per record and class",
+    "splits": {
+      "train": {
+        "records": [
+          "101",
+          "106",
+          "109",
+          "112",
+          "115",
+          "116",
+          "119",
+          "122",
+          "124",
+          "201",
+          "202",
+          "203",
+          "205",
+          "207",
+          "208",
+          "209",
+          "215",
+          "223",
+          "230"
+        ],
+        "windows": 930,
+        "data_sha256": "bd66fc6f2143c68aac2522f97c0ce5a484e85e54382c8e9194f46b70c5e67469"
+      },
+      "validation": {
+        "records": [
+          "108",
+          "114",
+          "118",
+          "220"
+        ],
+        "windows": 7957,
+        "data_sha256": "c7970a8e65934d24387aa69f0cf5441dc701005428a39482dda1a4b416740220"
+      },
+      "test": {
+        "records": [
+          "100",
+          "103",
+          "105",
+          "111",
+          "113",
+          "117",
+          "121",
+          "123",
+          "200",
+          "210",
+          "212",
+          "213",
+          "214",
+          "219",
+          "221",
+          "222",
+          "228",
+          "231",
+          "232",
+          "233",
+          "234"
+        ],
+        "windows": 47149,
+        "data_sha256": "fc6bf0f205e9a65865624d9bd06d036aabd88a3bc9c519b779273cbc98eaa41d"
+      }
+    },
+    "files": {
+      "compact_1d.h5": "ef4f10097803b51583cd1b4b39dde9bbd112e1963fad0a8131355fb1e68452ae",
+      "compact_2d.h5": "262303cb14b58e9eeabb3e3534a811928eb5471a1f4b61a7d48e2e5a9daab3d5",
+      "compact_2d_pool2.h5": "e4e7756ed2df99542733e387bcc340336e153685ae30a409ddb5d80be4a261d5"
+    },
+    "1d_float_parity": {
+      "windows": 256,
+      "max_abs_logit_error": 6.67572021484375e-06,
+      "same_class": 256
+    },
+    "2d_float_parity": {
+      "windows": 256,
+      "max_abs_logit_error": 6.556510925292969e-06,
+      "same_class": 256
+    },
+    "2d_pool2_float_parity": {
+      "windows": 256,
+      "max_abs_logit_error": 6.556510925292969e-06,
+      "same_class": 256
+    }
+  },
+  "files": {
+    "ECGU_tflm_model_int8x8.c": "bffc66f03c006a1ecead8972133f764c60056956fb45fc654e251511020692cb",
+    "ECGU_tflm_model_int8x8.h": "6b1982e673095e365f5bb8088188d3cd65ece5bdfe24cb97f7054e36c446664b"
+  }
+}
