@@ -146,7 +146,7 @@ else ifneq ($(PPG_MODE),0)
 $(error PPG_MODE must be 0 or 1)
 endif
 
-QRS_DETECTOR?=pan-tompkins
+QRS_DETECTOR?=hamilton
 ifeq ($(QRS_DETECTOR),hamilton)
 DEFINES+=ECG_QRS_HAMILTON=1
 else ifneq ($(QRS_DETECTOR),pan-tompkins)

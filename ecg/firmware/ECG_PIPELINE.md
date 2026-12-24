@@ -1,4 +1,4 @@
-# ECG: CM33 Pan-Tompkins → IPC → CM55 CNN → UART
+# ECG: CM33 Hamilton → IPC → CM55 CNN → UART
 
 Інтегрований проєкт: `C:\Users\gorba\mtw\HRV_detection`, KIT_PSE84_AI.
 Оригінальні `PanTompkins.c/.h`, ваги CNN та транспорт
@@ -34,7 +34,7 @@ python export_model.py --conversion-python .model-converter\Scripts\python.exe
 python auto_test_pipeline.py --port COM3 --require-cnn
 ```
 
-Окремий UART-тест запускайте після перезапуску MCU: `PT_init()` викликається
+Окремий UART-тест запускайте після перезапуску MCU: `ecg_qrs_init()` викликається
 один раз під час завантаження, а стан детектора зберігається між пакетами.
 Автоматичний `run_pipeline.ps1` виконує перезапуск через програматор.
 
@@ -51,7 +51,7 @@ python pc_to_mcu_pipeline.py --port COM3 --input ecg_200hz_int16_le.bin --sample
 
 ## Масштабування та одиниці
 
-Вхід Pan-Tompkins: сталий коефіцієнт `raw / 64`, обчислений для signed
+Вхід резервного Pan-Tompkins (`QRS_DETECTOR=pan-tompkins`): сталий коефіцієнт `raw / 64`, обчислений для signed
 16-бітного потоку та 10-бітного діапазону алгоритму. Отриманий діапазон
 −512…511 залишає запас для LP-фільтра з підсиленням 36. Ділення виконується
 в int32 і не використовує залежний від реалізації зсув від'ємних чисел.
@@ -82,7 +82,7 @@ CNN отримує 256 початкових ADC-семплів `[R-128, R+128)`,
 `MTB_IPC_CHAN_1`, тоді як BSP/SRF використовує `MTB_IPC_CHAN_0`.
 CM33 не перезаписує активне вікно до звільнення апаратного IPC-lock CM55.
 Черга обслуговується також між UART-пакетами. Тайм-аут відповіді CM55 — 2 с;
-при ньому CNN зупиняється, а Pan-Tompkins/HRV продовжує працювати.
+при ньому CNN зупиняється, а детектор піків/HRV продовжує працювати.
 Помилки відправляються як `ERR:<код>\r\n`, результати CNN — `CNN:0/1\r\n`.
 
 ## ML Configurator та автоматична альтернатива

@@ -1,4 +1,4 @@
-/* UART transport and integration with the existing PanTompkins algorithm.
+/* UART transport and integration with the QRS detector (qrs/detector.h, Hamilton by default).
 *
 * Build as C11 in the selected PSoC Edge core application (e.g. proj_cm33_ns).
 * Existing BSP/security configuration is preserved. CM33 launches CM55 when

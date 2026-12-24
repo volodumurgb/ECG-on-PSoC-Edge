@@ -75,6 +75,6 @@
 +$(error PPG_MODE must be 0 or 1)
 +endif
 +
- QRS_DETECTOR?=pan-tompkins
+ QRS_DETECTOR?=hamilton
  ifeq ($(QRS_DETECTOR),hamilton)
  DEFINES+=ECG_QRS_HAMILTON=1
