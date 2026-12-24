@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import zipfile
 ROOT=Path(__file__).resolve().parents[1]
-DESTINATION=Path(r"D:/science/ScienceProject/output/edge_runtime_optimization_2026-10-22")
+DESTINATION=ROOT.parent/"results/edge_runtime_optimization_2026-10-22"
 
 def main():
     DESTINATION.mkdir(parents=True,exist_ok=True)

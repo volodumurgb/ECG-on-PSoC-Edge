@@ -1,28 +1,32 @@
-# Бази даних
+# Databases
 
-Сирі записи PhysioNet у форматі WFDB (`.hea`, `.dat`, `.atr`). У Git вони не входять: завантажте їх командами нижче (PowerShell, з кореня проєкту). Ліцензії баз залишаються чинними; не поширюйте файли окремо від них.
+Raw PhysioNet records in WFDB format (`.hea`, `.dat`, `.atr`). They are not in Git: download them with the commands below (PowerShell, from the project root). The database licenses remain in force; do not distribute the files separately from them.
 
-| Папка | База | Для чого | Розмір |
+| Folder | Database | Purpose | Size |
 |---|---|---|---:|
-| `mit-bih-arrhythmia/` | [MIT-BIH Arrhythmia 1.0.0](https://physionet.org/content/mitdb/1.0.0/) | ЕКГ: навчання та оцінка CNN, replay на плату, GUI | ~90 МБ |
-| `nstdb/` | [MIT-BIH Noise Stress Test 1.0.0](https://physionet.org/content/nstdb/1.0.0/), лише шуми `bw`, `em`, `ma` | ЕКГ: підбір і стрес-тест оцінки якості сигналу | ~6 МБ |
-| `ptt/` | [Pulse Transit Time PPG 1.1.0](https://physionet.org/content/pulse-transit-time-ppg/1.1.0/) | PPG: розробка та оцінка детектора, GUI | ~420 МБ |
-| `wrist/` | [Wrist PPG During Exercise 1.0.0](https://physionet.org/content/wrist/1.0.0/) | PPG: перевірка на зап'ясті під час руху, GUI | ~50 МБ |
+| `mit-bih-arrhythmia/` | [MIT-BIH Arrhythmia 1.0.0](https://physionet.org/content/mitdb/1.0.0/) | ECG: CNN training and evaluation, replay to the board, GUI | ~90 MB |
+| `nstdb/` | [MIT-BIH Noise Stress Test 1.0.0](https://physionet.org/content/nstdb/1.0.0/), only the noises `bw`, `em`, `ma` | ECG: tuning and stress testing of signal quality assessment | ~6 MB |
+| `ptt/` | [Pulse Transit Time PPG 1.1.0](https://physionet.org/content/pulse-transit-time-ppg/1.1.0/) | PPG: detector development and evaluation, GUI | ~420 MB |
+| `wrist/` | [Wrist PPG During Exercise 1.0.0](https://physionet.org/content/wrist/1.0.0/) | PPG: testing on the wrist during motion, GUI | ~50 MB |
 
-## Завантаження
+`r-peak-windows/` is not a download: `ecg/firmware/optimization/generate_dataset.py` builds it from MIT-BIH, and only the old R-peak CNN tools need it.
 
-ЕКГ (потрібне середовище з `ecg/README.md`, у ньому є пакет `wfdb`):
+## Download
 
-```powershell
-ecg/.venv/Scripts/python -c "import wfdb; wfdb.dl_database('mitdb', 'data/mit-bih-arrhythmia')"
-ecg/.venv/Scripts/python -c "import wfdb; wfdb.dl_database('nstdb', 'data/nstdb', records=['bw', 'em', 'ma'])"
-```
+Use the shared `.venv` from the [root README](../README.md#installation).
 
-PPG (середовище з `ppg/README.md`; контрольні суми SHA-256 перевіряються):
+ECG:
 
 ```powershell
-ppg/.venv/Scripts/python ppg/analysis/download.py
-ppg/.venv/Scripts/python ppg/analysis/wrist.py --out ppg/results/wrist
+.venv/Scripts/python -c "import wfdb; wfdb.dl_database('mitdb', 'data/mit-bih-arrhythmia')"
+.venv/Scripts/python -c "import wfdb; wfdb.dl_database('nstdb', 'data/nstdb', records=['bw', 'em', 'ma'])"
 ```
 
-`wrist.py` завантажує базу перед оцінкою, тож друга команда одночасно перераховує результати для зап'ястя.
+PPG (SHA-256 checksums are verified):
+
+```powershell
+.venv/Scripts/python ppg/analysis/download.py
+.venv/Scripts/python ppg/analysis/wrist.py --out ppg/results/wrist
+```
+
+`wrist.py` downloads the database before evaluation, so the second command also recomputes the wrist results.

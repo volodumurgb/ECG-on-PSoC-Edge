@@ -26,7 +26,7 @@ try {
         if (!(Test-Path -LiteralPath $ecgConverter)) {
             Invoke-Checked 'python' @('-m','pip','install','uv==0.12.23')
             Invoke-Checked 'python' @('-m','uv','venv','--python','3.12.15','.model-converter')
-            Invoke-Checked 'python' @('-m','uv','pip','install','--python',$ecgConverter,'onnx2tf==2.6.9')
+            Invoke-Checked 'python' @('-m','uv','pip','install','--python',$ecgConverter,'-r','optimization/requirements-converter.txt')
         }
         $ecgExportArgs = @('export_model.py','--conversion-python',$ecgConverter)
         if ($RequireMlCli) { $ecgExportArgs += '--require-ml-cli' }

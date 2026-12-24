@@ -11,6 +11,7 @@ import argparse
 import ast
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -112,7 +113,7 @@ def write_config(tflite, path):
         "calibration_data": {"active_state": False, "feat_col_count": 256,
                              "feat_col_first": 0, "input_calibration_type": "NPZ",
                              "input_format": "JPEG", "path": ""},
-        "model": {"model_task": "CLASSIFICATION", "path": tflite.as_posix(),
+        "model": {"model_task": "CLASSIFICATION", "path": Path(os.path.relpath(tflite, path.parent)).as_posix(),
                   "optimization_tflm": False, "sparsity_tflm": False,
                   "tflm_model_quantization": "FLOAT", "verbose_output": False,
                   "quantization": {"float32": True, "int8x8": False, "int16x8": False}},
@@ -165,7 +166,7 @@ def main():
             raise FileNotFoundError("ML CLI did not produce ECG_CNN_tflm_model_float.c/cpp")
         if not list(models.glob("ECG_CNN_tflm_model_float.h")):
             raise FileNotFoundError("Generated float32 model header absent")
-        manifest = {"source": str(args.source.resolve()), "weights": str(args.weights.resolve()),
+        manifest = {"source": args.source.name, "weights": args.weights.name,
                     "weights_sha256": hashlib.sha256(args.weights.read_bytes()).hexdigest(),
                     "input": [1,1,256], "output": "sigmoid probability; threshold > 0.5",
                     "preprocessing": "population Z-score, epsilon 1e-8; 200 Hz",

@@ -119,7 +119,7 @@
     "compiler_next_step": "Separate DeepGate platform compilation for Cortex-M55 required; Python SDK wheel contains no compiler entry point"
   },
   "deepgate_int8_candidate_host_metrics": {
-    "artifact": "C:\\Users\\gorba\\mtw\\HRV_detection\\optimization\\artifacts\\deepgate\\ecg_cnn_full_int8.tflite",
+    "artifact": "optimization/artifacts/deepgate/ecg_cnn_full_int8.tflite",
     "status": "compiler_input_prepared",
     "full_int8": true,
     "compiler_executed": false,
@@ -148,8 +148,8 @@
     "calibration_evaluation_disjoint": true,
     "calibration_indexes_sha256": "835bb209e10ad6eb3e011c3b6fd4082d9e49c8fbdaf1b38bf2b38ce8e92f0b87",
     "evaluation_indexes_sha256": "e9d96da0909d946a487ea34690959ad7921511293b6743b22b9c1bcbc53a8e38",
-    "source_features": "D:\\science\\ScienceProject\\X_data.npy",
-    "source_labels": "D:\\science\\ScienceProject\\y_data.npy",
+    "source_features": "X_data.npy",
+    "source_labels": "y_data.npy",
     "label_semantics": {
       "0": "R absent",
       "1": "R present"

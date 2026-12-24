@@ -1,24 +1,28 @@
 # Reproduce the next-version experiments
 
-Work from the repository root. Use a new output directory for each experiment.
+Work from the `ecg/` folder. Use a new output directory for each experiment.
 Raw data, environments, logs and full waveform HTML stay outside Git. Exact
 Python/package versions and frozen requirements are in `research/beat_classifier/artifacts/v2/`.
 Measured research Python is 3.14.6; separate conversion Python is 3.12.15.
+The tool paths below are the default install locations; adjust them if yours differ.
+To create the conversion environment (`$tf`), see
+[Conversion environment](../firmware/optimization/README.md#conversion-environment).
 
 ```powershell
-$py='C:/Python314/python.exe'
-$tf='C:/Users/gorba/mtw/HRV_detection/.model-converter/Scripts/python.exe'
-$core='C:/Users/gorba/AppData/Local/Programs/Imagimob Studio/mtb/tools/ml-coretools/ml-coretools.exe'
-$make='C:/Users/gorba/ModusToolbox/tools_3.9/modus-shell/bin/make.exe'
+$py='../.venv/Scripts/python.exe'
+$tf='firmware/.model-converter/Scripts/python.exe'
+$core="$env:LOCALAPPDATA/Programs/Imagimob Studio/mtb/tools/ml-coretools/ml-coretools.exe"
+$make="$env:USERPROFILE/ModusToolbox/tools_3.9/modus-shell/bin/make.exe"
 $data='../data/mit-bih-arrhythmia'
 $run='results/next-v2-20261119'
 $checkpoint='research/beat_classifier/artifacts/v2/selected.pth'
 $env:OPENBLAS_NUM_THREADS='1'
 $env:OMP_NUM_THREADS='4'
-$env:PATH='C:/Users/gorba/ModusToolbox/tools_3.9/modus-shell/bin;C:/msys64/ucrt64/bin;'+$env:PATH
+$env:PATH="$(Split-Path $make);$env:PATH"
 ```
 
-Explicit `$py` avoids MSYS shadowing Windows Python. Host GCC is 16.1.0; device
+Explicit `$py` avoids MSYS shadowing Windows Python. Host GCC
+(must be on PATH) is 16.1.0; device
 GCC Arm is 14.2.1 in ModusToolbox 3.9. Verify the actual port using
 `Get-CimInstance Win32_SerialPort`; measured KitProg3 was COM3. If arrays are
 absent, prepare from existing local WFDB files (no download needed):

@@ -3,8 +3,8 @@ setlocal
 cd /d "%~dp0"
 if exist ".venv\Scripts\python.exe" (
   ".venv\Scripts\python.exe" -u demo_board.py %*
-) else if exist "C:\Python314\python.exe" (
-  "C:\Python314\python.exe" -u demo_board.py %*
+) else if exist "..\.venv\Scripts\python.exe" (
+  "..\.venv\Scripts\python.exe" -u demo_board.py %*
 ) else (
   py -3.14 -u demo_board.py %*
 )

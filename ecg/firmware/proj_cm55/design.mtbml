@@ -18,7 +18,7 @@
   },
   "model": {
     "model_task": "CLASSIFICATION",
-    "path": "C:/Users/gorba/mtw/HRV_detection/model_artifacts/converted/ecg_cnn.tflite",
+    "path": "../model_artifacts/converted/ecg_cnn.tflite",
     "optimization_tflm": false,
     "sparsity_tflm": false,
     "tflm_model_quantization": "FLOAT",

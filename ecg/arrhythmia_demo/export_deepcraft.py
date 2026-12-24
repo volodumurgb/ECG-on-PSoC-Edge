@@ -58,12 +58,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--keras-stage", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--converter-python", type=Path,
-                   default=Path(r"C:\Users\gorba\mtw\HRV_detection\.model-converter\Scripts\python.exe"))
+                   default=HERE.parent / "firmware/.model-converter/Scripts/python.exe")
     p.add_argument("--imc", type=Path, default=Path.home() / "AppData/Local/Programs/Imagimob Studio/imc.exe")
     args = p.parse_args()
     if args.keras_stage:
         keras_stage()
         return
+    for path in (args.converter_python, args.imc):
+        if not path.is_file():
+            p.error(f"{path} not found; see README.md, 'Repeat training and export'")
     import torch
     from model import load_model
     model = load_model(OUTPUT / "beat_cnn_best.pth")

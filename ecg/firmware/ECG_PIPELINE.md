@@ -1,32 +1,34 @@
 # ECG: CM33 Hamilton → IPC → CM55 CNN → UART
 
-Інтегрований проєкт: `C:\Users\gorba\mtw\HRV_detection`, KIT_PSE84_AI.
-Оригінальні `PanTompkins.c/.h`, ваги CNN та транспорт
-`pc_to_mcu_pipeline.py` не змінювались. Клас `ECGNet` скопійовано дослівно
-з наявного `D:\science\ScienceProject\pipeline.py` без запуску його бенчмарку.
+Integrated project: this folder (`ecg/firmware`), KIT_PSE84_AI.
+The original `PanTompkins.c/.h`, the CNN weights and the
+`pc_to_mcu_pipeline.py` transport were not changed. The `ECGNet` class was copied verbatim
+from the original project's `pipeline.py` (not in this repository) without running its benchmark.
 
-## Запуск у PowerShell
+## Running in PowerShell
 
-Встановлені залежності: Python з PyTorch, ONNX, ONNX Runtime, pyserial, pandas.
-Для конвертації створено окреме середовище `.model-converter` з Python 3.12.15
-та onnx2tf 2.6.9; скрипт запуску створить його автоматично, якщо воно відсутнє.
+Installed dependencies: Python with PyTorch, ONNX, ONNX Runtime, pyserial, pandas.
+For conversion, a separate `.model-converter` environment was created with Python 3.12.15
+and onnx2tf 2.6.9; the run script creates it automatically if it is missing
+(by hand: [optimization/README.md](optimization/README.md#conversion-environment)).
+
+Run all commands from the `ecg/firmware` folder.
 
 ```powershell
-Set-Location C:\Users\gorba\mtw\HRV_detection
 .\run_pipeline.ps1 -Port COM3
 ```
 
-Ця команда експортує та перевіряє модель, завантажує закріплені залежності,
-збирає всі ядра, прошиває та перевіряє образ, перезапускає плату і виконує
-90-секундний тест UART/HRV/CNN. Ненульовий exit code означає FAIL.
+This command exports and checks the model, downloads the pinned dependencies,
+builds all cores, flashes and verifies the image, restarts the board and runs
+a 90-second UART/HRV/CNN test. A nonzero exit code means FAIL.
 
-Якщо модель вже експортовано:
+If the model has already been exported:
 
 ```powershell
 .\run_pipeline.ps1 -Port COM3 -SkipExport
 ```
 
-Окремі команди:
+Individual commands:
 
 ```powershell
 python export_model.py --onnx-only
@@ -34,104 +36,104 @@ python export_model.py --conversion-python .model-converter\Scripts\python.exe
 python auto_test_pipeline.py --port COM3 --require-cnn
 ```
 
-Окремий UART-тест запускайте після перезапуску MCU: `ecg_qrs_init()` викликається
-один раз під час завантаження, а стан детектора зберігається між пакетами.
-Автоматичний `run_pipeline.ps1` виконує перезапуск через програматор.
+Run the separate UART test after restarting the MCU: `ecg_qrs_init()` is called
+once at boot, and the detector state is kept between packets.
+The automatic `run_pipeline.ps1` performs the restart through the programmer.
 
-Для звичайного потоку та CSV використовуйте незмінений транспорт:
+For a normal stream and CSV, use the unchanged transport:
 
 ```powershell
 python pc_to_mcu_pipeline.py --port COM3 --input ecg_200hz_int16_le.bin --sample-rate 200 --chunk-samples 256
 ```
 
-Файл повинен містити signed int16 LE без заголовків, вже дискретизований на
-200 Гц. Рекорд MIT-BIH з початковими 360 Гц потребує ресемплінгу перед передачею;
-лише зміна швидкості UART-відправки не перетворює дискретизацію сигналу.
-Після Ctrl+C транспорт зберігає `edge_hrv_results.csv` атомарною заміною.
+The file must contain signed int16 LE without headers, already sampled at
+200 Hz. A MIT-BIH record with the original 360 Hz must be resampled before transmission;
+changing only the UART sending speed does not convert the signal's sampling rate.
+After Ctrl+C the transport saves `edge_hrv_results.csv` with an atomic replace.
 
-## Масштабування та одиниці
+## Scaling and units
 
-Вхід резервного Pan-Tompkins (`QRS_DETECTOR=pan-tompkins`): сталий коефіцієнт `raw / 64`, обчислений для signed
-16-бітного потоку та 10-бітного діапазону алгоритму. Отриманий діапазон
-−512…511 залишає запас для LP-фільтра з підсиленням 36. Ділення виконується
-в int32 і не використовує залежний від реалізації зсув від'ємних чисел.
-Масштабування не змінюється між пакетами. Сам C-алгоритм не редагувався.
+Input of the fallback Pan-Tompkins (`QRS_DETECTOR=pan-tompkins`): a constant factor `raw / 64`, calculated for a signed
+16-bit stream and the algorithm's 10-bit range. The resulting range of
+−512…511 leaves headroom for the LP filter with a gain of 36. The division is done
+in int32 and does not use the implementation-defined shift of negative numbers.
+The scaling does not change between packets. The C algorithm itself was not edited.
 
-Без коефіцієнта АЦП неможливо визначити мілівольти з типу int16. Цей адаптер
-задає обмежені числові одиниці для фільтрів, а не фізичне калібрування.
-Якщо реальний АЦП має іншу знакову розрядність, змініть `ECG_ADC_BITS` у
-`shared/ecg_config.h`; це конфігурація входу, не зміна алгоритму.
+Without the ADC factor, millivolts cannot be determined from the int16 type. This adapter
+sets bounded numeric units for the filters, not a physical calibration.
+If the real ADC has a different signed resolution, change `ECG_ADC_BITS` in
+`shared/ecg_config.h`; this is an input configuration, not a change to the algorithm.
 
-Наявний `PT_get_HRV_RMSSD_output()` повертає RMSSD в **семплах**.
-`HRV:20` при 200 Гц відповідає 100 мс. На UART передається саме сире значення.
-Початкові нулі дозволені: RMSSD оновлюється після накопичення 32 різниць RR.
+The existing `PT_get_HRV_RMSSD_output()` returns RMSSD in **samples**.
+`HRV:20` at 200 Hz corresponds to 100 ms. This raw value is what is sent over UART.
+Initial zeros are allowed: RMSSD is updated after 32 RR differences have accumulated.
 
-## CNN та IPC
+## CNN and IPC
 
-Для кожного позитивного `delay` використовується R-індекс `sample_index-delay`.
-CNN отримує 256 початкових ADC-семплів `[R-128, R+128)`, як у навчальному
-датасеті. Якщо правої половини ще немає, запит чекає наступних семплів.
-Стала позитивна чутливість АЦП і зсув базової лінії усуваються Z-score;
-дисперсія з дільником N та epsilon 1e-8 відповідають `generate_dataset.py`.
-Перевірка моделі виконувалась на float32. Архітектура та ваги незмінні.
-Наявний клас включає sigmoid: результат >0,5 означає клас 1 (R-пік присутній).
-Це поточна бінарна класифікація моделі, а не новий класифікатор аритмій.
+For each positive `delay`, the R index `sample_index-delay` is used.
+The CNN receives 256 original ADC samples `[R-128, R+128)`, as in the training
+dataset. If the right half is not available yet, the request waits for the next samples.
+A constant positive ADC sensitivity and a baseline offset are removed by the Z-score;
+the variance with divisor N and the epsilon of 1e-8 match `generate_dataset.py`.
+The model was checked in float32. The architecture and weights are unchanged.
+The existing class includes a sigmoid: a result >0.5 means class 1 (R-peak present).
+This is the model's current binary classification, not a new arrhythmia classifier.
 
-Збереження одного активного вікна відбувається в `.cy_sharedmem` CM33;
-згенерований BSP робить цю область некешованою на CM55. Використано
-`MTB_IPC_CHAN_1`, тоді як BSP/SRF використовує `MTB_IPC_CHAN_0`.
-CM33 не перезаписує активне вікно до звільнення апаратного IPC-lock CM55.
-Черга обслуговується також між UART-пакетами. Тайм-аут відповіді CM55 — 2 с;
-при ньому CNN зупиняється, а детектор піків/HRV продовжує працювати.
-Помилки відправляються як `ERR:<код>\r\n`, результати CNN — `CNN:0/1\r\n`.
+The single active window is stored in CM33 `.cy_sharedmem`;
+the generated BSP makes this region non-cacheable on CM55. `MTB_IPC_CHAN_1`
+is used, while the BSP/SRF uses `MTB_IPC_CHAN_0`.
+CM33 does not overwrite the active window until CM55 releases the hardware IPC lock.
+The queue is also serviced between UART packets. The CM55 response timeout is 2 s;
+when it expires the CNN stops, while the peak detector/HRV keeps running.
+Errors are sent as `ERR:<code>\r\n`, CNN results as `CNN:0/1\r\n`.
 
-## ML Configurator та автоматична альтернатива
+## ML Configurator and the automatic alternative
 
-ML Pack 3.x не приймає ONNX безпосередньо. Використано послідовність
-PyTorch → ONNX → float32 TFLite → C-масив/Infineon MTB ML runtime.
-Відповідність PyTorch/ONNX/TFLite перевіряється на 32 вхідних масивах до
-увімкнення CNN; конвертація з іншою класифікацією завершується помилкою.
-ONNX має статичний вхід `[1,1,256]`; TFLite `[1,256,1]` з тим самим порядком
-256 значень. Квантування і перенавчання не виконуються.
+ML Pack 3.x does not accept ONNX directly. The sequence used is
+PyTorch → ONNX → float32 TFLite → C array/Infineon MTB ML runtime.
+PyTorch/ONNX/TFLite agreement is checked on 32 input arrays before
+the CNN is enabled; a conversion that classifies differently ends with an error.
+ONNX has a static input `[1,1,256]`; TFLite has `[1,256,1]` with the same order
+of the 256 values. No quantization or retraining is performed.
 
-ML Configurator зараз не встановлено. `embed_tflite.py` автоматично пакує
-перевірені float32-байти та задає консервативну арену 512 KiB; успішний запуск
-арени перевіряється `mtb_ml_model_init()` на платі. Це не результат вендорської
-оптимізації ML Configurator. Float32-оператори виконуються на CM55;
-`COMPONENT_U55` вибирає доступну CM55-бібліотеку Infineon.
+ML Configurator is not currently installed. `embed_tflite.py` automatically packs
+the verified float32 bytes and sets a conservative 512 KiB arena; whether the arena
+starts successfully is checked by `mtb_ml_model_init()` on the board. This is not the result of vendor
+ML Configurator optimization. The float32 operators run on CM55;
+`COMPONENT_U55` selects the available Infineon CM55 library.
 
-Після встановлення ML Pack експортер автоматично використовує справжній CLI:
+Once the ML Pack is installed, the exporter automatically uses the real CLI:
 
 ```powershell
 & "$env:USERPROFILE\ModusToolbox\packs\ModusToolbox-Machine-Learning-Pack\tools\ml-configurator\ml-configurator-cli.exe" -c .\proj_cm55\design.mtbml --convert -o "$PWD\proj_cm55\mtb_ml_gen"
 ```
 
-Щоб CI вимагав саме вендорський CLI, використовуйте
-`run_pipeline.ps1 -RequireMlCli`. Він завершується FAIL, якщо ML Pack відсутній,
-і не підміняє це успішним пакуванням.
-Опис CLI та підтримуваних форматів: [Infineon ML user guide](https://www.infineon.com/assets/row/public/documents/30/44/infineon-infineon-modustoolbox-machine-learning-user-guide-usermanual-v02-00-en-usermanual-en.pdf).
-Документований runtime/API: [Infineon ML middleware](https://github.com/Infineon/ml-middleware).
+To make CI require the vendor CLI specifically, use
+`run_pipeline.ps1 -RequireMlCli`. It ends with FAIL if the ML Pack is missing
+and does not substitute successful packing for it.
+Description of the CLI and supported formats: [Infineon ML user guide](https://www.infineon.com/assets/row/public/documents/30/44/infineon-infineon-modustoolbox-machine-learning-user-guide-usermanual-v02-00-en-usermanual-en.pdf).
+Documented runtime/API: [Infineon ML middleware](https://github.com/Infineon/ml-middleware).
 
-## Апаратна валідація
+## Hardware validation
 
-Тест генерує сигнал на 200 Гц із чергуванням RR=190/210 семплів:
-очікуваний RMSSD=20 семплів=100 мс. Він використовує наявні асинхронні
-TX/RX-функції, перевіряє CRLF та точний формат `HRV:<ціле>\r\n`, ненульові
-значення після прогріву та останні п'ять HRV з допуском ±5 семплів.
-`--require-cnn` також вимагає відповідей класифікатора; будь-який ERR — FAIL.
+The test generates a 200 Hz signal with alternating RR=190/210 samples:
+the expected RMSSD=20 samples=100 ms. It uses the existing asynchronous
+TX/RX functions and checks CRLF and the exact `HRV:<integer>\r\n` format, nonzero
+values after warm-up, and the last five HRV values with a tolerance of ±5 samples.
+`--require-cnn` also requires responses from the classifier; any ERR is a FAIL.
 
-Перша відповідь HRV має надійти за 20 с після стартової затримки; після цього
-мовчання понад 5 с під час TX — FAIL. Загальний дедлайн обмежений тривалістю
-потоку + стартова затримка + хвостовий тайм-аут + 10 с. Операції порту мають
-власні скінченні read/write timeouts; перед закриттям завершуються RX/TX workers.
-Коди завершення тесту: 0 — PASS, 1 — FAIL, 2 — неправильна конфігурація/немає
-однозначного USB UART. `--self-test` позначає лише перевірку на ПК і не заявляє
-апаратного PASS.
+The first HRV response must arrive within 20 s after the start delay; after that,
+silence longer than 5 s during TX is a FAIL. The overall deadline is limited to the stream
+duration + start delay + tail timeout + 10 s. Port operations have
+their own finite read/write timeouts; the RX/TX workers finish before the port is closed.
+Test exit codes: 0 — PASS, 1 — FAIL, 2 — invalid configuration/no
+unambiguous USB UART. `--self-test` denotes only a check on the PC and does not claim
+a hardware PASS.
 
-На KIT_PSE84_AI/COM3 передано 18176 семплів. Отримано 88 HRV та 88 CNN;
-останні п'ять HRV — `[20,20,20,20,20]`, жодного ERR. Повторна перевірка
-єдиної автоматичної команди записана в `model_artifacts/end_to_end.log`.
-Числова перевірка TFLite: максимальна різниця з PyTorch ≈8,34×10⁻⁷.
-Це транспортна/інтеграційна перевірка синтетичного сигналу; точність детекції
-на клінічних записах і якість класифікації залишаються характеристиками
-існуючих алгоритмів і не оцінюються цим тестом.
+On KIT_PSE84_AI/COM3, 18176 samples were sent. 88 HRV and 88 CNN responses were received;
+the last five HRV values were `[20,20,20,20,20]`, with no ERR. A repeat check of
+the single automatic command is recorded in `model_artifacts/end_to_end.log`.
+Numerical TFLite check: the maximum difference from PyTorch is ≈8.34×10⁻⁷.
+This is a transport/integration check on a synthetic signal; detection accuracy
+on clinical records and classification quality remain characteristics of the
+existing algorithms and are not evaluated by this test.

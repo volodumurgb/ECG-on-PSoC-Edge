@@ -4,17 +4,20 @@ import hashlib
 import json
 from pathlib import Path
 import numpy as np
+from generate_dataset import OUTPUT as DATASET
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / "optimization" / "artifacts"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--features", type=Path, default=Path(r"D:/science/ScienceProject/X_data.npy"))
-    parser.add_argument("--labels", type=Path, default=Path(r"D:/science/ScienceProject/y_data.npy"))
+    parser.add_argument("--features", type=Path, default=DATASET / "X_data.npy")
+    parser.add_argument("--labels", type=Path, default=DATASET / "y_data.npy")
     parser.add_argument("--calibration", type=int, default=1024)
     parser.add_argument("--evaluation", type=int, default=512)
     args = parser.parse_args()
+    for path in (args.features, args.labels):
+        if not path.is_file(): parser.error(f"{path} not found; create it with generate_dataset.py")
     x = np.load(args.features, mmap_mode="r")
     y = np.load(args.labels, mmap_mode="r").reshape(-1)
     if x.shape != (len(y), 1, 256) or set(np.unique(y)) != {0,1}:
@@ -50,7 +53,7 @@ def main():
                 "calibration_evaluation_disjoint":not bool(set(calibration)&set(evaluation)),
                 "calibration_indexes_sha256":hashlib.sha256(calibration.tobytes()).hexdigest(),
                 "evaluation_indexes_sha256":hashlib.sha256(evaluation.tobytes()).hexdigest(),
-                "source_features":str(args.features.resolve()), "source_labels":str(args.labels.resolve()),
+                "source_features":args.features.name, "source_labels":args.labels.name,
                 "label_semantics":{"0":"R absent", "1":"R present"},
                 "clinical_anomaly_labels":False, "training_overlap":"unknown; checkpoint has no split provenance",
                 "pseudo_adc_gain":gain, "pseudo_adc_clipped":False}

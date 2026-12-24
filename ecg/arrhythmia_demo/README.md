@@ -1,81 +1,81 @@
-# Тестова CNN для класифікації ударів ЕКГ
+# Test CNN for ECG beat classification
 
-Це **окрема нова модель**, навчена на реальних розмічених записах MIT-BIH.
-Поточний детектор піків (Hamilton), UART, HRV, стара CNN та прошивка плати не змінені.
-Для першого тесту рекомендовано перевіряти нормальні та шлуночкові удари.
-Надшлуночковий клас у цій версії має низьку чутливість і потребує доопрацювання.
+This is a **separate new model** trained on real annotated MIT-BIH records.
+The current peak detector (Hamilton), UART, HRV, the old CNN and the board firmware are unchanged.
+For a first test, it is recommended to check normal and ventricular beats.
+The supraventricular class has low sensitivity in this version and needs more work.
 
-## Що означають класи
+## What the classes mean
 
-| ID | Позначення | Зміст | MIT-BIH анотації |
+| ID | Label | Meaning | MIT-BIH annotations |
 |---|---|---|---|
-| 0 | N | Нормальний удар | тільки `N` |
-| 1 | S | Надшлуночковий ектопічний удар | `A`, `a`, `J`, `S` |
-| 2 | V | Шлуночковий ектопічний удар | `V`, `E` |
+| 0 | N | Normal beat | only `N` |
+| 1 | S | Supraventricular ectopic beat | `A`, `a`, `J`, `S` |
+| 2 | V | Ventricular ectopic beat | `V`, `E` |
 
-Це класи **окремих ударів**, а не діагноз людини або визначення ритму.
-Модель не визначає фібриляцію передсердь, інфаркт, всі види блокад або шум.
-Це не повна AAMI-класифікація: `L`, `R`, `e`, `j`, `F`, стимульовані та
-нерозпізнані удари виключені. Зокрема, клас N тут не приховує блокади ніжок.
-Для сигналів поза цими трьома класами модель все одно обирає один із них.
-Оцінки softmax не відкалібровані як медичні ймовірності. Постійний сигнал
-відхиляється програмно, але окремого детектора якості сигналу немає.
+These are classes of **individual beats**, not a diagnosis of a person or a rhythm determination.
+The model does not detect atrial fibrillation, infarction, all types of block, or noise.
+This is not the full AAMI classification: `L`, `R`, `e`, `j`, `F`, paced and
+unclassified beats are excluded. In particular, class N does not hide bundle branch blocks here.
+For signals outside these three classes the model still picks one of them.
+The softmax scores are not calibrated as medical probabilities. A constant signal
+is rejected in software, but there is no separate signal quality detector.
 
-## Що вже зроблено
+## What has been done
 
-* Використано ту саму схему шарів, що в наявній ECGNet: Conv1D 16/32/64,
-  BatchNorm, ReLU, MaxPool, Dense32. Для нового завдання створено вихід із
-  трьох logits та **окремо навчено нові ваги з нуля**. Старі ваги не змінені.
-* Вхід сумісний із формою наявного пайплайна: MLII, 200 Гц, 256 семплів,
-  центральний R-пік на позиції 128, така сама Z-score нормалізація.
-* Початкові записи 360 Гц перетворені через `resample_poly(..., 5, 9)`.
-  Для даних MIT-BIH використано `round(mV * 1024)` без обрізання діапазону.
-  Вибір каналу MLII явний: у записі 114 він другий.
-* Навчання, вибір моделі та остаточна перевірка використовують різні групи
-  людей. Записи 201 та 202 однієї людини обидва залишено в навчанні.
-* Навчання використовує збалансоване семплювання класів і невеликий зсув
-  вікна до ±6 семплів; тестова частина зберігає початкові пропорції класів.
-* Найкращу епоху обрано тільки за macro-F1 на validation. Test не
-  використано для підбору ваг, параметрів або порога.
-* Підготовлено PyTorch checkpoint, ONNX та окремий експорт DEEPCRAFT CPU C.
-  Результати перевірок формату експорту містяться в `artifacts/*parity.json`
-  та `artifacts/deployment_contract.json`.
+* The same layer layout as in the existing ECGNet is used: Conv1D 16/32/64,
+  BatchNorm, ReLU, MaxPool, Dense32. For the new task, an output with
+  three logits was created and **new weights were trained separately from scratch**. The old weights are unchanged.
+* The input is compatible with the shape used by the existing pipeline: MLII, 200 Hz, 256 samples,
+  the central R-peak at position 128, the same Z-score normalization.
+* The original 360 Hz records were converted with `resample_poly(..., 5, 9)`.
+  For the MIT-BIH data, `round(mV * 1024)` was used without clipping the range.
+  The MLII channel is selected explicitly: in record 114 it is the second one.
+* Training, model selection and the final evaluation use different groups
+  of people. Records 201 and 202 of the same person were both kept in training.
+* Training uses class-balanced sampling and a small window
+  shift of up to ±6 samples; the test part keeps the original class proportions.
+* The best epoch was selected only by macro-F1 on validation. Test was not
+  used to tune weights, parameters or a threshold.
+* A PyTorch checkpoint, ONNX and a separate DEEPCRAFT CPU C export were prepared.
+  The results of the export format checks are in `artifacts/*parity.json`
+  and `artifacts/deployment_contract.json`.
 
-## Реальні результати цієї версії
+## Actual results of this version
 
-Остаточний тест: **39 340 ударів**, 21 запис, інші люди відносно навчання
-та validation. Навчання: 36 680 ударів; validation: 8 257.
+Final test: **39,340 beats**, 21 records, people not present in training
+or validation. Training: 36,680 beats; validation: 8,257.
 
-| Клас | Кількість | Precision | Recall | F1 |
+| Class | Count | Precision | Recall | F1 |
 |---|---:|---:|---:|---:|
-| N | 34 358 | 95,53% | 97,27% | 0,964 |
-| S | 1 782 | 25,29% | 14,53% | 0,185 |
-| V | 3 200 | 91,80% | 95,53% | 0,936 |
+| N | 34,358 | 95.53% | 97.27% | 0.964 |
+| S | 1,782 | 25.29% | 14.53% | 0.185 |
+| V | 3,200 | 91.80% | 95.53% | 0.936 |
 
-Загальна accuracy: **93,38%**. Macro-F1: **0,695**. Низький результат S
-важливіший за високу загальну accuracy: більшість тестових ударів нормальні.
-Матриця помилок і точні значення: `artifacts/evaluation.json`.
+Overall accuracy: **93.38%**. Macro-F1: **0.695**. The low S result
+matters more than the high overall accuracy: most test beats are normal.
+Confusion matrix and exact values: `artifacts/evaluation.json`.
 
-Оцінка використовує еталонні R-піки з анотацій. Вона ще не вимірює якість
-всієї зв'язки з реальними помилками детектора піків, UART та електродами.
-Модель тестова, без клінічної валідації. На платі не прошита, її швидкість
-і пам'ять на MCU не виміряні. Числа попередньої двокласової CNN до неї не
-застосовуються. Згенерований DEEPCRAFT C працює на CPU, не на NPU.
+The evaluation uses reference R-peaks from the annotations. It does not yet measure the quality
+of the whole chain with real errors of the peak detector, UART and electrodes.
+This is a test model without clinical validation. It has not been flashed to the board; its speed
+and memory use on the MCU have not been measured. The figures of the earlier two-class CNN do not
+apply to it. The generated DEEPCRAFT C runs on the CPU, not on the NPU.
 
-## Спробувати зараз — без навчання та без плати
+## Try it now — no training and no board
 
-У наявному Python-середовищі залежності вже є:
+The project environment (see the [root README](../../README.md#installation)) already has the dependencies.
+Activate it and run the commands from the `ecg/` folder:
 
 ```powershell
-Set-Location D:\science\ScienceProject
 python arrhythmia_demo\predict.py --record 200 --limit 100
 ```
 
-Скрипт читає локальний MIT-BIH запис 200, виділяє удари за еталонними
-анотаціями, показує правильний та прогнозований класи, зберігає
+The script reads the local MIT-BIH record 200, extracts beats using the reference
+annotations, shows the true and predicted classes, and saves
 `arrhythmia_demo\artifacts\demo_predictions.csv`.
 
-Типовий результат початку запису:
+Typical output for the start of the record:
 
 ```text
 1.350s  reference=N  predicted=N
@@ -84,32 +84,33 @@ python arrhythmia_demo\predict.py --record 200 --limit 100
 3.185s  reference=V  predicted=V
 ```
 
-Для іншої папки записів додай `--data-dir "C:\path\to\mitdb"`.
-Для нового Python-середовища встанови `pip install -r arrhythmia_demo\requirements.txt`.
-Повторне навчання для першого запуску не потрібне.
+For another record folder, add `--data-dir path\to\mitdb`.
+For a new Python environment, run `pip install -r arrhythmia_demo\requirements.txt`.
+Retraining is not needed for the first run.
 
-Для власного вже підготовленого вікна:
+For your own window that is already prepared (run from the `ecg/` folder):
 
 ```python
 import sys
-sys.path.insert(0, r"D:\science\ScienceProject\arrhythmia_demo")
+sys.path.insert(0, "arrhythmia_demo")
 from model import load_model
 from predict import predict_window
 
-model = load_model(r"D:\science\ScienceProject\arrhythmia_demo\artifacts\beat_cnn_best.pth")
+model = load_model("arrhythmia_demo/artifacts/beat_cnn_best.pth")
 # window: np.ndarray, dtype=np.int16, shape=(256,), 200 Hz, R at index 128
 result = predict_window(window, model)
 print(result["class"], result["scores"])
 ```
 
-Повний довгий запис спочатку потребує пошуку R-піків і центрування вікон.
-`predict_window` цього не робить. Довільний шматок або вікно іншої тривалості
-не є коректним входом. Полярність та відведення мають відповідати MLII.
+A full long record first requires R-peak detection and window centering.
+`predict_window` does not do this. An arbitrary fragment or a window of a different duration
+is not a valid input. The polarity and lead must match MLII.
 
-## Повторити навчання та експорт
+## Repeat training and export
+
+From the `ecg/` folder:
 
 ```powershell
-Set-Location D:\science\ScienceProject
 python arrhythmia_demo\prepare_dataset.py
 python arrhythmia_demo\train.py --epochs 25 --threads 4
 python arrhythmia_demo\export_model.py
@@ -118,47 +119,48 @@ python -m unittest discover -s arrhythmia_demo -p test_demo.py -v
 python arrhythmia_demo\report_and_package.py
 ```
 
-Останній експорт використовує вже встановлений Studio `imc` та окреме
-середовище `.model-converter` попереднього проєкту. За потреби передай
+`export_deepcraft.py` uses the already installed Studio `imc` and the separate
+`firmware/.model-converter` environment
+([how to create it](../firmware/optimization/README.md#conversion-environment)). If yours are elsewhere, pass
 `--imc "...\imc.exe" --converter-python "...\python.exe"`.
-Для перевірки згенерованого C потрібен GCC у PATH. Залежності компілятора
-та SDK не включені до архіву.
-Архів містить готові ваги, експорти, звіти та 96 контрольних вікон;
-повний MIT-BIH і великі проміжні навчальні масиви до нього не включені.
-`report_and_package.py` для зображення матриці помилок використовує matplotlib.
-Вендорський C-компілятор створює попередження GCC про `restrict` для деяких
-операцій із повторним використанням буфера. Host-перевірка пройшла з `-O3`;
-перед використанням на CM55 необхідна окрема перевірка цільовою збіркою.
+Checking the generated C requires GCC on PATH. The compiler and
+SDK dependencies are not included in the archive.
+The archive contains ready-made weights, exports, reports and 96 control windows;
+the full MIT-BIH database and the large intermediate training arrays are not included.
+`report_and_package.py` uses matplotlib to draw the confusion matrix.
+The vendor C compiler produces GCC warnings about `restrict` for some
+operations that reuse a buffer. The host check passed with `-O3`;
+before use on CM55, a separate check with the target build is required.
 
-## Як це згодом підключається до PSoC Edge
+## How to connect this to PSoC Edge later
 
-Форма входу підходить, але **проста заміна старого файла моделі не працює**:
-стара модель повертає один sigmoid і класи 0/1; ця повертає три logits і
-класи 0/1/2.
+The input shape fits, but **simply replacing the old model file does not work**:
+the old model returns one sigmoid and classes 0/1; this one returns three logits and
+classes 0/1/2.
 
-Окрема обгортка `ecg_anomaly_infer.c/.h` уже готує int16-вікно та викликає
-згенеровану `ECGAB_compute`, після чого обирає `argmax`. Ініціалізація
-`ecg_anomaly_init()` виконується один раз. Обгортка не є потокобезпечною,
-її власником має бути один CM55 контекст. Помилки повертаються від'ємними.
+The separate wrapper `ecg_anomaly_infer.c/.h` already prepares the int16 window and calls
+the generated `ECGAB_compute`, then takes the `argmax`. The initialization
+`ecg_anomaly_init()` runs once. The wrapper is not thread-safe;
+it must be owned by a single CM55 context. Errors are returned as negative values.
 
-Для реальної інтеграції потрібні вибір нової моделі в збірці CM55,
-буфер із трьох float, передавання ID класу та дозвіл значення 2 у
-`ecg_nn_trigger.h` на CM33. Потрібно оновити перевірки артефактів, провести
-окремі вимірювання на платі й наскрізний тест із детектором піків. Повернення
-ID у форматі `CNN:0`, `CNN:1`, `CNN:2` сумісне з числовим парсером ПК,
-але семантика цих номерів тепер інша. Робочий проєкт автоматично не змінювався.
+Real integration requires selecting the new model in the CM55 build,
+a buffer of three floats, passing the class ID, and allowing the value 2 in
+`ecg_nn_trigger.h` on CM33. The artifact checks must be updated, and
+separate on-board measurements and an end-to-end test with the peak detector must be carried out. Returning
+the ID as `CNN:0`, `CNN:1`, `CNN:2` is compatible with the numeric parser on the PC,
+but the meaning of these numbers is now different. The working project was not changed automatically.
 
-## Джерела і походження
+## Sources and provenance
 
 * MIT-BIH Arrhythmia Database, Moody GB, Mark RG, PhysioNet,
   DOI [10.13026/C2F305](https://doi.org/10.13026/C2F305),
-  [база та ліцензія ODC Attribution 1.0](https://physionet.org/content/mitdb/1.0.0/).
-  При повторному використанні даних потрібно зберігати атрибуцію бази.
-* [Оригінальні коди анотацій MIT-BIH](https://physionet.org/physiobank/database/html/mitdbdir/intro.htm).
-* Перевірений готовий варіант для порівняння:
+  [database and ODC Attribution 1.0 license](https://physionet.org/content/mitdb/1.0.0/).
+  When reusing the data, the attribution of the database must be kept.
+* [Original MIT-BIH annotation codes](https://physionet.org/physiobank/database/html/mitdbdir/intro.htm).
+* An existing solution that was reviewed for comparison:
   [lxdv/ecg-classification](https://github.com/lxdv/ecg-classification), MIT.
-  Його навчені ваги або код не копіювалися в цю модель; використано власне
-  навчання, щоб зберегти формат поточного проєкту і прозорий поділ людей.
+  Its trained weights and code were not copied into this model; we did our own
+  training to keep the format of the current project and a transparent split by person.
 
-Склад файлів, хеші даних і поділ записів — у `data/manifest.json`.
-Фактичні версії середовища та хеш checkpoint — у `artifacts/evaluation.json`.
+The file list, data hashes and record split are in `data/manifest.json`.
+The actual environment versions and the checkpoint hash are in `artifacts/evaluation.json`.

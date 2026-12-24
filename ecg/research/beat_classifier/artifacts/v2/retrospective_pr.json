@@ -2,7 +2,7 @@
   "scope": "retrospective descriptive historical-test curve; thresholds not used in model selection or deployment",
   "rows": [
     {
-      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "run": "results/next-v2-20261119/selected_pipeline",
       "target_recall": 0.8,
       "realized_recall": 0.8001249219237976,
       "tp": 2562,
@@ -12,7 +12,7 @@
       "margin_threshold": 2.8962650909072964
     },
     {
-      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "run": "results/next-v2-20261119/selected_pipeline",
       "target_recall": 0.85,
       "realized_recall": 0.8500936914428482,
       "tp": 2722,
@@ -22,7 +22,7 @@
       "margin_threshold": 2.0509703407120763
     },
     {
-      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "run": "results/next-v2-20261119/selected_pipeline",
       "target_recall": 0.9,
       "realized_recall": 0.9000624609618988,
       "tp": 2882,
@@ -32,7 +32,7 @@
       "margin_threshold": 1.0594944815501575
     },
     {
-      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "run": "results/next-v2-20261119/selected_pipeline",
       "target_recall": 0.935,
       "realized_recall": 0.9350405996252342,
       "tp": 2994,
@@ -42,7 +42,7 @@
       "margin_threshold": 0.05527828218832864
     },
     {
-      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "run": "results/next-v2-20261119/selected_pipeline",
       "target_recall": 0.95,
       "realized_recall": 0.9500312304809494,
       "tp": 3042,
@@ -52,7 +52,7 @@
       "margin_threshold": -0.6005062990756798
     },
     {
-      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "run": "results/next-v2-20261119/selected_pipeline",
       "target_recall": 0.97,
       "realized_recall": 0.9700187382885697,
       "tp": 3106,
@@ -62,7 +62,7 @@
       "margin_threshold": -1.9197088630890842
     },
     {
-      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\baseline_pipeline",
+      "run": "results/next-v2-20261119/baseline_pipeline",
       "target_recall": 0.8,
       "realized_recall": 0.8001249219237976,
       "tp": 2562,
@@ -72,7 +72,7 @@
       "margin_threshold": 5.813733117681283
     },
     {
-      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\baseline_pipeline",
+      "run": "results/next-v2-20261119/baseline_pipeline",
       "target_recall": 0.85,
       "realized_recall": 0.8500936914428482,
       "tp": 2722,
@@ -82,7 +82,7 @@
       "margin_threshold": 4.31650833710027
     },
     {
-      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\baseline_pipeline",
+      "run": "results/next-v2-20261119/baseline_pipeline",
       "target_recall": 0.9,
       "realized_recall": 0.9000624609618988,
       "tp": 2882,
@@ -92,7 +92,7 @@
       "margin_threshold": 2.088855037689963
     },
     {
-      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\baseline_pipeline",
+      "run": "results/next-v2-20261119/baseline_pipeline",
       "target_recall": 0.935,
       "realized_recall": 0.9350405996252342,
       "tp": 2994,
@@ -102,7 +102,7 @@
       "margin_threshold": 0.052382195570705226
     },
     {
-      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\baseline_pipeline",
+      "run": "results/next-v2-20261119/baseline_pipeline",
       "target_recall": 0.95,
       "realized_recall": 0.9500312304809494,
       "tp": 3042,
@@ -112,7 +112,7 @@
       "margin_threshold": -1.3565645378924591
     },
     {
-      "run": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\baseline_pipeline",
+      "run": "results/next-v2-20261119/baseline_pipeline",
       "target_recall": 0.97,
       "realized_recall": 0.9700187382885697,
       "tp": 3106,

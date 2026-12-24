@@ -83,12 +83,13 @@ independent validation cohort if this trade-off is unacceptable.
 
 ## Reproduction
 
-From the repository root, choose a new export directory. `python` needs the
-research dependencies; `$tf` needs TensorFlow and `tf_keras`. Installed paths:
+From the `ecg/` folder, choose a new export directory. `python` needs the
+research dependencies; `$tf` needs TensorFlow and `tf_keras`. Adjust the
+paths if your tools are installed elsewhere:
 
 ```powershell
-$tf='C:/Users/gorba/mtw/HRV_detection/.model-converter/Scripts/python.exe'
-$core='C:/Users/gorba/AppData/Local/Programs/Imagimob Studio/mtb/tools/ml-coretools/ml-coretools.exe'
+$tf='firmware/.model-converter/Scripts/python.exe'
+$core="$env:LOCALAPPDATA/Programs/Imagimob Studio/mtb/tools/ml-coretools/ml-coretools.exe"
 $out='results/next-v2-20261119/u55' # use a new directory for a new experiment
 python research/beat_classifier/u55.py prepare --output $out
 & $tf research/beat_classifier/u55.py keras --output $out

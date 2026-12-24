@@ -1,112 +1,112 @@
-# ЕКГ та PPG на PSoC Edge
+# ECG and PPG on PSoC Edge
 
-Виявлення ударів серця в сигналах ЕКГ і PPG на платі **Infineon PSoC Edge E84 AI Kit (`KIT_PSE84_AI`)**.
+Heartbeat detection in ECG and PPG signals on the **Infineon PSoC Edge E84 AI Kit (`KIT_PSE84_AI`)**.
 
-- **ЕКГ:** детектор R-піків у стилі Hamilton на ядрі CM33, RR/RMSSD, оцінка якості сигналу та нейромережа (1D-CNN, 7 984 параметри), яка на NPU Arm Ethos-U55 відносить кожен удар до класу N, S, V або B.
-- **PPG:** потоковий детектор пульсу (порт MSPTDfast v2) на CM33. Вмикається окремою збіркою прошивки.
+- **ECG:** a Hamilton-style R-peak detector on the CM33 core, RR/RMSSD, signal quality assessment, and a neural network (1D CNN, 7,984 parameters) that runs on the Arm Ethos-U55 NPU and assigns each beat to class N, S, V or B.
+- **PPG:** a streaming pulse detector (a port of MSPTDfast v2) on CM33. Enabled by a separate firmware build.
 
-Обидва алгоритми написані на C і однаково працюють на платі та на ПК. На ПК їх можна прогнати й оцінити без плати. Програма `gui` надсилає платі записи з відкритих баз, показує її відповіді наживо та порівнює їх із розміткою.
+Both algorithms are written in C and work the same way on the board and on a PC. On a PC they can be run and evaluated without the board. The `gui` program sends the board recordings from open databases, shows its responses live and compares them with the annotations.
 
-Це дослідницький прототип, не призначений для медичного використання.
+This is a research prototype and is not intended for medical use.
 
-## Структура
+## Structure
 
 ```
 ScienceProject/
-├── run_pipeline.ps1          прогін обох алгоритмів на ПК одною командою
-├── requirements.txt          одне Python-середовище для всього проєкту
-├── CHANGELOG.md              історія змін
-├── data/                     бази PhysioNet (завантажуються, у Git не входять)
-├── ecg/                      ЕКГ
-│   ├── firmware/             прошивка плати (ModusToolbox): CM33 + CM55/Ethos-U55, також PPG-режим
-│   │   └── proj_cm55/generated/   згенеровані C-моделі та ваги для плати
+├── run_pipeline.ps1          runs both algorithms on the PC with one command
+├── requirements.txt          one Python environment for the whole project
+├── CHANGELOG.md              change history
+├── data/                     PhysioNet databases (downloaded, not in Git)
+├── ecg/                      ECG
+│   ├── firmware/             board firmware (ModusToolbox): CM33 + CM55/Ethos-U55, also the PPG mode
+│   │   └── proj_cm55/generated/   generated C models and weights for the board
 │   ├── research/
-│   │   ├── beat_classifier/  нейромережа: підготовка даних, навчання, експорт, оцінка, replay, звіти
-│   │   │   ├── artifacts/v2/ обрані ваги selected.pth, пороги якості, вимірювання
-│   │   │   └── data/         підготовлені масиви (у Git лише test.npz і manifest.json)
-│   │   └── qrs/              той самий C-детектор R-піків для запуску на ПК
-│   ├── arrhythmia_demo/      рання трикласова модель; її manifest задає розподіл записів
-│   ├── docs/                 результати, Ethos-U55, точні команди відтворення
-│   └── results/              результати запусків (у Git не входять)
+│   │   ├── beat_classifier/  neural network: data preparation, training, export, evaluation, replay, reports
+│   │   │   ├── artifacts/v2/ selected weights selected.pth, quality thresholds, measurements
+│   │   │   └── data/         prepared arrays (only test.npz and manifest.json are in Git)
+│   │   └── qrs/              the same C R-peak detector, run on the PC
+│   ├── arrhythmia_demo/      early three-class model; its manifest defines the record split
+│   ├── docs/                 results, Ethos-U55, exact reproduction commands
+│   └── results/              run outputs (not in Git)
 ├── ppg/                      PPG
-│   ├── src/                  детектор ppg_beat.c (C99)
-│   ├── firmware/             обгортка для CM33
-│   ├── host/                 запуск детектора на ПК
-│   ├── analysis/             завантаження бази, оцінка, графіки, replay на плату
+│   ├── src/                  the ppg_beat.c detector (C99)
+│   ├── firmware/             wrapper for CM33
+│   ├── host/                 runs the detector on the PC
+│   ├── analysis/             database download, evaluation, plots, replay to the board
 │   ├── tests/  results/  docs/
-└── gui/                      програма перевірки плати
-    └── firmware/             готові прошивки ecg.hex і ppg.hex
+└── gui/                      board test program
+    └── firmware/             prebuilt firmware ecg.hex and ppg.hex
 ```
 
-Не перейменовуйте `ecg`, `ppg`, `gui` і `data`: вони посилаються одна на одну відносними шляхами.
+Do not rename `ecg`, `ppg`, `gui` and `data`: they refer to each other by relative paths.
 
-## Встановлення
+## Installation
 
-Потрібні Windows, PowerShell, **Python 3.14** і **GCC у PATH** (перевірено MSYS2 UCRT64): обидва детектори компілюються з тих самих C-файлів, що й прошивка. Команди виконуються з кореня проєкту.
+You need Windows, PowerShell, **Python 3.14** and **GCC on PATH** (tested with MSYS2 UCRT64): both detectors are compiled from the same C files as the firmware. Run the commands from the project root.
 
 ```powershell
 py -3.14 -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
 ```
 
-Потім завантажте бази даних: [data/README.md](data/README.md).
+Then download the databases: [data/README.md](data/README.md).
 
-## 1. Прогін обох алгоритмів (без плати)
+## 1. Running both algorithms (no board)
 
 ```powershell
-./run_pipeline.ps1          # швидко: ЕКГ — запис 200, PPG — тестові суб'єкти
-./run_pipeline.ps1 -Full    # ЕКГ — усі 21 тестові записи, PPG — усі суб'єкти й порівняльні детектори
+./run_pipeline.ps1          # quick: ECG record 200, PPG test subjects
+./run_pipeline.ps1 -Full    # ECG all 21 test records, PPG all subjects and comparison detectors
 ```
 
-Результати потрапляють у `results/<дата-час>/`:
+The results go to `results/<date-time>/`:
 
-- `ecg/report.html` — інтерактивний звіт: ЕКГ, знайдені піки, класи ударів, помилки, якість сигналу, метрики. Відкривається в браузері без сервера.
-- `ppg/TABLES.md` і графіки — F1 за каналами, активністю та рухом, похибка ЧСС.
+- `ecg/report.html` — interactive report: ECG, detected peaks, beat classes, errors, signal quality, metrics. Opens in a browser without a server.
+- `ppg/TABLES.md` and plots — F1 by channel, activity and motion, heart rate error.
 
-## 2. Нейромережа ЕКГ
+## 2. ECG neural network
 
-| Що | Де |
+| What | Where |
 |---|---|
-| Архітектура | `ecg/research/beat_classifier/model.py` |
-| Обрані ваги (PyTorch) | `ecg/research/beat_classifier/artifacts/v2/selected.pth` |
-| Ваги для плати (INT8, Ethos-U55) | `ecg/firmware/proj_cm55/generated/selected_u55/` |
-| Підготовка даних і навчання | `prepare.py`, `experiment.py` |
-| Експорт і квантування | `export.py`, `u55.py`; [ecg/docs/REPRODUCE_V2.md](ecg/docs/REPRODUCE_V2.md) |
+| Architecture | `ecg/research/beat_classifier/model.py` |
+| Selected weights (PyTorch) | `ecg/research/beat_classifier/artifacts/v2/selected.pth` |
+| Weights for the board (INT8, Ethos-U55) | `ecg/firmware/proj_cm55/generated/selected_u55/` |
+| Data preparation and training | `prepare.py`, `experiment.py` |
+| Export and quantization | `export.py`, `u55.py`; [ecg/docs/REPRODUCE_V2.md](ecg/docs/REPRODUCE_V2.md) |
 
-Вхід: 256 відліків ЕКГ (200 Гц) навколо R-піка та два канали попереднього RR-інтервалу. Вихід: класи N, S, V, B. Повторне навчання обраної моделі (з папки `ecg/`):
+Input: 256 ECG samples (200 Hz) around the R-peak and two channels with the previous RR interval. Output: classes N, S, V, B. To retrain the selected model (from the `ecg/` folder):
 
 ```powershell
 ../.venv/Scripts/python research/beat_classifier/prepare.py --data-dir ../data/mit-bih-arrhythmia
 ../.venv/Scripts/python research/beat_classifier/experiment.py --architecture 8k --seed 20261120 --shift 24 --epochs 32 --output results/retrain-selected
 ```
 
-Конвертація для NPU потребує окремого середовища Python 3.12 з Infineon ML Core Tools ([ecg/docs/REPRODUCE_V2.md](ecg/docs/REPRODUCE_V2.md)).
+Conversion for the NPU needs a separate Python 3.12 environment with Infineon ML Core Tools ([ecg/docs/REPRODUCE_V2.md](ecg/docs/REPRODUCE_V2.md)).
 
-## 3. Прошивка
+## 3. Firmware
 
-Готові образи лежать у `gui/firmware/` (`ecg.hex` і `ppg.hex`). GUI сам прошиває потрібний. Для збірки з коду потрібні ModusToolbox 3.9, GCC Arm 14.2.1 і KitProg3. У ModusToolbox shell:
+Prebuilt images are in `gui/firmware/` (`ecg.hex` and `ppg.hex`). The GUI flashes the one it needs. Building from source requires ModusToolbox 3.9, GCC Arm 14.2.1 and KitProg3. In the ModusToolbox shell:
 
 ```sh
 make -C ecg/firmware getlibs
-# ЕКГ (обраний варіант на Ethos-U55)
+# ECG (the selected variant on Ethos-U55)
 make -C ecg/firmware -j8 build NN_RUNTIME=compact_u55 ECG_MODEL_FOLDER=selected_u55 QRS_DETECTOR=hamilton ECG_BENCHMARK=0 ECG_QUALITY_EXTENDED=1 CONFIG=Release
-# PPG (перед зміною режиму видаліть ecg/firmware/proj_cm33_ns/build)
+# PPG (delete ecg/firmware/proj_cm33_ns/build before switching modes)
 make -C ecg/firmware -j8 build PPG_MODE=1 CONFIG=Release
 ```
 
-`build` → `program` прошиває плату. Протокол UART і подробиці: [ecg/README.md](ecg/README.md), [ppg/docs/INTEGRATION.md](ppg/docs/INTEGRATION.md).
+Replace `build` with `program` to flash the board. UART protocol and details: [ecg/README.md](ecg/README.md), [ppg/docs/INTEGRATION.md](ppg/docs/INTEGRATION.md).
 
-## 4. Перевірка на платі (GUI)
+## 4. Testing on the board (GUI)
 
 ```powershell
 .venv/Scripts/python gui/app.py
 ```
 
-Виберіть порт плати (або **Simulator**, якщо плати немає) → **Connect** → базу й записи → **Start**. Для ЕКГ і PPG потрібні різні прошивки; програма сама запропонує встановити потрібну. Подробиці: [gui/README.md](gui/README.md).
+Select the board port (or **Simulator** if you have no board) → **Connect** → a database and records → **Start**. ECG and PPG need different firmware; the program offers to install the right one. Details: [gui/README.md](gui/README.md).
 
-## Тести
+## Tests
 
-Плата не потрібна.
+No board needed.
 
 ```powershell
 Set-Location ecg; ../.venv/Scripts/python -m unittest discover -s research/beat_classifier -p test_pipeline.py; Set-Location ..
@@ -114,28 +114,28 @@ Set-Location ppg; ../.venv/Scripts/python -m unittest discover -s tests; Set-Loc
 Set-Location gui; ../.venv/Scripts/python -m unittest test_gui; Set-Location ..
 ```
 
-## Результати
+## Results
 
-| Сигнал | Результат | Умови |
+| Signal | Result | Conditions |
 |---|---|---|
-| ЕКГ, пошук ударів | F1 99,55% | 21 запис MIT-BIH, на платі |
-| ЕКГ, шлуночкові удари (V) | F1 86,78% | ті самі 21 запис, на ПК; на платі цю модель перевірено на 4 |
-| ЕКГ, inference на Ethos-U55 | медіана 88 мкс | на платі |
-| PPG, пошук ударів | медіана F1 98,8–99,9% | зелений датчик на пальці, 11 людей; окремі записи під час ходьби — до 59% |
+| ECG, beat detection | F1 99.55% | 21 MIT-BIH records, on the board |
+| ECG, ventricular beats (V) | F1 86.78% | the same 21 records, on the PC; on the board this model was checked on 4 |
+| ECG, inference on Ethos-U55 | median 88 µs | on the board |
+| PPG, beat detection | median F1 98.8–99.9% | green sensor on the finger, 11 people; individual walking records drop to 59% |
 
-Записи ЕКГ використовувалися під час розробки, тому це не незалежна перевірка. Клас S розпізнається погано. Живий оптичний датчик PPG не тестувався, а на зап'ясті під час вправ детектор не працює.
+The ECG records were used during development, so this is not an independent evaluation. Class S is recognized poorly. A live optical PPG sensor has not been tested, and the detector does not work on the wrist during exercise.
 
-## Документація
+## Documentation
 
-| Документ | Зміст |
+| Document | Contents |
 |---|---|
-| [ecg/README.md](ecg/README.md) | ЕКГ: дані, оцінка, збірка, replay, обмеження |
-| [ecg/docs/NEXT_VERSION_RESULTS.md](ecg/docs/NEXT_VERSION_RESULTS.md) | Повні результати ЕКГ |
-| [ecg/docs/REPRODUCE_V2.md](ecg/docs/REPRODUCE_V2.md) | Точні команди навчання, експорту, replay, аналітики |
-| [ecg/docs/ETHOS_U55_FEASIBILITY.md](ecg/docs/ETHOS_U55_FEASIBILITY.md) | Ethos-U55: оператори, конвертація, профілювання |
-| [ecg/firmware/ECG_PIPELINE.md](ecg/firmware/ECG_PIPELINE.md) | Формат UART і потік даних у прошивці |
-| [ecg/docs/SOURCES.md](ecg/docs/SOURCES.md) | Походження даних і межі використання |
-| [ppg/README.md](ppg/README.md), [ppg/docs/](ppg/docs/) | PPG: дослідження джерел, алгоритм, інтеграція, результати |
-| [gui/README.md](gui/README.md) | Програма перевірки плати |
-| [data/README.md](data/README.md) | Бази даних і їх завантаження |
-| [CHANGELOG.md](CHANGELOG.md) | Історія змін |
+| [ecg/README.md](ecg/README.md) | ECG: data, evaluation, build, replay, limitations |
+| [ecg/docs/NEXT_VERSION_RESULTS.md](ecg/docs/NEXT_VERSION_RESULTS.md) | Full ECG results |
+| [ecg/docs/REPRODUCE_V2.md](ecg/docs/REPRODUCE_V2.md) | Exact commands for training, export, replay and analytics |
+| [ecg/docs/ETHOS_U55_FEASIBILITY.md](ecg/docs/ETHOS_U55_FEASIBILITY.md) | Ethos-U55: operators, conversion, profiling |
+| [ecg/firmware/ECG_PIPELINE.md](ecg/firmware/ECG_PIPELINE.md) | UART format and data flow in the firmware |
+| [ecg/docs/SOURCES.md](ecg/docs/SOURCES.md) | Data provenance and limits of use |
+| [ppg/README.md](ppg/README.md), [ppg/docs/](ppg/docs/) | PPG: source review, algorithm, integration, results |
+| [gui/README.md](gui/README.md) | Board test program |
+| [data/README.md](data/README.md) | Databases and how to download them |
+| [CHANGELOG.md](CHANGELOG.md) | Change history |

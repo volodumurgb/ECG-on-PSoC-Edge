@@ -32,7 +32,7 @@ def main():
     plt.close(fig)
 
     # Confirm that this experiment did not replace the existing working files.
-    project = Path(r"C:\Users\gorba\mtw\HRV_detection")
+    project = HERE.parent / "firmware"
     preserved = project / "optimization/artifacts/preserved_sources.json"
     checks = {}
     if preserved.is_file():

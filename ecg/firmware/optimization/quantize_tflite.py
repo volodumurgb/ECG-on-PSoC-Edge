@@ -45,7 +45,7 @@ def main():
         scores.append(float((int(interpreter.get_tensor(output_info["index"])[0,0])-out_zero)*out_scale))
     y=source["y"].astype(int); prediction=np.asarray(scores)>0.5
     tp=int(((y==1)&prediction).sum()); fp=int(((y==0)&prediction).sum()); fn=int(((y==1)&~prediction).sum())
-    report={"artifact":str(path),"status":"compiler_input_prepared", "full_int8":True,
+    report={"artifact":path.relative_to(ROOT).as_posix(),"status":"compiler_input_prepared", "full_int8":True,
             "compiler_executed":False,"hardware_measured":False,
             "host_tflite_accuracy":float((prediction==y).mean()),"host_tflite_f1":2*tp/max(1,2*tp+fp+fn),
             "evaluation_samples":len(y),"input_scale":scale,"input_zero_point":zero,

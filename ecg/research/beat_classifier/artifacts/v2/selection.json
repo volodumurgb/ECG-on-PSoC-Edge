@@ -1,6 +1,6 @@
 {
   "selected": "8k-shift24-20261120",
-  "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-shift24-20261120\\model.pth",
+  "checkpoint": "results/next-v2-20261119/models/8k-shift24-20261120/model.pth",
   "sha256": "1c5609cda825e0ccc4ae900629b80b16814061fcd81f69e330bc8cccf1e5a711",
   "rule": "reference validation macro-F1 >= historical baseline - .02; smallest model within .02 of best validation V F1, then best V F1; four-way argmax",
   "validation_records": [
@@ -13,7 +13,7 @@
   "historical_test_read_before_decision": false,
   "validation": {
     "historical_8k": {
-      "checkpoint": "D:\\science\\ScienceProject\\output\\ECG-on-PSoC-Edge\\research\\beat_classifier\\artifacts\\compact.pth",
+      "checkpoint": "research/beat_classifier/artifacts/compact.pth",
       "sha256": "5e9394c512390b57616287cf85192b9e20ba69dcb87a8b240c2aa256c7d043da",
       "parameters": 7984,
       "rr_mode": "ema",
@@ -103,7 +103,7 @@
       }
     },
     "23k-20261119": {
-      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\23k-20261119\\model.pth",
+      "checkpoint": "results/next-v2-20261119/models/23k-20261119/model.pth",
       "sha256": "78eb88d0ccea1c4e402283a43a9ffa677d2a437b67066657c718b172c3351b87",
       "parameters": 22696,
       "rr_mode": "ema",
@@ -193,7 +193,7 @@
       }
     },
     "23k-20261120": {
-      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\23k-20261120\\model.pth",
+      "checkpoint": "results/next-v2-20261119/models/23k-20261120/model.pth",
       "sha256": "c8171d906750dfe1d6c04609b947a74ca9818f3d333f674e1ffada9572f4c044",
       "parameters": 22696,
       "rr_mode": "ema",
@@ -283,7 +283,7 @@
       }
     },
     "61k-20261119": {
-      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\61k-20261119\\model.pth",
+      "checkpoint": "results/next-v2-20261119/models/61k-20261119/model.pth",
       "sha256": "cbcca2b901fb854d24420e1f580250a8eaa024a9fe55539e19a7ef5a8fb33ef2",
       "parameters": 61076,
       "rr_mode": "ema",
@@ -373,7 +373,7 @@
       }
     },
     "61k-20261120": {
-      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\61k-20261120\\model.pth",
+      "checkpoint": "results/next-v2-20261119/models/61k-20261120/model.pth",
       "sha256": "f8bb09fbff58294dd5b40b03d72f6fdf89f6203e39d5e6e34a17ef65db22d08f",
       "parameters": 61076,
       "rr_mode": "ema",
@@ -463,7 +463,7 @@
       }
     },
     "8k-20261119": {
-      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-20261119\\model.pth",
+      "checkpoint": "results/next-v2-20261119/models/8k-20261119/model.pth",
       "sha256": "66b867aec38ce4382ad40ff51396ed289942aa85dc3dbb4c23ec9bf27825ad76",
       "parameters": 7984,
       "rr_mode": "ema",
@@ -553,7 +553,7 @@
       }
     },
     "8k-20261120": {
-      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-20261120\\model.pth",
+      "checkpoint": "results/next-v2-20261119/models/8k-20261120/model.pth",
       "sha256": "7690b5d4adcceee62ee26be6454d70b31a4a463ad0b87c58fc6ccbadc1229275",
       "parameters": 7984,
       "rr_mode": "ema",
@@ -643,7 +643,7 @@
       }
     },
     "8k-detected-20261120": {
-      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-detected-20261120\\model.pth",
+      "checkpoint": "results/next-v2-20261119/models/8k-detected-20261120/model.pth",
       "sha256": "5192f3e4ddfd1630266c11ef15f57cd2da9205e130ff8c8a704f3d8eaa512fec",
       "parameters": 7984,
       "rr_mode": "ema",
@@ -733,7 +733,7 @@
       }
     },
     "8k-median-20261120": {
-      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-median-20261120\\model.pth",
+      "checkpoint": "results/next-v2-20261119/models/8k-median-20261120/model.pth",
       "sha256": "2745ee08c9d7d0ee719d61cad8b1ec4a32d3382d36d47e6f5b18e6a9fc8c2e3a",
       "parameters": 7984,
       "rr_mode": "median8",
@@ -823,7 +823,7 @@
       }
     },
     "8k-patient-20261120": {
-      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-patient-20261120\\model.pth",
+      "checkpoint": "results/next-v2-20261119/models/8k-patient-20261120/model.pth",
       "sha256": "f9e83183718c3f35a1f96543364838d8258993334c2cfe6fc2f67b50d9294736",
       "parameters": 7984,
       "rr_mode": "ema",
@@ -913,7 +913,7 @@
       }
     },
     "8k-shift24-20261119": {
-      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-shift24-20261119\\model.pth",
+      "checkpoint": "results/next-v2-20261119/models/8k-shift24-20261119/model.pth",
       "sha256": "e9b958d65b4fd030cf7f78066ab9f6c23cae0aef01c173d5ecde6b21949db04a",
       "parameters": 7984,
       "rr_mode": "ema",
@@ -1003,7 +1003,7 @@
       }
     },
     "8k-shift24-20261120": {
-      "checkpoint": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\models\\8k-shift24-20261120\\model.pth",
+      "checkpoint": "results/next-v2-20261119/models/8k-shift24-20261120/model.pth",
       "sha256": "1c5609cda825e0ccc4ae900629b80b16814061fcd81f69e330bc8cccf1e5a711",
       "parameters": 7984,
       "rr_mode": "ema",

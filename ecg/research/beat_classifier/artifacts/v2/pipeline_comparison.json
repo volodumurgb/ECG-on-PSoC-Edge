@@ -200,7 +200,7 @@
       "post_r_samples": 127,
       "split_manifest_sha256": "94c1e8c9fe78f485be4837b026462b514b0c8c1e3852d62544b2bb0375a8c5bf",
       "detector_source_sha256": "66be2c75088ffc8878dae39b57b9156d3b2303680b6ab1092597162bda605753",
-      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "source_data": "../data/mit-bih-arrhythmia",
       "waveforms": false,
       "software": {
         "torch": "2.14.0+cpu",
@@ -426,7 +426,7 @@
       "post_r_samples": 127,
       "split_manifest_sha256": "94c1e8c9fe78f485be4837b026462b514b0c8c1e3852d62544b2bb0375a8c5bf",
       "detector_source_sha256": "66be2c75088ffc8878dae39b57b9156d3b2303680b6ab1092597162bda605753",
-      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "source_data": "../data/mit-bih-arrhythmia",
       "waveforms": true,
       "software": {
         "torch": "2.14.0+cpu",
@@ -700,7 +700,7 @@
       "post_r_samples": 127,
       "split_manifest_sha256": "94c1e8c9fe78f485be4837b026462b514b0c8c1e3852d62544b2bb0375a8c5bf",
       "detector_source_sha256": "66be2c75088ffc8878dae39b57b9156d3b2303680b6ab1092597162bda605753",
-      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "source_data": "../data/mit-bih-arrhythmia",
       "waveforms": false,
       "software": {
         "torch": "2.14.0+cpu",
@@ -974,7 +974,7 @@
       "post_r_samples": 127,
       "split_manifest_sha256": "94c1e8c9fe78f485be4837b026462b514b0c8c1e3852d62544b2bb0375a8c5bf",
       "detector_source_sha256": "66be2c75088ffc8878dae39b57b9156d3b2303680b6ab1092597162bda605753",
-      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "source_data": "../data/mit-bih-arrhythmia",
       "waveforms": true,
       "software": {
         "torch": "2.14.0+cpu",
@@ -1200,13 +1200,13 @@
       "post_r_samples": 127,
       "split_manifest_sha256": "94c1e8c9fe78f485be4837b026462b514b0c8c1e3852d62544b2bb0375a8c5bf",
       "detector_source_sha256": "66be2c75088ffc8878dae39b57b9156d3b2303680b6ab1092597162bda605753",
-      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "source_data": "../data/mit-bih-arrhythmia",
       "waveforms": false,
       "software": {
         "torch": "2.14.0+cpu",
         "numpy": "2.5.3"
       },
-      "derived_from": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "derived_from": "results/next-v2-20261119/selected_pipeline",
       "derivation": "restore argmax from saved probabilities for soft SQI rejections; retain flatline/saturation"
     },
     "qrs_150ms": {
@@ -1476,14 +1476,14 @@
       "post_r_samples": 127,
       "split_manifest_sha256": "94c1e8c9fe78f485be4837b026462b514b0c8c1e3852d62544b2bb0375a8c5bf",
       "detector_source_sha256": "66be2c75088ffc8878dae39b57b9156d3b2303680b6ab1092597162bda605753",
-      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "source_data": "../data/mit-bih-arrhythmia",
       "waveforms": true,
       "software": {
         "torch": "2.14.0+cpu",
         "numpy": "2.5.3"
       },
       "quantized": true,
-      "float_source": "D:\\science\\ScienceProject\\output\\ecg-runs\\next-v2-20261119\\selected_pipeline",
+      "float_source": "results/next-v2-20261119/selected_pipeline",
       "quantized_parity": {
         "windows": 47782,
         "same_class": 47164,
@@ -1689,7 +1689,7 @@
       "port": "COM3",
       "waveforms": true,
       "elf_sha256": "77947bc351611c07ad45d050ce7797fea06622bf248ccef8840b4f6982d373a3",
-      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "source_data": "../data/mit-bih-arrhythmia",
       "class_order": [
         "N",
         "S",
@@ -1934,7 +1934,7 @@
       "port": "COM3",
       "waveforms": true,
       "elf_sha256": "55552b421eb9d40fc0fc8cd828931a9046b817713300d9431457d30310ce65cb",
-      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "source_data": "../data/mit-bih-arrhythmia",
       "class_order": [
         "N",
         "S",
@@ -2105,7 +2105,7 @@
       "port": "COM3",
       "waveforms": true,
       "elf_sha256": "55552b421eb9d40fc0fc8cd828931a9046b817713300d9431457d30310ce65cb",
-      "source_data": "D:\\science\\ScienceProject\\benchmark-qrs-detectors\\data\\mit-bih-arrhythmia",
+      "source_data": "../data/mit-bih-arrhythmia",
       "class_order": [
         "N",
         "S",

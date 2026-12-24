@@ -1,6 +1,6 @@
 # ECG runtime integration
 
-Work completed on 2026-10-22 in `C:\Users\gorba\mtw\HRV_detection`.
+Work completed on 2026-10-22. Run all commands from the `ecg/firmware` folder.
 See [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md) for actual target measurements
 and `artifacts/runtime_comparison.json` for the structured report. Missing
 vendor-engine measurements remain null rather than estimated.
@@ -18,7 +18,7 @@ vendor-engine measurements remain null rather than estimated.
    runtime is allowed to overwrite an in-flight shared window.
 4. The deployed checkpoint matches `model_artifacts/user_ecg_net.py`: three
    Conv1D/BatchNorm/ReLU/MaxPool blocks, two dense layers, one sigmoid output.
-   The separate `D:\science\ScienceProject\train_model.py` contains a different
+   The separate `train_model.py` (not in this repository) contains a different
    depthwise/pointwise architecture. It is not imported, modified or used to
    retrain this checkpoint.
 5. Labels in `generate_dataset.py` mean R present/absent, not disease classes.
@@ -61,6 +61,17 @@ allocator overhead; stack watermarks include model initialization and calls.
 The application is bare-metal; this profiling setup owns CM55 SysTick in
 benchmark builds only. No printf/retarget-io was added to the firmware.
 
+## Conversion environment
+
+`run_pipeline.ps1` creates `ecg/firmware/.model-converter` automatically. The other
+conversion scripts look for it in the same place. To create it by hand:
+
+```powershell
+python -m pip install uv==0.12.23
+python -m uv venv --python 3.12.15 .model-converter
+python -m uv pip install --python .model-converter\Scripts\python.exe -r optimization\requirements-converter.txt
+```
+
 ## DEEPCRAFT Studio workflow
 
 The installed Studio compiler is `imc 5.14.5788.0`. It accepts standard Keras
@@ -75,11 +86,14 @@ dimensions, mathematical function and checkpoint. No model is trained.
 H5 predictions and actual generated C predictions were checked against PyTorch
 on the same 512 windows, including exact classification agreement. The maximum
 observed C-vs-PyTorch score difference was approximately 2.38e-7.
+The original dataset drew its negative windows without a seed, so a regenerated
+dataset has the same positive windows but different negative ones. The published
+measurements used the original one.
 `deepcraft_pipeline.json` records the external preprocessing and window contract;
 it is project-owned configuration, not a fabricated Studio `.improj` file.
 
 ```powershell
-Set-Location C:\Users\gorba\mtw\HRV_detection
+python optimization\generate_dataset.py   # MIT-BIH -> data/r-peak-windows (about 230 MB, not in Git)
 python optimization\prepare_data.py
 python optimization\export_deepcraft.py
 python optimization\verify_studio_native.py
@@ -105,7 +119,7 @@ the CM55/U55 target in the documented current flow.
 After installing the Model Converter:
 
 ```powershell
-python optimization\export_deepcraft.py --mode npu --dcmc "C:\path\to\dcmc.exe"
+python optimization\export_deepcraft.py --mode npu --dcmc path\to\dcmc.exe
 ```
 
 The exact documented command is emitted to `artifacts/deepcraft_npu_command.json`:
